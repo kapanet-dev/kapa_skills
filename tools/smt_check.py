@@ -46,10 +46,19 @@ def day(value):
     return date.fromisoformat(value).toordinal()
 
 
+def check_guard(guard, domains, label, concrete=False):
+    if not isinstance(guard, dict):
+        raise ValueError(f'{label}: expected facts object')
+    for key, value in guard.items():
+        options = names(value if isinstance(value, list) and not concrete else [value])
+        if not options or key not in domains or set(options) - set(domains[key]):
+            raise ValueError(f'{label}: invalid {key}={value}')
+
+
 def validate(data):
-    fields(data, ('schema', 'domains', 'actions', 'skills', 'timelines'))
-    if data['schema'] != 1 or not all(isinstance(data[k], dict) and data[k]
-                                      for k in ('domains', 'skills', 'timelines')):
+    fields(data, ('schema', 'domains', 'actions', 'skills', 'timelines'), ('cases', 'exclusive', 'baseline'))
+    if data['schema'] != 1 or not isinstance(data['timelines'], dict) or not all(
+            isinstance(data[k], dict) and data[k] for k in ('domains', 'skills')):
         raise ValueError('expected v1 model with domains, skills and timelines')
     domains = data['domains']
     if not all(names(v) for v in domains.values()):
@@ -60,20 +69,21 @@ def validate(data):
     for skill, group in data['skills'].items():
         if skill not in paths or not isinstance(group, list) or not group:
             raise ValueError(f'unknown or empty skill: {skill}')
-        text = paths[skill].read_text(encoding='utf-8')
+        texts = {}
         for r in group:
-            fields(r, ('id', 'quote', 'applies_when'), ('requires', 'forbids', 'overrides'))
+            fields(r, ('id', 'quote', 'applies_when'), ('requires', 'forbids', 'overrides', 'source'))
+            source = r.get('source', 'SKILL.md')
+            if source not in ('source.md', 'SKILL.md'):
+                raise ValueError(f'{skill}: unsupported source')
+            if source not in texts:
+                texts[source] = paths[skill].with_name(source).read_text(encoding='utf-8')
+            text = texts[source]
             rid = r['id']
             if not isinstance(rid, str) or not rid or rid in rules:
                 raise ValueError(f'invalid or duplicate rule id: {rid}')
             if not isinstance(r['quote'], str) or not r['quote'] or r['quote'] not in text:
                 raise ValueError(f'{skill}/{rid}: source quote missing')
-            if not isinstance(r['applies_when'], dict):
-                raise ValueError(f'{rid}: expected condition object')
-            for key, value in r['applies_when'].items():
-                options = names(value if isinstance(value, list) else [value])
-                if not options or key not in domains or set(options) - set(domains[key]):
-                    raise ValueError(f'{rid}: invalid {key}={value}')
+            check_guard(r['applies_when'], domains, rid)
             used = set(names(r.get('requires', []))) | set(names(r.get('forbids', [])))
             if not used or used - actions:
                 raise ValueError(f'{rid}: missing or unknown action {used - actions}')
@@ -82,6 +92,29 @@ def validate(data):
     for rid, r in rules.items():
         if set(r.get('overrides', [])) - rules.keys():
             raise ValueError(f'{rid}: unknown override target')
+    groups = data.get('exclusive', {})
+    if not isinstance(groups, dict):
+        raise ValueError('exclusive must be a mapping')
+    for label, group in groups.items():
+        fields(group, ('when', 'actions'))
+        check_guard(group['when'], domains, label)
+        choices = names(group['actions'])
+        if len(choices) < 2 or set(choices) - actions:
+            raise ValueError(f'{label}: expected at least two known alternatives')
+    if 'cases' in data or 'baseline' in data:
+        if not isinstance(data.get('cases'), dict) or not data['cases']:
+            raise ValueError('expected named cases')
+        base = data.get('baseline')
+        check_guard(base, domains, 'baseline', concrete=True)
+        if base.keys() != domains.keys():
+            raise ValueError('baseline must specify every fact')
+        for label, case in data['cases'].items():
+            fields(case, ('facts', 'expect'), ('review_gap',))
+            check_guard(case['facts'], domains, label, concrete=True)
+            if not names(case['expect']) or set(case['expect']) - actions:
+                raise ValueError(f'{label}: expected known actions')
+            if 'review_gap' in case and not isinstance(case['review_gap'], str):
+                raise ValueError(f'{label}: expected a review note')
     for stream, t in data['timelines'].items():
         fields(t, ('window', 'intervals'))
         if not re.fullmatch(r'[a-z0-9-]+/[a-z0-9-]+', stream):
@@ -113,7 +146,7 @@ def witness(z, constraints, variables):
     return {name: model.eval(var, model_completion=True).as_long() for name, var in variables.items()}
 
 
-def action_conflicts(z, rules, domains):
+def action_conflicts(z, rules, domains, groups=None, facts=None, required=None):
     # A static, strict ranking of rule IDs, not a graph of citations/calls.
     # A higher rule defeats a lower one only when active on the same action.
     sorter = TopologicalSorter({i: r.get('overrides', []) for i, r in rules.items()})
@@ -127,12 +160,19 @@ def action_conflicts(z, rules, domains):
         below[i].update(*(below[j] for j in rules[i].get('overrides', [])))
     vars_ = {k: z.Int(k) for k in domains}
     bounds = [z.And(vars_[k] >= 0, vars_[k] < len(v)) for k, v in domains.items()]
-    guards = {i: z.And(*[z.Or(*[vars_[k] == domains[k].index(v) for v in
-                                (values if isinstance(values, list) else [values])])
-                         for k, values in r['applies_when'].items()]) for i, r in rules.items()}
+    def guard(when):
+        return z.And(*[z.Or(*[vars_[k] == domains[k].index(v) for v in
+                              (values if isinstance(values, list) else [values])]) for k, values in when.items()])
+
+    if facts is not None:
+        bounds.append(guard(facts))
+    guards = {i: guard(r['applies_when']) for i, r in rules.items()}
     errors = []
+    selected = {}
     for action in sorted({a for r in rules.values() for a in r.get('requires', []) + r.get('forbids', [])}):
         pos, neg = ([i for i, r in rules.items() if action in r.get(side, [])] for side in ('requires', 'forbids'))
+        selected[action] = z.Or(*[z.And(guards[i], *(z.Not(guards[j]) for j in set(pos + neg)
+                                                       if i in below[j])) for i in pos])
         for a, b in product(pos, neg):
             # Both must survive all applicable higher rules, including a third one.
             higher = [i for i in set(pos + neg) if a in below[i] or b in below[i]]
@@ -143,6 +183,31 @@ def action_conflicts(z, rules, domains):
                 situation = ', '.join(f'{k}={domains[k][v]}' for k, v in model.items()) or 'any situation'
                 errors.append(f'obligation-conflict: {action}: {rules[a]["skill"]}/{a} requires; '
                               f'{rules[b]["skill"]}/{b} forbids; {situation}')
+    if required is not None:
+        required.update(a for a, flag in selected.items() if witness(z, [*bounds, flag], {}) is not None)
+    for label, group in (groups or {}).items():
+        scope = [*bounds, guard(group['when'])]
+        choices = group['actions']
+        flags = [selected.get(action, z.BoolVal(False)) for action in choices]
+        keys = sorted(set(group['when']).union(*(r['applies_when'].keys() for r in rules.values()
+                      if set(choices).intersection(r.get('requires', []) + r.get('forbids', [])))))
+        variables = {k: vars_[k] for k in keys}
+
+        def describe(model):
+            return ', '.join(f'{k}={domains[k][v]}' for k, v in model.items()) or 'any situation'
+
+        for kind, query in [('route-gap', z.Not(z.Or(*flags))), ('route-ambiguous', z.AtLeast(*flags, 2))]:
+            model = witness(z, [*scope, query], variables)
+            if model is not None:
+                active = [a for a, flag in zip(choices, flags) if witness(z, [*scope, guard(
+                    {k: domains[k][v] for k, v in model.items()}), flag], {}) is not None]
+                errors.append(f'{kind}: {label} selected={active}; {describe(model)}')
+        if facts is None:  # No single fixture is expected to take every permitted route.
+            for action, flag in zip(choices, flags):
+                if witness(z, [*scope, flag], {}) is None:
+                    example = witness(z, scope, variables)
+                    errors.append(f'dead-route: {label}/{action}; no enabling assignment; '
+                                  f'scope example: {describe(example) if example is not None else "empty scope"}')
     return errors
 
 
@@ -179,7 +244,24 @@ def main(argv=None):
     try:
         data = json.loads(args.model.read_text(encoding='utf-8'), object_pairs_hook=unique)
         rules = validate(data)
-        issues = action_conflicts(z3, rules, data['domains']) + timeline_conflicts(z3, data['timelines'])
+        groups = data.get('exclusive', {})
+        issues = action_conflicts(z3, rules, data['domains'], groups) + timeline_conflicts(z3, data['timelines'])
+        for label, case in data.get('cases', {}).items():
+            facts = {**data['baseline'], **case['facts']}
+            fired = [i for i, r in rules.items() if all(facts[k] in (v if isinstance(v, list) else [v])
+                                                       for k, v in r['applies_when'].items())]
+            required = set()
+            findings = action_conflicts(z3, rules, data['domains'], groups, facts, required)
+            scenario = ', '.join(f'{k}={v}' for k, v in facts.items() if v != data['baseline'][k]) or 'baseline'
+            missing = sorted(set(case['expect']) - required)
+            if missing:
+                findings.append(f'missing-requirement: {missing}; {scenario} (other facts at baseline)')
+            print(f'case {label}: {"CONFLICT" if findings else "PASS"}; guards={",".join(fired) or "none"}; '
+                  f'requires={",".join(sorted(required)) or "none"}')
+            if 'review_gap' in case:
+                print(f'  source-review (not a solver conflict): {case["review_gap"]}; '
+                      f'{scenario} (other facts at baseline)')
+            issues.extend(f'{label}: {issue}' for issue in findings)
     except (ValueError, TypeError, OSError) as e:
         print(f'invalid model: {e}', file=sys.stderr)
         return 2

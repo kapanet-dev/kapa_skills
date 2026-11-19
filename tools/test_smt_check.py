@@ -16,7 +16,19 @@ def sample():
     return json.loads(smt.DEFAULT.read_text(encoding='utf-8'), object_pairs_hook=smt.unique)
 
 
+def pilot():
+    path = smt.DEFAULT.with_name('smt_cases.json')
+    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=smt.unique)
+
+
 class SourceTests(unittest.TestCase):
+    def test_pilot_facts_and_sources(self):
+        data = pilot()
+        smt.validate(data)
+        del data['baseline']['restriction']
+        with self.assertRaisesRegex(ValueError, 'every fact'):
+            smt.validate(data)
+
     def test_quotes_action_vocabulary_and_override_targets(self):
         smt.validate(sample())
         for change in ({'quote': 'MISSING NORM'}, {'requires': ['typo']}, {'overrides': ['typo']},
@@ -90,6 +102,30 @@ class WitnessTests(unittest.TestCase):
     def test_one_day_gap(self):
         self.rows[0]['valid_to'] = '2026-12-16'
         self.run_model(1, 'version-gap: land-compensation-act/act on 2026-12-16: no declared version')
+
+    def test_pilot_cases(self):
+        self.data = pilot()
+        self.run_model(0, *(f'case {name}: PASS' for name in self.data['cases']), 'source-review', 'findings: 0')
+
+    def test_missing_proviso_is_not_a_legal_contradiction(self):
+        self.data = pilot()
+        r = next(r for r in self.data['skills']['lca-land-compensation'] if r['id'] == 'announcement')
+        del r['applies_when']['area_class']
+        self.run_model(1, 'road-acquisition: missing-requirement', 'road_decision_notice=yes')
+
+    def test_routes_can_disagree_without_opposite_literals(self):
+        self.data = pilot()
+        r = next(r for r in self.data['skills']['lca-land-compensation'] if r['id'] == 'announcement')
+        del r['forbids']
+        self.run_model(1, 'route-ambiguous: land-price-basis', 'partial-with-works: CONFLICT')
+
+    def test_dead_branch_and_uncovered_case(self):
+        self.data = pilot()
+        rules = self.data['skills']['overlay-compensation-land-acquisition']
+        r = next(r for r in rules if r['id'] == 'change-transition')
+        r['requires'] = []  # Old basis is forbidden but no new basis is specified.
+        self.run_model(1, 'route-gap: irregular-use-basis', 'dead-route: irregular-use-basis/use-actual-use',
+                       'historic-district: CONFLICT', 'in_district_19950107=yes')
 
     def test_window_boundary_gap(self):
         self.rows[0]['valid_from'] = '2026-09-09'
