@@ -179,6 +179,34 @@ class WitnessTests(unittest.TestCase):
         self.run_model(1, 'route-gap: irregular-use-basis', 'dead-route: irregular-use-basis/use-actual-use',
                        'historic-district: CONFLICT', 'in_district_19950107=yes')
 
+    def test_road_deadline_priority_removed_yields_permission_conflict(self):
+        self.data = pilot()
+        self.assertEqual(smt.validate(self.data)['road-filing-in-works']['overrides'], ['general-filing-after-year'])
+        self.run_rules(lambda r: r['road-filing-in-works'].pop('overrides'),
+                       'road-filing-day-after: permission-conflict: file-initial-taking-adjudication',
+                       'filing_day=2026-06-11')
+
+    def test_road_deadline_off_by_one_day(self):
+        self.data = pilot()
+        case = self.data['cases']['ordinary-filing-day-before']
+        self.data['cases']['ordinary-filing-final-day'] = {**case, 'facts': {**case['facts'], 'filing_day': '2026-06-10'}}
+        self.run_model(0, 'case ordinary-filing-final-day: PASS', 'findings: 0')
+
+        def mutate(rules):
+            rules['general-filing-after-year']['applies_when']['filing_day'] = ['2026-06-10', '2026-06-11']
+        self.run_rules(mutate, 'ordinary-filing-final-day: expect-not-forbidden', 'filing_day=2026-06-10')
+
+    def test_ignoring_early_demolition_proviso_makes_two_dates_conflict(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['original-date']['applies_when'].pop('early_demolition_81_3'),
+                       'redevelopment-dossier: route-ambiguous: original-asset-basis', 'early_demolition_81_3=yes')
+
+    def test_ura_analogy_does_not_cover_ordered_matters(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['ura-taking-analogy']['applies_when'].update(
+            ura_taking_matter=['left-to-analogy', 'specifically-regulated']),
+            'ura-specific-and-separate-talks: expect-not-required')
+
     def test_window_boundary_gap(self):
         self.rows[0]['valid_from'] = '2026-09-09'
         self.run_model(1, 'version-gap: land-compensation-act/act on 2026-09-08')
