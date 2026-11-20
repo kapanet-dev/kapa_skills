@@ -143,6 +143,12 @@ def main():
                        capture_output=True, text=True, encoding='utf-8')
     if r.returncode:
         errors.append('build_index.py --check 실패: ' + (r.stdout + r.stderr).strip())
+    r = subprocess.run([sys.executable, '-I', '-B', str(ROOT / 'tools/relations.py'), '--check'],
+                       capture_output=True, text=True, encoding='utf-8')
+    if r.stdout:
+        print(r.stdout, end='')
+    if r.returncode:
+        errors.append('relations.py --check 실패' + (': ' + r.stderr.strip() if r.stderr else ''))
     print(f'skills: {len(skills)}  errors: {len(errors)}')
     for e in errors:
         print('ERROR', e)

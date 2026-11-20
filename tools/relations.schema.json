@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "SPDX-License-Identifier: GPL-3.0-only",
+  "title": "Skill relations sidecar",
+  "type": "array",
+  "items": {"$ref": "#/$defs/edge"},
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "evidence": {
+      "type": "object",
+      "required": ["path", "clause_id", "quote"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"$ref": "#/$defs/text"},
+        "clause_id": {"$ref": "#/$defs/text"},
+        "quote": {"$ref": "#/$defs/text"}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["type", "from", "to", "evidence", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "type": {"enum": ["renumbered_to", "routes_to", "precedes", "delegates_to", "applies_by_analogy", "overrides", "same_rule"]},
+        "from": {"$ref": "#/$defs/text"},
+        "to": {"$ref": "#/$defs/text"},
+        "evidence": {"$ref": "#/$defs/evidence"},
+        "status": {"enum": ["confirmed"]},
+        "decision": {"$ref": "#/$defs/text"},
+        "actor": {"$ref": "#/$defs/text"},
+        "object": {"$ref": "#/$defs/text"},
+        "when": {"$ref": "#/$defs/text"},
+        "modality": {"enum": ["must", "may", "must-not"]},
+        "source_version": {"$ref": "#/$defs/text"},
+        "note": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}
