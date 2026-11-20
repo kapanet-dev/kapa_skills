@@ -16,26 +16,36 @@ usage:
 """
 import json, pathlib, re, sys, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from lawstruct import ALIAS_DEFINITION, keynum, cites, other_law_cites
+from lawstruct import ALIAS_CAPTURE, ALIAS_DEFINITION, keynum, cites, other_law_cites
 
 LCA_NAME = r'공익사업을\s*위한\s*토지\s*등의\s*취득\s*및\s*보상에\s*관한\s*법률'
-LCA_TARGET = r'(?:「\s*' + LCA_NAME + r'\s*」|' + LCA_NAME + r'|(?<![가-힣])토지보상법)(?!\s*시행(?:령|규칙))'
-ANALOGY_VERB = r'준용\s*(?:하[는여고며므로지]|한다|한\s|할\s|된다|되[는며고어])'
-LCA_ANALOGY = re.compile(LCA_TARGET + r'\s*' + ALIAS_DEFINITION
-    # 다른 법령명이 나오면 중단하되, 같은 준용 목적어를 열거하는 경우는 포함한다.
-    + r'(?:\s*(?:,|ㆍ|및|또는|과|와)\s*「[^」]+」)*'
-    + r'(?:(?!「|[.!?。]|\b다만\b).)*?' + ANALOGY_VERB)
-LCA_ANAPHORA = re.compile(LCA_TARGET + r'(?:(?!「|[.!?。]).)*?제\s*\d+\s*조[^「.!?。]*\.\s*이 경우'
-    + r'[^「.!?。]*?같은\s*(?:법\s*제\s*\d+\s*조|조\s*제\s*\d+\s*항)[^「.!?。]*?' + ANALOGY_VERB)
+LCA_NAMES = (LCA_NAME, '토지보상법')
+PART = r'제\s*\d+\s*[조항호](?:\s*의\s*\d+)?'
+REFS_TAIL = rf'\s*(?:(?:{PART}\s*(?:까지\s*)?(?:부터|내지|및|또는|과|와|[ㆍ·,])?\s*)*{PART}\s*(?:까지\s*)?)?'
+ANALOGY_OBJECT = r'(?:의\s*규정\s*)?[을를]\s*'
+ANALOGY_VERB = r'준용\s*(?:한다|하여|하고|하며|하되|할\s*수\s*있다|된다|되[며고어])(?!\s*(?:아니|않))'
+
+
+def act_target(names):
+    joined = '(?:' + '|'.join(names) + ')'
+    return (rf'(?:「\s*{joined}\s*」|(?<![가-힣])(?<!이 )(?<!같은 )(?<!다른 ){joined}(?=[을를의]|\s|\(|$))'
+            r'(?!\s*시행\s*(?:령|규칙))')
 
 
 def lca_analogy(lines):
-    """같은 항 안의 직접 준용 문구 또는 명시적인 ‘같은 법/조’ 연결 후보."""
-    paragraphs = re.split(r'(?m)(?=^\s*[①-⑳㉑-㉟㊱-㊿])', '\n'.join(lines))
-    for paragraph in paragraphs:
+    """같은 항에서 토지보상법이 목적어인 긍정 준용 문구 후보를 찾는다."""
+    article = '\n'.join(lines)
+    aliases = re.findall(act_target(LCA_NAMES) + r'\s*' + ALIAS_CAPTURE, ' '.join(article.split()))
+    target = act_target([*LCA_NAMES, *(re.escape(name.strip()) for name in sorted(set(aliases), key=lambda s: (-len(s), s)))])
+    target += r'\s*' + ALIAS_DEFINITION
+    # 나열한 법령이나 조항은 같은 목적어로 인정하지만 보상·이 법 등 다른 목적어로 넘어가지는 않는다.
+    direct = re.compile(target + r'(?:\s*(?:,|ㆍ|및|또는|과|와)\s*「[^」]+」)*' + REFS_TAIL + ANALOGY_OBJECT + ANALOGY_VERB)
+    anaphora = re.compile(target + r'\s*제\s*\d+\s*조[^「.!?。]*\.\s*이 경우'
+        + r'(?:(?![「.!?。]|이\s*법).)*?같은\s*(?:법\s*제\s*\d+\s*조|조\s*제\s*\d+\s*항)'
+        + REFS_TAIL + ANALOGY_OBJECT + ANALOGY_VERB)
+    for paragraph in re.split(r'(?m)(?=^\s*[①-⑳㉑-㉟㊱-㊿])', article):
         text = ' '.join(paragraph.split())
-        match = LCA_ANALOGY.search(text) or LCA_ANAPHORA.search(text)
-        if match:
+        if match := (direct.search(text) or anaphora.search(text)):
             return match.group(0)
     return None
 
@@ -330,7 +340,8 @@ def build(c, check):
                 if not (deem or period or apply_):
                     continue
                 ex = (period or deem)
-                excerpt = (ex.group(0)[:150] + ('…' if len(ex.group(0)) > 150 else '')) if ex else ''
+                phrase = ex.group(0) if ex else apply_
+                excerpt = phrase[:150] + ('…' if len(phrase) > 150 else '')
                 sp.append(f"| {d0['label']} | {cite_str('', a['key']).strip()} | {'○' if deem else ''} | {'○' if period else ''} | {'○' if apply_ else ''} | {excerpt.replace('|', '/')} |")
         gen_start['special'] = sp
     files[f'{start}/SKILL.md'] = gen_start

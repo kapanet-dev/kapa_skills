@@ -1,0 +1,17 @@
+[
+  {
+    "type": "same_rule",
+    "from": "skill/overlay-compensation-land-acquisition",
+    "to": "skill/lca-land-compensation",
+    "evidence": {
+      "path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/source.md",
+      "clause_id": "apps@2100000229230#810-5.6.3",
+      "quote": "2. 사업인정 후의 취득의 경우에는 사업인정고시일 전의 시점을 공시기준일로 하는 공시지가로서, 해당 토지에 대한 협의 또는 재결 당시 공시된 공시지가 중에서 해당 사업인정고시일에 가장 가까운 시점의 것으로 한다."
+    },
+    "status": "confirmed",
+    "decision": "사업인정 후 취득의 적용공시지가 선택",
+    "object": "취득하는 토지",
+    "source_version": "apps@2100000229230",
+    "note": "실무기준 [810-5.6.3-①-2]의 ‘협의 또는 재결 당시’에 대응하는 토지보상법 제70조제4항 원문은 ‘해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중’이다. 실무기준 스킬의 요약은 협의 일반이 아니라 협의 성립 시점이라는 법 문언으로 한정한다."
+  }
+]

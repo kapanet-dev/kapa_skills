@@ -105,7 +105,4 @@ description: 「국토계획법」 법 제10–17조의2·영: 광역계획권 �
 - [nlp-development-permit](../nlp-development-permit/SKILL.md) — `영 제13조`
 - [nlp-general](../nlp-general/SKILL.md) — `법 제10조`
 - [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md) — `법 제13조`, `영 제12조`
-
-**laws/public-works-acts**
-- [pwa-urban-housing-regional](../../public-works-acts/pwa-urban-housing-regional/SKILL.md) — `주택법 제2조 → 제11조, 제12조`
 <!-- END GENERATED:incoming -->

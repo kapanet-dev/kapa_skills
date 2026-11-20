@@ -98,8 +98,6 @@ description: 「부동산 가격공시법」 법 제3조–제9조·영·규칙�
 - `법 제24조` → [pda-committee-misc](../pda-committee-misc/SKILL.md)
 - `법 제25조` → [pda-committee-misc](../pda-committee-misc/SKILL.md)
 - `영 제13조: 「도시 및 주거환경정비법」 제2조` → [ura-general](../../urban-redevelopment-act/ura-general/SKILL.md)
-- `영 제5조: 「감정평가 및 감정평가사에 관한 법률」 제23조` → [apa-registration-office](../../appraisal-act/apa-registration-office/SKILL.md)
-- `영 제5조: 「감정평가 및 감정평가사에 관한 법률」 제24조` → [apa-registration-office](../../appraisal-act/apa-registration-office/SKILL.md)
 - `영 제5조: 「감정평가 및 감정평가사에 관한 법률」 제2조` → [apa-general](../../appraisal-act/apa-general/SKILL.md)
 - `영 제7조: 「국토의 계획 및 이용에 관한 법률」 제2조` → [nlp-general](../../national-land-planning-act/nlp-general/SKILL.md)
 - `영 제8조: 「감정평가 및 감정평가사에 관한 법률」 제9조` → [apa-appraisal-report-review](../../appraisal-act/apa-appraisal-report-review/SKILL.md)

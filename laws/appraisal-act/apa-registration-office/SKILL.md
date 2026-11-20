@@ -120,6 +120,6 @@ description: 「감정평가법」 법 제17–24조·영·규칙: 등록·갱�
 - [apa-duties-liability](../apa-duties-liability/SKILL.md) — `법 제21조`, `법 제23조`
 - [apa-general](../apa-general/SKILL.md) — `법 제21조`
 
-**laws/price-disclosure-act**
-- [pda-standard-land-price](../../price-disclosure-act/pda-standard-land-price/SKILL.md) — `영 제5조 → 제23조, 제24조`
+**laws/land-compensation-act**
+- [lca-expropriation-committee](../../land-compensation-act/lca-expropriation-committee/SKILL.md) — `규칙 제13조 → 제23조`
 <!-- END GENERATED:incoming -->

@@ -156,12 +156,14 @@ class Registry:
                            if node.split('/')[1].startswith('00-')
                            or PurePosixPath(path).parent.parent.name == 'workflows'
                            or node == 'skill/workflow-compensation-chain'}
+        self.navigation_owners = {node: node for node in self.navigation}
         for owner, file in [('workflow-appraisal', 'facets.md'), ('lookup-clause', 'terms.md')]:
             if skill_path := self.skills.get(f'skill/{owner}'):
                 path = relative(skill_path, file)
                 if (root / path).is_file():
                     self.paths[path] = node = f'document/{path}'
                     self.navigation[node] = path
+                    self.navigation_owners[node] = f'skill/{owner}'
         self.index = self.data(INDEX)
         self.articles = self.index['articles']
         self.standards = self.index['standards']
@@ -319,16 +321,25 @@ class Registry:
                     seen.add(dst)
                     yield record('read_with', node, dst, path, '함께 읽을 스킬', line)
         for node, path in self.navigation.items():
-            seen, section = set(), PurePosixPath(path).stem
-            text = GEN.sub(lambda m: '' if m[1] in {'refs', 'incoming'} else m[0], self.text(path))
-            for line in markdown_lines(text):
-                if heading := re.match(r'^#{1,6}\s+(.*)', line):
-                    section = heading[1]
-                for href in links(line):
-                    dst = self.paths.get(relative(path, href))
-                    if dst and dst != node and dst not in seen:
-                        seen.add(dst)
-                        yield record('routes_to', node, dst, path, section, line, 'candidate')
+            seen = set()
+            for section, line, dst in self.route_links(node):
+                if dst not in seen:
+                    seen.add(dst)
+                    yield record('routes_to', node, dst, path, section or PurePosixPath(path).stem, line, 'candidate')
+
+    def route_links(self, node):
+        path = self.navigation.get(node)
+        if path is None:
+            return
+        section = None
+        text = GEN.sub(lambda m: '' if m[1] in {'refs', 'incoming'} else m[0], self.text(path))
+        for line in markdown_lines(text):
+            if heading := re.match(r'^#{1,6}\s+(.*)', line):
+                section = heading[1]
+            for href in links(line):
+                dst = self.paths.get(relative(path, href))
+                if dst and dst != node:
+                    yield section, line, dst
 
     def sidecars(self):
         schema = self.data(SCHEMA)
@@ -347,11 +358,15 @@ class Registry:
                 continue
             for edge in data:
                 evidence = edge['evidence']
-                if evidence['path'] not in {path, relative(path, 'source.md')}:
-                    self.errors.append(f'{sidecar}: evidence must be owned by {node}')
                 src = edge['from']
-                if self.kind(src) == 'skill' and src != node:
-                    self.errors.append(f'{sidecar}: from must be owned by {node}')
+                if edge['type'] == 'routes_to':
+                    if self.navigation_owners.get(src) != node:
+                        self.errors.append(f'{sidecar}: navigation source must be owned by {node}')
+                else:
+                    if evidence['path'] not in {path, relative(path, 'source.md')}:
+                        self.errors.append(f'{sidecar}: evidence must be owned by {node}')
+                    if self.kind(src) == 'skill' and src != node:
+                        self.errors.append(f'{sidecar}: from must be owned by {node}')
                 if edge['type'] in {'renumbered_to', 'same_rule', 'delegates_to', 'applies_by_analogy', 'overrides'}:
                     if not evidence['path'].endswith('/source.md'):
                         self.errors.append(f'{sidecar}: source.md evidence required')
@@ -381,6 +396,14 @@ class Registry:
         if version and (version not in self.versions or version != ev['clause_id'].split('#')[0]):
             issues.append(f'{label}: invalid source_version {version}')
         path = ev['path']
+        if t == 'routes_to' and edge['status'] == 'confirmed':
+            if not edge.get('when', '').strip():
+                issues.append(f'{label}: confirmed route requires when')
+            if self.navigation.get(src) != path or not any(
+                    section == ev['clause_id'] and target == dst and ev['quote'] in line
+                    for section, line, target in self.route_links(src)):
+                issues.append(f'{label}: evidence must match the destination link under a real heading in its navigation document')
+            return
         text = ''
         if path in self.evidence_paths and (self.root / path).is_file():
             text = self.anchored(path, ev['clause_id']) if path.endswith('/source.md') else self.text(path)
@@ -407,7 +430,8 @@ class Registry:
                 stale[self.law_names[src[1].split('@')[0]], src[2]] = LAW.fullmatch(edge['to'])[2]
         for path in self.skills.values():
             human = GEN.sub('\n\n', self.text(path))
-            missing = {mention for paragraph in paragraphs(human) for mention in stale_mentions(paragraph, stale)}
+            missing = {mention for paragraph, child in paragraph_contexts(human)
+                       for mention in stale_mentions(paragraph, stale, child)}
             for law, old, current in sorted(missing):
                 self.warnings.append(f'{path}: {law} {display(old)} → {display(current)} 현행 대응 표시 없음')
 
@@ -476,18 +500,60 @@ def paragraphs(text):
         yield ' '.join(para)
 
 
-def stale_mentions(paragraph, stale):
+def paragraph_contexts(text):
+    """Yield a paragraph and, at most, its immediately following nested list item."""
+    blocks = list(paragraphs(text))
+    for i, para in enumerate(blocks):
+        child = blocks[i + 1] if i + 1 < len(blocks) else ''
+        parent_item, child_item = ITEM.match(para), ITEM.match(child)
+        nested = parent_item and child_item and len(child) - len(child.lstrip()) > len(para) - len(para.lstrip())
+        yield para, child if nested else ''
+
+
+# Inline explicit law labels reset the context before an unrelated current number.
+LAW_LABEL = re.compile(r'「[^」]+」|(?<![가-힣])[가-힣]+법(?:\s+시행(?:령|규칙))?(?![가-힣])')
+CURRENT_MARK = re.compile(r'저장소\s+수록\s+판본(?:에서(?:는)?|상)?|현행|→|내용상\s*대응')
+LOOKUP_NUMBER = r'(?:제\s*\d+\s*조|별표\s*\d+)(?:\s*의\s*\d+)?'
+LOOKUP_UNIT = rf'(?:{LAW_LABEL.pattern}\s+)?{LOOKUP_NUMBER}'
+LOOKUP_TAIL = re.compile(rf'\({LOOKUP_UNIT}(?:\s*(?:[·ㆍ,]|및)\s*{LOOKUP_UNIT})*\)\.?$')
+
+
+def stale_mentions(paragraph, stale, child=''):
     paragraph = paragraph.replace('`', '').replace('**', '')
+    child = child.replace('`', '').replace('**', '')
+    # Exclude parenthetical indexes in navigation/verification prompts, not substantive prose.
+    if index := LOOKUP_TAIL.search(paragraph):
+        intro = paragraph[:index.start()].rstrip()
+        if ((intro.endswith('함께 읽는다') and links(intro)) or
+                (intro.endswith('확인한다') and re.match(r'^\s*- \[ \]', intro))):
+            paragraph = intro
     for (law, old), current in stale.items():
         prefix = r'(?<![가-힣])' + law_name(law) + r'」?\s*'
         # A law label governs the immediately following article list, not the whole paragraph.
         sequence = (r'(?:구\s*)?(?:(?:제\s*\d+\s*조(?:의\d+)?(?:\s*제\d+[항호])*|별표\s*\d+)'
-                    r'(?:\([^()]*\))?\s*(?:[·ㆍ,]|및|와|과)?\s*(?:구\s+)?)*')
-        if re.search(prefix + sequence + exact_number(display(old)), paragraph):
-            actual = re.search(exact_number(display(current)), paragraph)
-            marker = re.search(r'현행|→|내용상 대응', paragraph)
-            if not (actual and marker):
-                yield law, old, current
+                    r'(?:\s*관련)?(?:\([^()]*\))?\s*(?:[·ㆍ,]|및|와|과)?\s*(?:구\s+)?)*')
+        if not (mention := re.search(prefix + sequence + exact_number(display(old)), paragraph)):
+            continue
+        tail = paragraph[mention.end():] + ('\n' + child if child else '')
+        exact = re.compile(exact_number(display(current)))
+        marker = False
+        context = True  # Inherited from the explicit old-number citation.
+        cursor = 0
+        for token in sorted([*LAW_LABEL.finditer(tail), *CURRENT_MARK.finditer(tail), *exact.finditer(tail)],
+                            key=lambda m: m.start()):
+            if token.start() < cursor:
+                continue
+            cursor = token.end()
+            if LAW_LABEL.fullmatch(token[0]):
+                context = bool(re.fullmatch(law_name(law), token[0].strip('「」')))
+                if not context:
+                    marker = False
+            elif CURRENT_MARK.fullmatch(token[0]):
+                marker = True
+            elif context and marker:
+                break
+        else:
+            yield law, old, current
 
 
 def cycles(graph):

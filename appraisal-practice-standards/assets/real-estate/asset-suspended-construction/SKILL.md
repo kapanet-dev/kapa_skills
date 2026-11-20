@@ -58,6 +58,7 @@ description: 감정평가 실무기준 [610-7] 공사중단 건축물등의 현�
 이 스킬의 원문이 인용하는 관계법령 조문 (laws/ 컬렉션):
 - `「건축법」 제21조` → [rel-building-housing](../../../../laws/related-provisions/rel-building-housing/SKILL.md)
 - `「주택법」 제16조` → [rel-building-housing](../../../../laws/related-provisions/rel-building-housing/SKILL.md)
+- `「공사중단 장기방치 건축물의 정비 등에 관한 특별조치법 시행령」 제9조의2` → [rel-building-housing](../../../../laws/related-provisions/rel-building-housing/SKILL.md)
 
 > 원문의 `[코드]` 인용을 자동 추출한 목록이라 완전한 체크리스트가 아니다. "[100 총칙]부터 [600 물건별 감정평가]까지" 같은 범위 인용은 첫 조항만 잡히고, 관계법규(「…법」) 인용은 포함하지 않는다.
 <!-- END GENERATED:refs -->
