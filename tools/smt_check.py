@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from relations import Registry, RULE, identity, relative
+from relations import Registry, identity
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = Path(__file__).with_name('smt_subset.json')
@@ -53,6 +53,8 @@ def confirmed_edges(registry):
             continue
         if key in edges:
             registry.errors.append(f'duplicate confirmed edge: {key}')
+        if key[0] == 'overrides' and 'decision' not in edge:
+            registry.errors.append(f'confirmed overrides requires a decision for projection: {key}')
         registry.lint(edge)
         edges[key] = edge
     if registry.errors:
@@ -64,30 +66,17 @@ def check_evidence(registry, ev, skill_path, label):
     fields(ev, ('path', 'clause_id', 'quote'))
     if not all(isinstance(v, str) and v.strip() for v in ev.values()):
         raise ValueError(f'{label}: expected nonempty evidence strings')
-    path, clause, quote = (ev[k] for k in ('path', 'clause_id', 'quote'))
-    source = relative(skill_path, 'source.md')
-    if path not in (skill_path, source):
-        raise ValueError(f'{label}: evidence must belong to {skill_path}')
-    if registry.kind(clause) in RULE:
-        if registry.source_for(clause) != source or not registry.anchored(source, clause):
-            raise ValueError(f'{label}: missing or unowned source clause {clause}')
-        text = registry.anchored(source, clause) if path == source else registry.text(path)
-    elif path == skill_path and clause.startswith('heading:'):
-        spans = re.split(r'(?m)^#{1,6} +(.+)\n', registry.text(path))
-        text = next((body for heading, body in zip(spans[1::2], spans[2::2])
-                     if heading == clause.removeprefix('heading:') and quote in body), '')
-    else:
-        raise ValueError(f'{label}: invalid clause_id {clause}')
-    if quote not in text:
-        raise ValueError(f'{label}: evidence quote missing at {path}#{clause}')
-    return clause
+    try:
+        return registry.skill_evidence(ev, skill_path)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f'{label}: {exc}') from exc
 
 
 def options(value):
     return value if isinstance(value, list) else [value]
 
 
-def check_link(ref, clauses, skill, edges, label):
+def check_link(ref, evidence, clauses, skill, edges, label):
     fields(ref, ('type', 'clause_id'))
     kind, anchor = ref['type'], ref['clause_id']
     if kind not in ('same_rule', 'applies_by_analogy', 'delegates_to'):
@@ -96,8 +85,10 @@ def check_link(ref, clauses, skill, edges, label):
     for e in edges:
         if e['type'] != kind or e['evidence']['clause_id'] != anchor:
             continue
-        if kind == 'same_rule' and skill in (e['from'], e['to']):
-            matches.append(e)
+        if kind == 'same_rule':
+            endpoint = e['evidence'] if skill == e['from'] else e.get('target_evidence') if skill == e['to'] else None
+            if endpoint and all(evidence[k] == endpoint[k] for k in ('path', 'clause_id')) and evidence['quote'] in endpoint['quote']:
+                matches.append(e)
         elif kind == 'applies_by_analogy' and e['from'] in clauses:
             matches.append(e)
         elif kind == 'delegates_to' and any(c == e['to'] or c.startswith(e['to'] + '-') for c in clauses):
@@ -107,29 +98,31 @@ def check_link(ref, clauses, skill, edges, label):
 
 
 def compile_priorities(rules, owners, edges):
-    """A registered edge with both endpoints in this model must project to a changed action."""
+    """Project a registered edge only where both endpoints model its decision."""
+    def effects(rule, action):
+        return {side for side in EFFECTS if action in rule.get(side, [])}
+
     pairs = set()
     for e in edges:
         if e['type'] != 'overrides':
             continue
-        src, dst = e['from'], e['to']
-        if src not in owners or dst not in owners:
+        src, dst, decision = (e[k] for k in ('from', 'to', 'decision'))
+        highs, lows = (owners.get((clause, decision), ()) for clause in (src, dst))
+        if not highs or not lows:
             continue
-        used = False
-        for high, low in product(owners[src], owners[dst]):
-            if high == low:
-                continue
-            h, l = (rules[i] for i in (high, low))
-            hg, lg = h['applies_when'], l['applies_when']
-            if any(set(options(hg[k])).isdisjoint(options(lg[k])) for k in hg.keys() & lg.keys()):
-                continue
-            shared = {a for side in EFFECTS for a in h.get(side, [])} & {
-                a for side in EFFECTS for a in l.get(side, [])}
-            if any(any((a in h.get(side, [])) != (a in l.get(side, [])) for side in EFFECTS) for a in shared):
-                pairs.add((high, low))
-                used = True
-        if not used:
-            raise ValueError(f'unreflected confirmed overrides {src} -> {dst}: no overlapping rules with a shared action and changed effect')
+        for low in lows:
+            l = rules[low]
+            lg = l['applies_when']
+            overlap = [high for high in highs if high != low and all(
+                not set(options(v)).isdisjoint(options(lg[k]))
+                for k, v in rules[high]['applies_when'].items() if k in lg)]
+            for action in sorted({a for side in EFFECTS for a in l.get(side, [])}):
+                covering = [high for high in overlap if (effect := effects(rules[high], action))
+                            and effect != effects(l, action)]
+                if not covering:
+                    raise ValueError(f'unreflected confirmed overrides {src} -> {dst} ({decision}): '
+                                     f'{low}/{action} has no overlapping replacement effect')
+                pairs.update((high, low) for high in covering)
     for high, low in sorted(pairs):
         rules[high].setdefault('overrides', []).append(low)
 
@@ -162,12 +155,13 @@ def validate(data):
     actions = set(names(data['actions'])) | {'read:' + s.removeprefix('skill/') for s in registry.skills}
     rules = {}
     owners = defaultdict(list)
+    priority_clauses = {e[k] for e in edges if e['type'] == 'overrides' for k in ('from', 'to')}
     for skill, group in data['skills'].items():
         node = 'skill/' + skill
         if node not in registry.skills or not isinstance(group, list) or not group:
             raise ValueError(f'unknown or empty skill: {skill}')
         for r in group:
-            fields(r, ('id', 'evidence', 'applies_when'), (*EFFECTS, 'support', 'relation', 'overrides'))
+            fields(r, ('id', 'evidence', 'applies_when'), (*EFFECTS, 'support', 'relation', 'decision', 'overrides'))
             rid = r['id']
             if not isinstance(rid, str) or not rid or rid in rules:
                 raise ValueError(f'invalid or duplicate rule id: {rid}')
@@ -180,13 +174,16 @@ def validate(data):
                 raise ValueError(f'{rid}: expected support evidence list')
             clauses = {primary, *(check_evidence(registry, ev, path, rid) for ev in extra)}
             if 'relation' in r:
-                check_link(r['relation'], clauses, node, edges, rid)
+                check_link(r['relation'], r['evidence'], clauses, node, edges, rid)
             check_guard(r['applies_when'], domains, rid)
             used = {a for side in EFFECTS for a in names(r.get(side, []))}
             if not used or used - actions:
                 raise ValueError(f'{rid}: missing or unknown action {used - actions}')
+            decision = r.get('decision')
+            if ('decision' in r or clauses & priority_clauses) and (not isinstance(decision, str) or not decision.strip()):
+                raise ValueError(f'{rid}: expected a named decision for override scope')
             for clause in clauses:
-                owners[clause].append(rid)
+                owners[clause, decision].append(rid)
             rules[rid] = dict(r, skill=skill)
     compile_priorities(rules, owners, edges)
     groups = data.get('exclusive', {})

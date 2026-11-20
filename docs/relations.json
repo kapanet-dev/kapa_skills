@@ -46107,6 +46107,11 @@
   "object": "감정평가조건을 부가한 감정평가서",
   "source_version": "apps@2100000229230",
   "status": "confirmed",
+  "target_evidence": {
+   "clause_id": "heading:절차",
+   "path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md",
+   "quote": "감정평가관계법규에 조건 부가 규정이 있어 그에 따라 붙인 경우에는 합리성·적법성·실현가능성 검토를 요구하지 않으며, 위 기재는 해당 법령을 적는 것으로 갈음할 수 있다([300-5.2]·[300-5.3])."
+  },
   "to": "skill/workflow-report-review",
   "type": "same_rule"
  },
@@ -46122,6 +46127,11 @@
   "object": "취득하는 토지",
   "source_version": "apps@2100000229230",
   "status": "confirmed",
+  "target_evidence": {
+   "clause_id": "law/009295@289333#a70-p4",
+   "path": "laws/land-compensation-act/lca-land-compensation/SKILL.md",
+   "quote": "사업인정 후는 고시일 전을 공시기준일로 하면서 협의 성립 또는 재결 당시 공시된 것 중 사업인정고시일에 가장 가까운 공시지가를 쓴다."
+  },
   "to": "skill/lca-land-compensation",
   "type": "same_rule"
  }

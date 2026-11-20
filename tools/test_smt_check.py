@@ -52,12 +52,28 @@ class SourceTests(unittest.TestCase):
 
     def test_confirmed_priority_is_projected_and_unmapped_effect_fails(self):
         data = pilot()
-        self.assertEqual(smt.validate(data)['announcement']['overrides'],
-                         ['p4-candidate-by-cutoff', 'post-recognition', 'pre-agreement'])
+        self.assertEqual(smt.validate(data)['announcement']['overrides'], ['post-recognition', 'pre-agreement'])
         announcement = next(r for r in data['skills']['lca-land-compensation'] if r['id'] == 'announcement')
-        del announcement['forbids']
-        with self.assertRaisesRegex(ValueError, 'unreflected confirmed overrides'):
+        announcement['forbids'].remove('price-at-recognition')  # Keep the pre-agreement effect intact.
+        with self.assertRaisesRegex(ValueError, r'unreflected confirmed overrides .*post-recognition/price-at-recognition'):
             smt.validate(data)
+
+    def test_unrelated_decision_in_same_clause_does_not_mark_override_in_scope(self):
+        data = pilot()
+        data['skills']['pwa-transport'] = [r for r in data['skills']['pwa-transport'] if r['id'] == 'road-deemed']
+        rules = smt.validate(data)
+        self.assertNotIn('overrides', rules['road-deemed'])
+        self.assertNotIn('road-filing-in-works', rules)
+
+    def test_same_rule_reference_requires_matching_endpoint_evidence(self):
+        for source, wrong in [('post-recognition', 'restricted'),
+                              ('review-statute-disclosure-sufficient', 'review-other-condition-details')]:
+            with self.subTest(wrong=wrong):
+                data = pilot()
+                rules = {r['id']: r for group in data['skills'].values() for r in group}
+                rules[wrong]['relation'] = rules[source].pop('relation')
+                with self.assertRaisesRegex(ValueError, 'expected unique confirmed same_rule'):
+                    smt.validate(data)
 
     def test_semantic_reference_must_match_confirmed_relation(self):
         data = pilot()
@@ -116,6 +132,7 @@ class WitnessTests(unittest.TestCase):
         self.assertGreaterEqual(len(findings), 1)
         for fragment in expected:
             self.assertTrue(any(fragment in line for line in findings), findings)
+        return findings
 
     def test_real_subset_and_adjacent_boundaries(self):
         self.run_model(0, 'findings: 0')
@@ -183,19 +200,18 @@ class WitnessTests(unittest.TestCase):
     def test_road_deadline_priority_removed_yields_permission_conflict(self):
         self.data = pilot()
         self.assertEqual(smt.validate(self.data)['road-filing-in-works']['overrides'], ['general-filing-after-year'])
-        self.run_rules(lambda r: r['road-filing-in-works'].pop('overrides'),
-                       'road-filing-day-after: permission-conflict: file-initial-taking-adjudication',
-                       'filing_day=2026-06-11')
+        findings = self.run_rules(lambda r: r['road-filing-in-works'].pop('overrides'),
+                                  'road-filing-day-after: permission-conflict: file-initial-taking-adjudication',
+                                  'filing_day=day-after-expiry')
+        self.assertEqual(len(findings), 3)
+        self.assertEqual(sum('permission-conflict:' in f for f in findings), 2)
+        self.assertEqual(sum('expect-not-forbidden:' in f for f in findings), 1)
 
     def test_road_deadline_off_by_one_day(self):
         self.data = pilot()
-        case = self.data['cases']['ordinary-filing-day-before']
-        self.data['cases']['ordinary-filing-final-day'] = {**case, 'facts': {**case['facts'], 'filing_day': '2026-06-10'}}
-        self.run_model(0, 'case ordinary-filing-final-day: PASS', 'findings: 0')
-
         def mutate(rules):
-            rules['general-filing-after-year']['applies_when']['filing_day'] = ['2026-06-10', '2026-06-11']
-        self.run_rules(mutate, 'ordinary-filing-final-day: expect-not-forbidden', 'filing_day=2026-06-10')
+            rules['general-filing-after-year']['applies_when']['filing_day'] = ['last-day', 'day-after-expiry']
+        self.run_rules(mutate, 'ordinary-filing-final-day: expect-not-forbidden', 'filing_day=last-day')
 
     def test_ignoring_early_demolition_proviso_makes_two_dates_conflict(self):
         self.data = pilot()
@@ -204,15 +220,15 @@ class WitnessTests(unittest.TestCase):
 
     def test_ura_analogy_does_not_cover_ordered_matters(self):
         self.data = pilot()
-        self.run_rules(lambda r: r['ura-taking-analogy']['applies_when'].update(
-            ura_taking_matter=['left-to-analogy', 'specifically-regulated']),
-            'ura-specific-and-separate-talks: expect-not-required')
+        self.run_rules(lambda r: r['ura-taking-analogy']['applies_when'].pop('ura_issue_separately_regulated'),
+                       'ura-specific-and-separate-talks: expect-not-required')
 
     def test_missing_notice_threshold_changes_price_basis(self):
         self.data = pilot()
-        self.run_rules(lambda r: r['announcement']['applies_when'].pop('notice_relative_change_met'),
-                       'notice-one-threshold-missing: missing-requirement',
-                       'notice-one-threshold-missing: expect-not-required', 'notice_relative_change_met=no')
+        findings = self.run_rules(lambda r: r['announcement']['applies_when'].pop('notice_relative_change_met'),
+                                  'notice-one-threshold-missing: missing-requirement',
+                                  'notice-one-threshold-missing: expect-not-required', 'notice_relative_change_met=no')
+        self.assertEqual(len(findings), 2)
 
     def test_replacing_settlement_with_start_of_talks_rejects_timely_price(self):
         self.data = pilot()
@@ -220,7 +236,25 @@ class WitnessTests(unittest.TestCase):
             guard = rules['p4-candidate-after-cutoff']['applies_when']
             guard['p4_candidate_publication'] = [guard['p4_candidate_publication'],
                                                  'after-talks-by-settlement-or-award']
-        self.run_rules(mutate, 'p4-settlement-not-start: obligation-conflict: retain-post-recognition-candidate')
+        self.run_rules(mutate, 'p4-settlement-not-start: obligation-conflict: classify-candidate-as-p4-eligible')
+
+    def test_removing_p4_reference_date_guard_accepts_ineligible_candidate(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['p4-candidate-by-cutoff']['applies_when'].pop('p4_reference_date'),
+                       'p4-reference-on-or-after-notice: obligation-conflict: classify-candidate-as-p4-eligible')
+
+    def test_p5_supersedes_p4_selection_not_candidate_eligibility(self):
+        self.data = pilot()
+        def mutate(rules):
+            rules['announcement']['forbids'].append('classify-candidate-as-p4-eligible')
+            rules['announcement']['overrides'].append('p4-candidate-by-cutoff')
+        self.run_rules(mutate, 'p5-does-not-disqualify-candidate: missing-requirement',
+                       'p5-does-not-disqualify-candidate: expect-not-forbidden')
+
+    def test_unknown_change_time_is_not_forced_into_either_known_basis(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['change-transition']['applies_when'].pop('change_time_known'),
+                       'historic-district-change-date-unknown: expect-not-required', 'change_time_known=no')
 
     def test_losing_condition_citation_proviso_flags_a_compliant_report(self):
         self.data = pilot()

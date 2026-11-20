@@ -228,6 +228,26 @@ class Registry:
                 text = next((p for p in re.split(pattern, text) if p.lstrip().startswith(number + '.')), '')
         return text
 
+    def skill_evidence(self, ev, skill_path):
+        """Check a literal excerpt in an owned clause, summary, or heading span."""
+        path, clause, quote = (ev[k] for k in ('path', 'clause_id', 'quote'))
+        source = relative(skill_path, 'source.md')
+        if path not in (skill_path, source):
+            raise ValueError(f'evidence must belong to {skill_path}')
+        if self.kind(clause) in RULE:
+            if self.source_for(clause) != source or not self.anchored(source, clause):
+                raise ValueError(f'missing or unowned source clause {clause}')
+            text = self.anchored(source, clause) if path == source else self.text(path)
+        elif path == skill_path and clause.startswith('heading:'):
+            spans = re.split(r'(?m)^#{1,6} +(.+)(?:\n|$)', self.text(path))
+            text = next((body for heading, body in zip(spans[1::2], spans[2::2])
+                         if heading == clause.removeprefix('heading:') and quote in body), '')
+        else:
+            raise ValueError(f'invalid clause_id {clause}')
+        if quote not in text:
+            raise ValueError(f'evidence quote missing at {path}#{clause}')
+        return clause
+
     def source_for(self, node):
         if m := LAW.fullmatch(node):
             if m[2] and m[2].startswith('annex'):
@@ -392,6 +412,14 @@ class Registry:
             issues.append(f'{label}: renumbering must preserve law and endpoint kind')
         if t not in SEMANTIC and edge.keys() - {'type', 'from', 'to', 'evidence', 'status'}:
             issues.append(f'{label}: semantic fields not permitted')
+        if 'target_evidence' in edge:
+            if t != 'same_rule' or dst not in self.skills:
+                issues.append(f'{label}: target_evidence requires a same_rule destination skill')
+            else:
+                try:
+                    self.skill_evidence(edge['target_evidence'], self.skills[dst])
+                except (ValueError, OSError) as exc:
+                    issues.append(f'{label}: invalid target evidence: {exc}')
         version = edge.get('source_version')
         if version and (version not in self.versions or version != ev['clause_id'].split('#')[0]):
             issues.append(f'{label}: invalid source_version {version}')

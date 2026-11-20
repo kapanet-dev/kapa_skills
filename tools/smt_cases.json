@@ -22,10 +22,8 @@
     "facility_purchase": ["no","yes"],
     "special_purchase_rule": ["no","yes"],
     "initial_filing": ["none","ordinary","road"],
-    "filing_day": ["outside-fixture","2026-06-09","2026-06-10","2026-06-11"],
+    "filing_day": ["outside-fixture","day-before-expiry","last-day","day-after-expiry"],
     "road_works_active": ["no","yes"],
-    "ura_taking_matter": ["none","left-to-analogy","specifically-regulated"],
-    "ura_housing_relocation_cutoff": ["no","yes"],
     "ura_nonapplicant_talks_expired_unsettled": ["no","yes"],
     "ordinary_compensation_negotiation": ["no","yes"],
     "notice_event": ["no","yes"],
@@ -39,7 +37,11 @@
     "minister_commission_choice": ["ordinary","eligible-multiple","eligible-single"],
     "entrusted_standard_price_survey": ["no","yes"],
     "ordinary_individual_parcel_appraisal": ["no","yes"],
-    "parcel_sale_choice": ["no-appropriate-sale","appropriate-not-elected","appropriate-elected"]
+    "parcel_sale_choice": ["no-appropriate-sale","appropriate-not-elected","appropriate-elected"],
+    "p4_reference_date": ["not-tested","before-recognition-notice","on-or-after-recognition-notice"],
+    "change_time_known": ["no","yes"],
+    "ura_taking_issue": ["none","land-taking-compensation-valuation-date","housing-relocation-eligibility-date"],
+    "ura_issue_separately_regulated": ["not-checked","no","yes"]
   },
   "actions": [
     "recognize-road-notice",
@@ -67,7 +69,7 @@
     "use-ura-inspection-notice-for-housing-relocation",
     "pursue-nonapplicant-remedy-within-60-days",
     "allow-30-days-ordinary-compensation-talks",
-    "retain-post-recognition-candidate-for-ranking",
+    "classify-candidate-as-p4-eligible",
     "cite-condition-statute-in-lieu",
     "flag-missing-condition-disclosure",
     "minister-publish-standard-parcel-price",
@@ -85,8 +87,8 @@
       {"id": "purpose-review","evidence": {"path": "laws/workflow-compensation-chain/SKILL.md","clause_id": "heading:1. 출발점을 파악한다","quote": "원문 문구로 판단하고 근거를 남긴다"},"applies_when": {"facility_purchase": "yes","special_purchase_rule": "no"},"requires": ["review-restriction-purpose"]}
     ],
     "pwa-transport": [
-      {"id": "road-deemed","evidence": {"path": "laws/public-works-acts/pwa-transport/SKILL.md","clause_id": "law/001821@284465#a82-p2","quote": "제25조의 도로구역 결정·변경과 그 고시를 사업인정 및 사업인정고시로 본다."},"applies_when": {"road_decision_notice": "yes"},"requires": ["recognize-road-notice"]},
-      {"id": "road-filing-in-works","evidence": {"path": "laws/public-works-acts/pwa-transport/source.md","clause_id": "law/001821@284465#a82-p2","quote": "도로공사의 시행기간에 재결을 신청할 수 있다."},"applies_when": {"initial_filing": "road","road_decision_notice": "yes","road_works_active": "yes"},"permits": ["file-initial-taking-adjudication"]}
+      {"id": "road-deemed","evidence": {"path": "laws/public-works-acts/pwa-transport/SKILL.md","clause_id": "law/001821@284465#a82-p2","quote": "제25조의 도로구역 결정·변경과 그 고시를 사업인정 및 사업인정고시로 본다."},"applies_when": {"road_decision_notice": "yes"},"requires": ["recognize-road-notice"],"decision": "사업인정 및 사업인정고시 의제"},
+      {"id": "road-filing-in-works","evidence": {"path": "laws/public-works-acts/pwa-transport/source.md","clause_id": "law/001821@284465#a82-p2","quote": "도로공사의 시행기간에 재결을 신청할 수 있다."},"applies_when": {"initial_filing": "road","road_decision_notice": "yes","road_works_active": "yes"},"permits": ["file-initial-taking-adjudication"],"decision": "재결신청 기간"}
     ],
     "lca-compensation-principles": [
       {"id": "exclude-effect","evidence": {"path": "laws/land-compensation-act/lca-compensation-principles/SKILL.md","clause_id": "law/009295@289333#a67-p2","quote": "해당 사업으로 인한 가격 변동은 고려하지 않는다"},"applies_when": {"acquisition": "yes"},"forbids": ["include-project-price-effect"]}
@@ -94,19 +96,20 @@
     "lca-land-compensation": [
       {"id": "restricted","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a23-p1","quote": "공법상 제한은 제한 상태대로 평가하되"},"applies_when": {"acquisition": "yes","restriction": "ordinary"},"requires": ["include-restriction"]},
       {"id": "direct-purpose","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a23-p1","quote": "해당 사업의 직접 목적 제한은 없는 상태를 상정한다"},"applies_when": {"acquisition": "yes","restriction": "project"},"forbids": ["include-restriction"]},
-      {"id": "post-recognition","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p4","quote": "협의 성립 또는 재결 당시 공시된 것 중 사업인정고시일에 가장 가까운 공시지가를 쓴다"},"applies_when": {"acquisition": "yes","recognition": "post"},"requires": ["price-at-recognition"],"relation": {"type": "same_rule","clause_id": "apps@2100000229230#810-5.6.3"}},
+      {"id": "post-recognition","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p4","quote": "협의 성립 또는 재결 당시 공시된 것 중 사업인정고시일에 가장 가까운 공시지가를 쓴다"},"applies_when": {"acquisition": "yes","recognition": "post"},"requires": ["price-at-recognition"],"relation": {"type": "same_rule","clause_id": "apps@2100000229230#810-5.6.3"},"decision": "취득 토지의 적용공시지가 선택"},
       {"id": "remainder-loss","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a32-p1","quote": "편입 전 잔여지 가격 − 편입 후 잔여지 가격"},"applies_when": {"partial_take": "yes","remainder_price_loss": "yes"},"requires": ["remainder-price-difference"]},
-      {"id": "change-use","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a24","quote": "불법형질변경토지는 건축·용도변경 또는 형질변경 당시의 이용상황을 상정한다"},"applies_when": {"acquisition": "yes","illegal_change": "yes","in_district_19950107": "no"},"requires": ["use-change-date-use"]},
+      {"id": "change-use","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a24","quote": "불법형질변경토지는 건축·용도변경 또는 형질변경 당시의 이용상황을 상정한다"},"applies_when": {"acquisition": "yes","illegal_change": "yes","in_district_19950107": "no","change_time_known": "yes"},"requires": ["use-change-date-use"]},
       {"id": "unpaid-proxy","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a25-p1","quote": "알 수 없으면 당시 지목과 인근 이용상황 등을 참작하고"},"applies_when": {"acquisition": "yes","unpaid": "yes","prior_use": "unknown"},"requires": ["use-prior-use-proxies"]},
       {"id": "unpaid-label","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a25-p2","quote": "의뢰서에 미지급용지임을 표시한다"},"applies_when": {"acquisition": "yes","unpaid": "yes"},"requires": ["label-unpaid-request"]},
-      {"id": "pre-agreement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p3","quote": "사업인정 전 협의는 가격시점에 공시된 것 중 가격시점에 가장 가까운 공시지가"},"applies_when": {"acquisition": "yes","recognition": "pre-agreement"},"requires": ["price-at-valuation"]},
-      {"id": "announcement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p5","quote": "가격시점에 공시된 것으로서 공고·고시일에 가장 가까운 것을 쓴다"},"applies_when": {"acquisition": "yes","recognition": ["pre-agreement","post"],"area_class": "ordinary","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"requires": ["price-at-announcement"],"forbids": ["price-at-valuation","price-at-recognition","retain-post-recognition-candidate-for-ranking"],"support": [{"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009451@285977#a38-2-p1","quote": "도로, 철도 또는 하천 관련 사업을 제외한 사업으로서 다음 각 호를 모두 충족하는 경우로 한다."}]},
-      {"id": "p4-candidate-by-cutoff","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중"},"applies_when": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award"},"requires": ["retain-post-recognition-candidate-for-ranking"]},
-      {"id": "p4-candidate-after-cutoff","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중"},"applies_when": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-settlement-or-award"},"forbids": ["retain-post-recognition-candidate-for-ranking"]}
+      {"id": "pre-agreement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p3","quote": "사업인정 전 협의는 가격시점에 공시된 것 중 가격시점에 가장 가까운 공시지가"},"applies_when": {"acquisition": "yes","recognition": "pre-agreement"},"requires": ["price-at-valuation"],"decision": "취득 토지의 적용공시지가 선택"},
+      {"id": "announcement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p5","quote": "가격시점에 공시된 것으로서 공고·고시일에 가장 가까운 것을 쓴다"},"applies_when": {"acquisition": "yes","recognition": ["pre-agreement","post"],"area_class": "ordinary","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"requires": ["price-at-announcement"],"forbids": ["price-at-valuation","price-at-recognition"],"support": [{"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009451@285977#a38-2-p1","quote": "도로, 철도 또는 하천 관련 사업을 제외한 사업으로서 다음 각 호를 모두 충족하는 경우로 한다."}],"decision": "취득 토지의 적용공시지가 선택"},
+      {"id": "p4-candidate-by-cutoff","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "사업인정고시일 전의 시점을 공시기준일로 하는 공시지가로서, 해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중"},"applies_when": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award","p4_reference_date": "before-recognition-notice"},"requires": ["classify-candidate-as-p4-eligible"],"decision": "제70조제4항의 후보 적격성 검토"},
+      {"id": "p4-candidate-after-cutoff","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중"},"applies_when": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-settlement-or-award"},"forbids": ["classify-candidate-as-p4-eligible"],"decision": "제70조제4항의 후보 적격성 검토"},
+      {"id": "p4-candidate-reference-too-late","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "사업인정고시일 전의 시점을 공시기준일로 하는 공시지가로서"},"applies_when": {"acquisition": "yes","recognition": "post","p4_reference_date": "on-or-after-recognition-notice"},"forbids": ["classify-candidate-as-p4-eligible"],"decision": "제70조제4항의 후보 적격성 검토"}
     ],
     "ura-management-disposal-plan": [
       {"id": "early-permit-date","evidence": {"path": "laws/urban-redevelopment-act/ura-management-disposal-plan/SKILL.md","clause_id": "law/009410@284065#a74-p1-i5","quote": "사업시행계획인가 전에 법 제81조제3항에 따라 철거된 건축물은 시장·군수등에게 허가를 받은 날 기준 가격"},"applies_when": {"original_asset": "yes","early_demolition_81_3": "yes"},"requires": ["original-use-demolition-permit-date"],"forbids": ["original-use-approval-date"]},
-      {"id": "settlement-talks","evidence": {"path": "laws/urban-redevelopment-act/ura-management-disposal-plan/SKILL.md","clause_id": "law/009410@284065#a73-p1","quote": "분양 미신청자 등과는 관리처분계획 인가·고시 다음 날부터 90일 이내에 손실보상 협의를 하여야 하고"},"applies_when": {"nonapplicant": "yes","plan_notice": "yes"},"requires": ["negotiate-nonapplicant-within-90-days"]},
+      {"id": "settlement-talks","evidence": {"path": "laws/urban-redevelopment-act/ura-management-disposal-plan/SKILL.md","clause_id": "law/009410@284065#a73-p1","quote": "분양 미신청자 등과는 관리처분계획 인가·고시 다음 날부터 90일 이내에 손실보상 협의를 하여야 한다"},"applies_when": {"nonapplicant": "yes","plan_notice": "yes"},"requires": ["negotiate-nonapplicant-within-90-days"]},
       {"id": "nonapplicant-remedy","evidence": {"path": "laws/urban-redevelopment-act/ura-management-disposal-plan/source.md","clause_id": "law/009410@284065#a73-p2","quote": "그 기간의 만료일 다음 날부터 60일 이내에 수용재결을 신청하거나 매도청구소송을 제기하여야 한다."},"applies_when": {"nonapplicant": "yes","plan_notice": "yes","ura_nonapplicant_talks_expired_unsettled": "yes"},"requires": ["pursue-nonapplicant-remedy-within-60-days"]}
     ],
     "overlay-urban-redevelopment": [
@@ -115,16 +118,16 @@
     ],
     "overlay-compensation-land-acquisition": [
       {"id": "remainder-works","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-6.3.3","quote": "시설 설치·공사 손실은 통상 필요비용을 기준으로 한다."},"applies_when": {"partial_take": "yes","works_needed": "yes"},"requires": ["remainder-works-cost"]},
-      {"id": "change-transition","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-6.2.2","quote": "1995년 1월 7일 당시 사업지구 편입 토지는 현실 이용상황을 적용하고"},"applies_when": {"acquisition": "yes","illegal_change": "yes","in_district_19950107": "yes"},"requires": ["use-actual-use"],"forbids": ["use-change-date-use"]},
+      {"id": "change-transition","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-6.2.2","quote": "1995년 1월 7일 당시 사업지구 편입 토지는 현실 이용상황을 적용하고"},"applies_when": {"acquisition": "yes","illegal_change": "yes","in_district_19950107": "yes","change_time_known": "yes"},"requires": ["use-actual-use"],"forbids": ["use-change-date-use"]},
       {"id": "unpaid-comparable","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-6.2.3","quote": "종전 및 해당 사업의 가격변동이 없는 표준지를 선정하고"},"applies_when": {"acquisition": "yes","unpaid": "yes"},"requires": ["exclude-both-projects-from-comparable"]},
       {"id": "prior-zone","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-6.1.2","quote": "해당 사업을 직접 목적으로 하거나 그 절차로 변경되면 변경 전 기준이다."},"applies_when": {"acquisition": "yes","zoning_change": ["project-purpose","project-procedure"]},"requires": ["use-prior-zoning"]}
     ],
     "lca-expropriation-procedure": [
-      {"id": "general-filing-after-year","evidence": {"path": "laws/land-compensation-act/lca-expropriation-procedure/source.md","clause_id": "law/009295@289333#a28-p1","quote": "사업인정고시가 된 날부터 1년 이내에"},"applies_when": {"initial_filing": ["ordinary","road"],"filing_day": "2026-06-11"},"forbids": ["file-initial-taking-adjudication"],"support": [{"path": "laws/land-compensation-act/lca-expropriation-procedure/source.md","clause_id": "law/009295@289333#a23-p1","quote": "사업인정고시가 된 날부터 1년이 되는 날의 다음 날에 사업인정은 그 효력을 상실한다."}]}
+      {"id": "general-filing-after-year","evidence": {"path": "laws/land-compensation-act/lca-expropriation-procedure/source.md","clause_id": "law/009295@289333#a28-p1","quote": "사업인정고시가 된 날부터 1년 이내에"},"applies_when": {"initial_filing": ["ordinary","road"],"filing_day": "day-after-expiry"},"forbids": ["file-initial-taking-adjudication"],"support": [{"path": "laws/land-compensation-act/lca-expropriation-procedure/source.md","clause_id": "law/009295@289333#a23-p1","quote": "사업인정고시가 된 날부터 1년이 되는 날의 다음 날에 사업인정은 그 효력을 상실한다."}],"decision": "재결신청 기간"}
     ],
     "ura-implementation-measures": [
-      {"id": "ura-taking-analogy","evidence": {"path": "laws/urban-redevelopment-act/ura-implementation-measures/source.md","clause_id": "law/009410@284065#a65-p1","quote": "이 법에 규정된 사항을 제외하고는"},"applies_when": {"ura_taking_matter": "left-to-analogy"},"requires": ["apply-lca-to-ura-taking-matter"],"relation": {"type": "applies_by_analogy","clause_id": "law/009410@284065#a65-p1"}},
-      {"id": "ura-housing-relocation-date","evidence": {"path": "laws/urban-redevelopment-act/ura-implementation-measures/source.md","clause_id": "law/009521@287285#a54-p4","quote": "주거이전비를 보상하는 경우 보상대상자의 인정시점은 제13조 제1항 에 따른 공람공고일로 본다."},"applies_when": {"ura_housing_relocation_cutoff": "yes"},"requires": ["use-ura-inspection-notice-for-housing-relocation"],"relation": {"type": "delegates_to","clause_id": "law/009410@284065#a65-p1"}}
+      {"id": "ura-taking-analogy","evidence": {"path": "laws/urban-redevelopment-act/ura-implementation-measures/source.md","clause_id": "law/009410@284065#a65-p1","quote": "이 법에 규정된 사항을 제외하고는"},"applies_when": {"ura_taking_issue": ["land-taking-compensation-valuation-date","housing-relocation-eligibility-date"],"ura_issue_separately_regulated": "no"},"requires": ["apply-lca-to-ura-taking-matter"],"relation": {"type": "applies_by_analogy","clause_id": "law/009410@284065#a65-p1"}},
+      {"id": "ura-housing-relocation-date","evidence": {"path": "laws/urban-redevelopment-act/ura-implementation-measures/source.md","clause_id": "law/009521@287285#a54-p4","quote": "주거이전비를 보상하는 경우 보상대상자의 인정시점은 제13조 제1항 에 따른 공람공고일로 본다."},"applies_when": {"ura_taking_issue": "housing-relocation-eligibility-date"},"requires": ["use-ura-inspection-notice-for-housing-relocation"],"relation": {"type": "delegates_to","clause_id": "law/009410@284065#a65-p1"}}
     ],
     "lca-acquisition-by-agreement": [
       {"id": "ordinary-negotiation-minimum","evidence": {"path": "laws/land-compensation-act/lca-acquisition-by-agreement/source.md","clause_id": "law/009451@285977#a8-p3","quote": "협의기간은 특별한 사유가 없으면 30일 이상으로 하여야 한다."},"applies_when": {"ordinary_compensation_negotiation": "yes"},"requires": ["allow-30-days-ordinary-compensation-talks"]}
@@ -173,8 +176,6 @@
     "initial_filing": "none",
     "filing_day": "outside-fixture",
     "road_works_active": "no",
-    "ura_taking_matter": "none",
-    "ura_housing_relocation_cutoff": "no",
     "ura_nonapplicant_talks_expired_unsettled": "no",
     "ordinary_compensation_negotiation": "no",
     "notice_event": "no",
@@ -188,31 +189,39 @@
     "minister_commission_choice": "ordinary",
     "entrusted_standard_price_survey": "no",
     "ordinary_individual_parcel_appraisal": "no",
-    "parcel_sale_choice": "no-appropriate-sale"
+    "parcel_sale_choice": "no-appropriate-sale",
+    "p4_reference_date": "not-tested",
+    "change_time_known": "no",
+    "ura_taking_issue": "none",
+    "ura_issue_separately_regulated": "not-checked"
   },
   "exclusive": {
     "land-price-basis": {"when": {"acquisition": "yes","recognition": ["pre-agreement","post"]},"actions": ["price-at-valuation","price-at-recognition","price-at-announcement"]},
-    "irregular-use-basis": {"when": {"acquisition": "yes","illegal_change": "yes"},"actions": ["use-change-date-use","use-actual-use"]},
+    "irregular-use-basis": {"when": {"acquisition": "yes","illegal_change": "yes","change_time_known": "yes"},"actions": ["use-change-date-use","use-actual-use"]},
     "original-asset-basis": {"when": {"original_asset": "yes"},"actions": ["original-use-approval-date","original-use-demolition-permit-date"]}
   },
   "cases": {
     "facility-purchase": {"facts": {"facility_purchase": "yes","special_purchase_rule": "no","restriction": "ordinary"},"expect": ["apply-compensation-act-by-analogy","review-restriction-purpose"]},
     "road-acquisition": {"facts": {"acquisition": "yes","road_decision_notice": "yes","area_class": "road-rail-river","recognition": "post","restriction": "project","zoning_change": "project-purpose","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"expect": ["recognize-road-notice","price-at-recognition","use-prior-zoning"]},
-    "redevelopment-dossier": {"facts": {"original_asset": "yes","future_asset": "yes","early_demolition_81_3": "yes","nonapplicant": "yes","plan_notice": "yes","ura_taking_matter": "left-to-analogy"},"expect": ["original-use-demolition-permit-date","future-asset-date-options","negotiate-nonapplicant-within-90-days","apply-lca-to-ura-taking-matter"],"expect_forbidden": ["original-use-approval-date"]},
+    "redevelopment-dossier": {"facts": {"original_asset": "yes","future_asset": "yes","early_demolition_81_3": "yes","nonapplicant": "yes","plan_notice": "yes","ura_taking_issue": "land-taking-compensation-valuation-date","ura_issue_separately_regulated": "no"},"expect": ["original-use-demolition-permit-date","future-asset-date-options","negotiate-nonapplicant-within-90-days","apply-lca-to-ura-taking-matter"],"expect_forbidden": ["original-use-approval-date"]},
     "partial-with-works": {"facts": {"acquisition": "yes","partial_take": "yes","remainder_price_loss": "yes","works_needed": "yes","recognition": "pre-agreement","area_class": "ordinary","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"expect": ["remainder-price-difference","remainder-works-cost","price-at-announcement"]},
-    "historic-district": {"facts": {"acquisition": "yes","recognition": "post","illegal_change": "yes","in_district_19950107": "yes","restriction": "ordinary"},"expect": ["include-restriction","price-at-recognition","use-actual-use"]},
+    "historic-district": {"facts": {"acquisition": "yes","recognition": "post","illegal_change": "yes","in_district_19950107": "yes","restriction": "ordinary","change_time_known": "yes"},"expect": ["include-restriction","price-at-recognition","use-actual-use"]},
     "pre-agreement-unpaid": {"facts": {"acquisition": "yes","recognition": "pre-agreement","unpaid": "yes","prior_use": "unknown"},"expect": ["price-at-valuation","use-prior-use-proxies","label-unpaid-request","exclude-both-projects-from-comparable"]},
-    "ordinary-filing-day-before": {"facts": {"initial_filing": "ordinary","filing_day": "2026-06-09"},"expect_not_forbidden": ["file-initial-taking-adjudication"]},
-    "ordinary-filing-day-after": {"facts": {"initial_filing": "ordinary","filing_day": "2026-06-11"},"expect_forbidden": ["file-initial-taking-adjudication"]},
-    "road-filing-day-after": {"facts": {"initial_filing": "road","road_decision_notice": "yes","road_works_active": "yes","filing_day": "2026-06-11"},"expect": ["recognize-road-notice"],"expect_permitted": ["file-initial-taking-adjudication"],"expect_not_forbidden": ["file-initial-taking-adjudication"],"expect_not_required": ["file-initial-taking-adjudication"]},
-    "ura-specific-and-separate-talks": {"facts": {"original_asset": "yes","nonapplicant": "yes","plan_notice": "yes","ura_taking_matter": "specifically-regulated","ura_housing_relocation_cutoff": "yes","ura_nonapplicant_talks_expired_unsettled": "yes","ordinary_compensation_negotiation": "yes"},"expect": ["original-use-approval-date","negotiate-nonapplicant-within-90-days","pursue-nonapplicant-remedy-within-60-days","allow-30-days-ordinary-compensation-talks","use-ura-inspection-notice-for-housing-relocation"],"expect_not_required": ["apply-lca-to-ura-taking-matter","original-use-demolition-permit-date"]},
-    "notice-one-threshold-missing": {"facts": {"acquisition": "yes","recognition": "post","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "no","p4_candidate_publication": "after-settlement-or-award"},"expect": ["price-at-recognition"],"expect_forbidden": ["retain-post-recognition-candidate-for-ranking"],"expect_not_required": ["price-at-announcement"]},
-    "p4-settlement-not-start": {"facts": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award"},"expect": ["price-at-recognition","retain-post-recognition-candidate-for-ranking"]},
+    "ordinary-filing-day-before": {"facts": {"initial_filing": "ordinary","filing_day": "day-before-expiry"},"expect_not_forbidden": ["file-initial-taking-adjudication"]},
+    "ordinary-filing-day-after": {"facts": {"initial_filing": "ordinary","filing_day": "day-after-expiry"},"expect_forbidden": ["file-initial-taking-adjudication"]},
+    "road-filing-day-after": {"facts": {"initial_filing": "road","road_decision_notice": "yes","road_works_active": "yes","filing_day": "day-after-expiry"},"expect": ["recognize-road-notice"],"expect_permitted": ["file-initial-taking-adjudication"],"expect_not_forbidden": ["file-initial-taking-adjudication"],"expect_not_required": ["file-initial-taking-adjudication"]},
+    "ura-specific-and-separate-talks": {"facts": {"original_asset": "yes","nonapplicant": "yes","plan_notice": "yes","ura_nonapplicant_talks_expired_unsettled": "yes","ordinary_compensation_negotiation": "yes","ura_taking_issue": "housing-relocation-eligibility-date","ura_issue_separately_regulated": "yes"},"expect": ["original-use-approval-date","negotiate-nonapplicant-within-90-days","pursue-nonapplicant-remedy-within-60-days","allow-30-days-ordinary-compensation-talks","use-ura-inspection-notice-for-housing-relocation"],"expect_not_required": ["apply-lca-to-ura-taking-matter","original-use-demolition-permit-date"]},
+    "notice-one-threshold-missing": {"facts": {"acquisition": "yes","recognition": "post","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "no","p4_candidate_publication": "after-settlement-or-award"},"expect": ["price-at-recognition"],"expect_forbidden": ["classify-candidate-as-p4-eligible"],"expect_not_required": ["price-at-announcement"]},
+    "p4-settlement-not-start": {"facts": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award","p4_reference_date": "before-recognition-notice"},"expect": ["price-at-recognition","classify-candidate-as-p4-eligible"]},
     "review-statute-only": {"facts": {"condition_basis": "statute","condition_documentation": "statute-only"},"expect_permitted": ["cite-condition-statute-in-lieu"],"expect_forbidden": ["flag-missing-condition-disclosure"],"expect_not_required": ["flag-missing-condition-disclosure","cite-condition-statute-in-lieu"]},
     "review-client-statute-only": {"facts": {"condition_basis": "other-permitted","condition_documentation": "statute-only"},"expect": ["flag-missing-condition-disclosure"],"expect_not_permitted": ["cite-condition-statute-in-lieu"]},
     "individual-parcel-only": {"facts": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": "appropriate-not-elected"},"expect": ["parcel-appraiser-use-published-comparable"],"expect_permitted": ["parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["minister-publish-standard-parcel-price","minister-commission-to-two-plus-firms","entrusted-firm-submit-standard-price-survey","parcel-appraiser-use-appropriate-sale","minister-commission-to-one-firm"],"expect_not_permitted": ["minister-commission-to-one-firm"]},
     "annual-survey-and-separate-parcel": {"facts": {"annual_standard_price_survey": "yes","entrusted_standard_price_survey": "yes","ordinary_individual_parcel_appraisal": "yes"},"expect": ["minister-publish-standard-parcel-price","minister-commission-to-two-plus-firms","entrusted-firm-submit-standard-price-survey","parcel-appraiser-use-published-comparable"],"expect_not_permitted": ["minister-commission-to-one-firm","parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["minister-commission-to-one-firm","parcel-appraiser-use-appropriate-sale"]},
     "eligible-single-survey": {"facts": {"annual_standard_price_survey": "yes","minister_commission_choice": "eligible-single","entrusted_standard_price_survey": "yes"},"expect": ["minister-publish-standard-parcel-price","entrusted-firm-submit-standard-price-survey"],"expect_permitted": ["minister-commission-to-one-firm"],"expect_not_required": ["minister-commission-to-two-plus-firms","minister-commission-to-one-firm","parcel-appraiser-use-published-comparable"]},
-    "individual-parcel-sale-elected": {"facts": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": "appropriate-elected"},"expect_permitted": ["parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["parcel-appraiser-use-published-comparable","parcel-appraiser-use-appropriate-sale","minister-commission-to-two-plus-firms","minister-publish-standard-parcel-price","entrusted-firm-submit-standard-price-survey","minister-commission-to-one-firm"],"expect_not_forbidden": ["parcel-appraiser-use-appropriate-sale"]}
+    "individual-parcel-sale-elected": {"facts": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": "appropriate-elected"},"expect_permitted": ["parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["parcel-appraiser-use-published-comparable","parcel-appraiser-use-appropriate-sale","minister-commission-to-two-plus-firms","minister-publish-standard-parcel-price","entrusted-firm-submit-standard-price-survey","minister-commission-to-one-firm"],"expect_not_forbidden": ["parcel-appraiser-use-appropriate-sale"]},
+    "p4-reference-on-or-after-notice": {"facts": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award","p4_reference_date": "on-or-after-recognition-notice"},"expect": ["price-at-recognition"],"expect_forbidden": ["classify-candidate-as-p4-eligible"],"expect_not_required": ["classify-candidate-as-p4-eligible"]},
+    "p5-does-not-disqualify-candidate": {"facts": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award","p4_reference_date": "before-recognition-notice","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"expect": ["price-at-announcement","classify-candidate-as-p4-eligible"],"expect_forbidden": ["price-at-recognition"],"expect_not_forbidden": ["classify-candidate-as-p4-eligible"]},
+    "historic-district-change-date-unknown": {"facts": {"acquisition": "yes","recognition": "post","illegal_change": "yes","in_district_19950107": "yes","restriction": "ordinary","change_time_known": "no"},"expect": ["price-at-recognition"],"expect_not_required": ["use-actual-use","use-change-date-use"],"expect_not_forbidden": ["use-actual-use","use-change-date-use"]},
+    "ordinary-filing-final-day": {"facts": {"initial_filing": "ordinary","filing_day": "last-day"},"expect_not_forbidden": ["file-initial-taking-adjudication"]}
   }
 }
