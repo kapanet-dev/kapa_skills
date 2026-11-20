@@ -34,7 +34,12 @@
     "notice_relative_change_met": ["no","yes"],
     "p4_candidate_publication": ["not-tested","after-talks-by-settlement-or-award","after-settlement-or-award"],
     "condition_basis": ["none","statute","other-permitted"],
-    "condition_documentation": ["not-tested","missing","statute-only","details","both"]
+    "condition_documentation": ["not-tested","missing","statute-only","details","both"],
+    "annual_standard_price_survey": ["no","yes"],
+    "minister_commission_choice": ["ordinary","eligible-multiple","eligible-single"],
+    "entrusted_standard_price_survey": ["no","yes"],
+    "ordinary_individual_parcel_appraisal": ["no","yes"],
+    "parcel_sale_choice": ["no-appropriate-sale","appropriate-not-elected","appropriate-elected"]
   },
   "actions": [
     "recognize-road-notice",
@@ -64,7 +69,13 @@
     "allow-30-days-ordinary-compensation-talks",
     "retain-post-recognition-candidate-for-ranking",
     "cite-condition-statute-in-lieu",
-    "flag-missing-condition-disclosure"
+    "flag-missing-condition-disclosure",
+    "minister-publish-standard-parcel-price",
+    "minister-commission-to-two-plus-firms",
+    "minister-commission-to-one-firm",
+    "entrusted-firm-submit-standard-price-survey",
+    "parcel-appraiser-use-published-comparable",
+    "parcel-appraiser-use-appropriate-sale"
   ],
   "skills": {
     "nlp-planning-facilities": [
@@ -125,6 +136,16 @@
       {"id": "review-statute-disclosure-sufficient","evidence": {"path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md","clause_id": "heading:절차","quote": "위 기재는 해당 법령을 적는 것으로 갈음할 수 있다([300-5.2]·[300-5.3])."},"applies_when": {"condition_basis": "statute","condition_documentation": ["statute-only","both"]},"forbids": ["flag-missing-condition-disclosure"],"relation": {"type": "same_rule","clause_id": "apps@2100000229230#300-5.3"}},
       {"id": "review-statute-disclosure-absent","evidence": {"path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md","clause_id": "heading:절차","quote": "위 기재는 해당 법령을 적는 것으로 갈음할 수 있다([300-5.2]·[300-5.3])."},"applies_when": {"condition_basis": "statute","condition_documentation": "missing"},"requires": ["flag-missing-condition-disclosure"]},
       {"id": "review-other-condition-details","evidence": {"path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md","clause_id": "heading:절차","quote": "그 조건을 전제로만 평가가 성립한다는 사실을 적었는지 확인한다"},"applies_when": {"condition_basis": "other-permitted","condition_documentation": ["missing","statute-only"]},"requires": ["flag-missing-condition-disclosure"]}
+    ],
+    "pda-standard-land-price": [
+      {"id": "minister-annual-publication","evidence": {"path": "laws/price-disclosure-act/pda-standard-land-price/source.md","clause_id": "law/001827@219361#a3-p1","quote": "조사ㆍ평가하고, 제24조 에 따른 중앙부동산가격공시위원회의의 심의를 거쳐 이를 공시하여야 한다."},"applies_when": {"annual_standard_price_survey": "yes"},"requires": ["minister-publish-standard-parcel-price"]},
+      {"id": "minister-ordinary-commission","evidence": {"path": "laws/price-disclosure-act/pda-standard-land-price/source.md","clause_id": "law/001827@219361#a3-p5","quote": "감정평가법인등(이하 “감정평가법인등”이라 한다)에게 이를 의뢰하여야 한다."},"applies_when": {"annual_standard_price_survey": "yes","minister_commission_choice": ["ordinary","eligible-multiple"]},"requires": ["minister-commission-to-two-plus-firms"]},
+      {"id": "minister-single-commission-option","evidence": {"path": "laws/price-disclosure-act/pda-standard-land-price/source.md","clause_id": "law/001827@219361#a3-p5","quote": "하나의 감정평가법인등에 의뢰할 수 있다."},"applies_when": {"annual_standard_price_survey": "yes","minister_commission_choice": ["eligible-multiple","eligible-single"]},"permits": ["minister-commission-to-one-firm"],"support": [{"path": "laws/price-disclosure-act/pda-standard-land-price/source.md","clause_id": "law/005036@281273#a7-p4","quote": "다음 각 호의 요건을 모두 갖춘 지역의 표준지를 말한다."}]},
+      {"id": "entrusted-firm-survey-report","evidence": {"path": "laws/price-disclosure-act/pda-standard-land-price/source.md","clause_id": "law/005036@281273#a8-p1","quote": "조사ㆍ평가보고서를 작성하여 국토교통부장관에게 제출해야 한다."},"applies_when": {"entrusted_standard_price_survey": "yes"},"requires": ["entrusted-firm-submit-standard-price-survey"]}
+    ],
+    "apa-appraisal-basics": [
+      {"id": "parcel-appraiser-published-basis","evidence": {"path": "laws/appraisal-act/apa-appraisal-basics/source.md","clause_id": "law/012481@250715#a3-p1","quote": "표준지공시지가를 기준으로 하여야 한다."},"applies_when": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": ["no-appropriate-sale","appropriate-not-elected"]},"requires": ["parcel-appraiser-use-published-comparable"]},
+      {"id": "parcel-appraiser-sale-option","evidence": {"path": "laws/appraisal-act/apa-appraisal-basics/source.md","clause_id": "law/012481@250715#a3-p1","quote": "적정한 실거래가가 있는 경우에는 이를 기준으로 할 수 있다."},"applies_when": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": ["appropriate-not-elected","appropriate-elected"]},"permits": ["parcel-appraiser-use-appropriate-sale"]}
     ]
   },
   "timelines": {},
@@ -162,7 +183,12 @@
     "notice_relative_change_met": "no",
     "p4_candidate_publication": "not-tested",
     "condition_basis": "none",
-    "condition_documentation": "not-tested"
+    "condition_documentation": "not-tested",
+    "annual_standard_price_survey": "no",
+    "minister_commission_choice": "ordinary",
+    "entrusted_standard_price_survey": "no",
+    "ordinary_individual_parcel_appraisal": "no",
+    "parcel_sale_choice": "no-appropriate-sale"
   },
   "exclusive": {
     "land-price-basis": {"when": {"acquisition": "yes","recognition": ["pre-agreement","post"]},"actions": ["price-at-valuation","price-at-recognition","price-at-announcement"]},
@@ -183,6 +209,10 @@
     "notice-one-threshold-missing": {"facts": {"acquisition": "yes","recognition": "post","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "no","p4_candidate_publication": "after-settlement-or-award"},"expect": ["price-at-recognition"],"expect_forbidden": ["retain-post-recognition-candidate-for-ranking"],"expect_not_required": ["price-at-announcement"]},
     "p4-settlement-not-start": {"facts": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award"},"expect": ["price-at-recognition","retain-post-recognition-candidate-for-ranking"]},
     "review-statute-only": {"facts": {"condition_basis": "statute","condition_documentation": "statute-only"},"expect_permitted": ["cite-condition-statute-in-lieu"],"expect_forbidden": ["flag-missing-condition-disclosure"],"expect_not_required": ["flag-missing-condition-disclosure","cite-condition-statute-in-lieu"]},
-    "review-client-statute-only": {"facts": {"condition_basis": "other-permitted","condition_documentation": "statute-only"},"expect": ["flag-missing-condition-disclosure"],"expect_not_permitted": ["cite-condition-statute-in-lieu"]}
+    "review-client-statute-only": {"facts": {"condition_basis": "other-permitted","condition_documentation": "statute-only"},"expect": ["flag-missing-condition-disclosure"],"expect_not_permitted": ["cite-condition-statute-in-lieu"]},
+    "individual-parcel-only": {"facts": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": "appropriate-not-elected"},"expect": ["parcel-appraiser-use-published-comparable"],"expect_permitted": ["parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["minister-publish-standard-parcel-price","minister-commission-to-two-plus-firms","entrusted-firm-submit-standard-price-survey","parcel-appraiser-use-appropriate-sale","minister-commission-to-one-firm"],"expect_not_permitted": ["minister-commission-to-one-firm"]},
+    "annual-survey-and-separate-parcel": {"facts": {"annual_standard_price_survey": "yes","entrusted_standard_price_survey": "yes","ordinary_individual_parcel_appraisal": "yes"},"expect": ["minister-publish-standard-parcel-price","minister-commission-to-two-plus-firms","entrusted-firm-submit-standard-price-survey","parcel-appraiser-use-published-comparable"],"expect_not_permitted": ["minister-commission-to-one-firm","parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["minister-commission-to-one-firm","parcel-appraiser-use-appropriate-sale"]},
+    "eligible-single-survey": {"facts": {"annual_standard_price_survey": "yes","minister_commission_choice": "eligible-single","entrusted_standard_price_survey": "yes"},"expect": ["minister-publish-standard-parcel-price","entrusted-firm-submit-standard-price-survey"],"expect_permitted": ["minister-commission-to-one-firm"],"expect_not_required": ["minister-commission-to-two-plus-firms","minister-commission-to-one-firm","parcel-appraiser-use-published-comparable"]},
+    "individual-parcel-sale-elected": {"facts": {"ordinary_individual_parcel_appraisal": "yes","parcel_sale_choice": "appropriate-elected"},"expect_permitted": ["parcel-appraiser-use-appropriate-sale"],"expect_not_required": ["parcel-appraiser-use-published-comparable","parcel-appraiser-use-appropriate-sale","minister-commission-to-two-plus-firms","minister-publish-standard-parcel-price","entrusted-firm-submit-standard-price-survey","minister-commission-to-one-firm"],"expect_not_forbidden": ["parcel-appraiser-use-appropriate-sale"]}
   }
 }

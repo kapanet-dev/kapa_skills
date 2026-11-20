@@ -229,6 +229,23 @@ class WitnessTests(unittest.TestCase):
             rule['requires'] = rule.pop('forbids')
         self.run_rules(mutate, 'review-statute-only: expect-not-required', 'flag-missing-condition-disclosure')
 
+    def test_survey_commission_does_not_leak_into_parcel_appraisal(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['minister-ordinary-commission']['applies_when'].pop('annual_standard_price_survey'),
+                       'individual-parcel-only: expect-not-required', 'minister-commission-to-two-plus-firms')
+
+    def test_appropriate_sale_does_not_make_its_use_mandatory(self):
+        self.data = pilot()
+        def mutate(rules):
+            rule = rules['parcel-appraiser-sale-option']
+            rule['requires'] = list(rule['permits'])
+        self.run_rules(mutate, 'individual-parcel-only: expect-not-required', 'parcel-appraiser-use-appropriate-sale')
+
+    def test_losing_single_commission_exception_requires_two_firms(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['minister-ordinary-commission']['applies_when'].pop('minister_commission_choice'),
+                       'eligible-single-survey: expect-not-required', 'minister-commission-to-two-plus-firms')
+
     def test_window_boundary_gap(self):
         self.rows[0]['valid_from'] = '2026-09-09'
         self.run_model(1, 'version-gap: land-compensation-act/act on 2026-09-08')
