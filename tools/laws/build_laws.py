@@ -23,7 +23,9 @@ LCA_NAMES = (LCA_NAME, '토지보상법')
 PART = r'제\s*\d+\s*[조항호](?:\s*의\s*\d+)?'
 REFS_TAIL = rf'\s*(?:(?:{PART}\s*(?:까지\s*)?(?:부터|내지|및|또는|과|와|[ㆍ·,])?\s*)*{PART}\s*(?:까지\s*)?)?'
 ANALOGY_OBJECT = r'(?:의\s*규정\s*)?[을를]\s*'
-ANALOGY_VERB = r'준용\s*(?:한다|하여|하고|하며|하되|할\s*수\s*있다|된다|되[며고어])(?!\s*(?:아니|않))'
+# Do not accept a positive-looking stem inside a negative or subordinate predicate.
+ANALOGY_VERB = (r'준용\s*(?:한다|하여|하고|하며|하되|할\s*수\s*있다|된다|되[며고어])'
+                r'(?![가-힣]|\s*(?:서는|아니|않|안\s*된))')
 
 
 def act_target(names):

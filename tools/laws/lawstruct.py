@@ -41,12 +41,13 @@ ALIAS_DEFINITION = r'(?:' + _ALIAS_BODY.format(ALIAS_NAME) + r'\s*)?'
 _OTHER = re.compile(r'「([^」]+)」(?:\s*' + _ALIAS_BODY.format(ALIAS_NAME) + r')?'
                     r'(?:\s*(' + _LIST + r'))?|같은\s*법\s*(시행령|시행규칙)?\s*(' + _LIST + r')')
 _LAW_TITLE = re.compile(r'(?:법률|법|시행령|시행규칙|조례|규칙)$')
-_COORDINATED = re.compile(r'\s*(?:및|또는|,|ㆍ|·|과|와)\s*')
+_CLAUSE_END = re.compile(r'\.(?=\s|$)|[!?。;]')
 
 def other_law_cites(text):
-    """→ ([(법령명(문자 그대로), 조문키)], 인용을 지운 텍스트). '같은 법'은 직전에 「」로 이름이 나온 법령을 가리킨다."""
+    """→ ([(법령명, 조문키)], 인용을 지운 텍스트). 선행사가 불명확한 ‘같은 법’은 보류한다."""
     out, last = [], None
     previous_bare_end = None
+    bare_names = set()
     def keys(lst):
         return [m.group(1) + (f'의{m.group(2)}' if m.group(2) else '')
                 for m in re.finditer(r'제\s*(\d+)\s*조(?:\s*의\s*(\d+))?', lst)]
@@ -56,11 +57,15 @@ def other_law_cites(text):
             name, articles = m.group(1).strip(), m.group(2)
             if articles:
                 last, previous_bare_end = name, None
+                bare_names.clear()
                 out.extend((name, k) for k in keys(articles))
                 return ' '
             if _LAW_TITLE.search(name):
-                coordinated = previous_bare_end is not None and _COORDINATED.fullmatch(text[previous_bare_end:m.start()])
-                last, previous_bare_end = (None if coordinated else name), m.end()
+                if previous_bare_end is not None and _CLAUSE_END.search(text, previous_bare_end, m.start()):
+                    bare_names.clear()
+                bare_names.add(re.sub(r'\s+', '', name))
+                # Numberless names in the same clause may be alternatives regardless of the connective.
+                last, previous_bare_end = (name if len(bare_names) == 1 else None), m.end()
             return m.group(0)  # 번호 없는 법명은 선행사로만 쓰고 인용으로 세지 않는다.
         if last:
             base = re.sub(r'\s*(시행령|시행규칙)$', '', last)

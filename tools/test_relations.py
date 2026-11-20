@@ -99,6 +99,24 @@ class RegistryTests(unittest.TestCase):
             registry.build()
             self.assertTrue(any('under a real heading' in e for e in registry.errors))
 
+    def test_confirmed_route_quote_names_its_destination_not_a_neighbor(self):
+        folder = 'workflows/workflow-appraisal'
+        source = f'{folder}/facets.md'
+        first = '[asset-vehicle](../../content/asset-vehicle/SKILL.md)'
+        second = '[asset-aircraft](../../content/asset-aircraft/SKILL.md)'
+        row = f'| 물건 | {first} / {second} |'
+        self.write(f'{folder}/SKILL.md', '# 절차\n[조회](facets.md)\n')
+        self.write(source, f'# 조회표\n## 물건\n{row}\n')
+        for name in ('asset-vehicle', 'asset-aircraft'):
+            self.write(f'content/{name}/SKILL.md', f'# {name}\n')
+        for quote, valid in [(first, False), ('물건', False), (second, True), (row, True)]:
+            with self.subTest(quote=quote):
+                registry = R.Registry(self.root)
+                edge = R.record('routes_to', f'document/{source}', 'skill/asset-aircraft', source, '물건', quote, 'confirmed')
+                edge['when'] = '항공기인 경우'
+                registry.lint(edge)
+                self.assertEqual(not registry.errors, valid, registry.errors)
+
     def test_missing_endpoint_and_quote_in_other_clause_rejected(self):
         edge = self.same_rule(dst='skill/absent', quote='다음 절의 문장.')
         self.data('content/goal/relations.json', [edge])
@@ -189,6 +207,13 @@ class RegistryTests(unittest.TestCase):
         self.assertTrue(check(parent + '\n  - 현행 토지보상법 제63조이다.'))
         self.assertTrue(check('- [ ] 확인한다(도정법 제38조에 따라 처리해야 한다).'))
 
+    def test_stale_number_in_parenthetical_formula_is_not_exempt(self):
+        stale = {('수산업법 시행령', 'annex4'): 'annex10'}
+        text = '- [ ] 어업권 손실평가는 다음 표의 산출식을 적용했는지 확인한다(수산업법 시행령 별표 4).'
+        self.assertEqual(list(R.stale_mentions(text, stale)), [('수산업법 시행령', 'annex4', 'annex10')])
+        self.assertEqual(list(R.stale_mentions(text + ' 현행 수산업법 시행령 별표 10을 참조한다.', stale)), [])
+        self.assertEqual(list(R.stale_mentions(text, stale, '  - 현행 수산업법 시행령 별표 10에 대응한다.')), [])
+
     def test_stale_number_requires_matching_display_in_same_paragraph(self):
         stale = {('수산업법 시행령', 'annex4'): 'annex10'}
         mention = '「수산업법 시행령」 제69조 별표4에 따른다.'
@@ -213,7 +238,11 @@ class GeneratorRegressionTests(unittest.TestCase):
         for text in ('토지보상법에 따른 보상에는 이 법 제5조를 준용한다.',
                      f'「{name}」 시행령을 준용한다.',
                      f'「{name} 시행령」을 준용한다.',
-                     '토지보상법을 준용하지 아니한다.'):
+                     '토지보상법을 준용하지 아니한다.',
+                     '토지보상법을 준용하지 않는다.',
+                     '토지보상법을 준용하여서는 아니 된다.',
+                     '토지보상법을 준용하여서는 안 된다.',
+                     '토지보상법을 준용할 수 없다.'):
             with self.subTest(text=text):
                 self.assertIsNone(build_laws.lca_analogy([text]))
         defined = f'① 「{name}」(이하 “공익사업법”이라 한다)에 따른다.'
@@ -225,7 +254,13 @@ class GeneratorRegressionTests(unittest.TestCase):
         cites = lawstruct.other_law_cites
         self.assertEqual(cites('「도로법」(이하 "법"이라 한다) 제5조와 「하천법」에 따른 시설에는 같은 법 제7조를 적용한다')[0],
                          [('도로법', '5'), ('하천법', '7')])
-        self.assertEqual(cites('「도로법」 및 「하천법」에 따른 시설에는 같은 법 제7조가 적용된다')[0], [])
+        for join in (' 및 ', ' 또는 ', '이나 ', '나 ', '·', ', ', '을 확인하거나 '):
+            with self.subTest(join=join):
+                text = f'「도로법」{join}「하천법」 중 해당 법률을 선택하여 같은 법 제7조를 적용한다.'
+                self.assertEqual(cites(text)[0], [])
+                self.assertNotIn('제7조', cites(text)[1])
+        self.assertEqual(cites('「도로법」에 따른다. 「하천법」에 따른 시설은 같은 법 제7조를 적용한다.')[0],
+                         [('하천법', '7')])
         text = ('「도로법」(이하 “도로법”이라 한다) 제5조, 「하천법」 (이하 “하천법”이라 한다) 제6조, '
                 '같은 법 제7조 및 「건축법」 제9조')
         self.assertEqual(cites(text)[0], [('도로법', '5'), ('하천법', '6'), ('하천법', '7'), ('건축법', '9')])

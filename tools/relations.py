@@ -399,7 +399,8 @@ class Registry:
         if t == 'routes_to' and edge['status'] == 'confirmed':
             if not edge.get('when', '').strip():
                 issues.append(f'{label}: confirmed route requires when')
-            if self.navigation.get(src) != path or not any(
+            quoted_targets = {self.paths.get(relative(path, href)) for href in links(ev['quote'])}
+            if self.navigation.get(src) != path or dst not in quoted_targets or not any(
                     section == ev['clause_id'] and target == dst and ev['quote'] in line
                     for section, line, target in self.route_links(src)):
                 issues.append(f'{label}: evidence must match the destination link under a real heading in its navigation document')
@@ -513,20 +514,11 @@ def paragraph_contexts(text):
 # Inline explicit law labels reset the context before an unrelated current number.
 LAW_LABEL = re.compile(r'「[^」]+」|(?<![가-힣])[가-힣]+법(?:\s+시행(?:령|규칙))?(?![가-힣])')
 CURRENT_MARK = re.compile(r'저장소\s+수록\s+판본(?:에서(?:는)?|상)?|현행|→|내용상\s*대응')
-LOOKUP_NUMBER = r'(?:제\s*\d+\s*조|별표\s*\d+)(?:\s*의\s*\d+)?'
-LOOKUP_UNIT = rf'(?:{LAW_LABEL.pattern}\s+)?{LOOKUP_NUMBER}'
-LOOKUP_TAIL = re.compile(rf'\({LOOKUP_UNIT}(?:\s*(?:[·ㆍ,]|및)\s*{LOOKUP_UNIT})*\)\.?$')
 
 
 def stale_mentions(paragraph, stale, child=''):
     paragraph = paragraph.replace('`', '').replace('**', '')
     child = child.replace('`', '').replace('**', '')
-    # Exclude parenthetical indexes in navigation/verification prompts, not substantive prose.
-    if index := LOOKUP_TAIL.search(paragraph):
-        intro = paragraph[:index.start()].rstrip()
-        if ((intro.endswith('함께 읽는다') and links(intro)) or
-                (intro.endswith('확인한다') and re.match(r'^\s*- \[ \]', intro))):
-            paragraph = intro
     for (law, old), current in stale.items():
         prefix = r'(?<![가-힣])' + law_name(law) + r'」?\s*'
         # A law label governs the immediately following article list, not the whole paragraph.
