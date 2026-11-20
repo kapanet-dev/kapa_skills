@@ -161,7 +161,8 @@ def validate(data):
         if node not in registry.skills or not isinstance(group, list) or not group:
             raise ValueError(f'unknown or empty skill: {skill}')
         for r in group:
-            fields(r, ('id', 'evidence', 'applies_when'), (*EFFECTS, 'support', 'relation', 'decision', 'overrides'))
+            fields(r, ('id', 'evidence', 'applies_when'),
+                   (*EFFECTS, 'support', 'relation', 'decision', 'overrides', 'when_required'))
             rid = r['id']
             if not isinstance(rid, str) or not rid or rid in rules:
                 raise ValueError(f'invalid or duplicate rule id: {rid}')
@@ -185,6 +186,14 @@ def validate(data):
             for clause in clauses:
                 owners[clause, decision].append(rid)
             rules[rid] = dict(r, skill=skill)
+    # Prerequisites must be independent outputs, not chained or self-dependent.
+    required = {a for r in rules.values() for a in r.get('requires', [])}
+    gated = {a for r in rules.values() if 'when_required' in r for side in EFFECTS for a in r.get(side, [])}
+    for rid, r in rules.items():
+        if 'when_required' in r:
+            action = r['when_required']
+            if not isinstance(action, str) or action not in required or action in gated:
+                raise ValueError(f'{rid}: when_required must name an independent required action')
     compile_priorities(rules, owners, edges)
     groups = data.get('exclusive', {})
     if not isinstance(groups, dict):
@@ -262,10 +271,14 @@ def action_conflicts(z, rules, domains, groups=None, facts=None, observed=None):
     if facts is not None:
         bounds.append(guard(facts))
     guards = {i: guard(r['applies_when']) for i, r in rules.items()}
-    errors = []
-    selected = {}
-    for action in sorted({a for r in rules.values() for side in EFFECTS for a in r.get(side, [])}):
-        by_effect = {side: [i for i in order if action in rules[i].get(side, [])] for side in EFFECTS}
+    guard_keys = {i: set(r['applies_when']) for i, r in rules.items()}
+    by_action = defaultdict(lambda: {side: [] for side in EFFECTS})
+    for i in order:
+        for side in EFFECTS:
+            for action in rules[i].get(side, []):
+                by_action[action][side].append(i)
+
+    def surviving(by_effect):
         participants = set().union(*by_effect.values())
         # Only compose priority along edges involving this same actor/object/action.
         below = {}
@@ -274,10 +287,26 @@ def action_conflicts(z, rules, domains, groups=None, facts=None, observed=None):
                 direct = participants.intersection(rules[i].get('overrides', []))
                 below[i] = direct.union(*(below[j] for j in direct))
         active = {i: z.And(guards[i], *(z.Not(guards[j]) for j in below if i in below[j])) for i in below}
+        return below, active
+
+    for action in {r['when_required'] for r in rules.values() if 'when_required' in r}:
+        by_effect = by_action[action]
+        _, active = surviving(by_effect)
+        chosen = z.Or(*(active[i] for i in by_effect['requires']))
+        keys = set().union(*(guard_keys[i] for i in active))
+        for i, r in rules.items():
+            if r.get('when_required') == action:
+                guards[i] = z.And(guards[i], chosen)
+                guard_keys[i].update(keys)
+
+    errors = []
+    selected = {}
+    for action, by_effect in sorted(by_action.items()):
+        below, active = surviving(by_effect)
         for side in ('requires', 'permits'):
             for a, b in product(by_effect[side], by_effect['forbids']):
                 relevant = sorted({k for i in [a, b, *(j for j in below if a in below[j] or b in below[j])]
-                                   for k in rules[i]['applies_when']})
+                                   for k in guard_keys[i]})
                 model = witness(z, [*bounds, active[a], active[b]], {k: vars_[k] for k in relevant})
                 if model is not None:
                     situation = ', '.join(f'{k}={domains[k][v]}' for k, v in model.items()) or 'any situation'
@@ -293,8 +322,8 @@ def action_conflicts(z, rules, domains, groups=None, facts=None, observed=None):
         scope = [*bounds, guard(group['when'])]
         choices = group['actions']
         flags = [selected.get(action, z.BoolVal(False)) for action in choices]
-        keys = sorted(set(group['when']).union(*(r['applies_when'].keys() for r in rules.values()
-                      if set(choices).intersection(r.get('requires', []) + r.get('forbids', [])))))
+        keys = sorted(set(group['when']).union(*(guard_keys[i] for action in choices
+                      for ids in by_action.get(action, {}).values() for i in ids)))
         variables = {k: vars_[k] for k in keys}
 
         def describe(model):
@@ -341,10 +370,11 @@ def check(z, data, rules):
     issues = action_conflicts(z, rules, data['domains'], groups) + timeline_conflicts(z, data['timelines'])
     for label, case in data.get('cases', {}).items():
         facts = {**data['baseline'], **case['facts']}
-        fired = [i for i, r in rules.items() if all(facts[k] in (v if isinstance(v, list) else [v])
-                                                   for k, v in r['applies_when'].items())]
         observed = {side: set() for side in EFFECTS}
         findings = action_conflicts(z, rules, data['domains'], groups, facts, observed)
+        fired = [i for i, r in rules.items()
+                 if ('when_required' not in r or r['when_required'] in observed['requires'])
+                 and all(facts[k] in options(v) for k, v in r['applies_when'].items())]
         scenario = ', '.join(f'{k}={v}' for k, v in case['facts'].items()) or 'baseline'
         for key, (side, present) in EXPECTATIONS.items():
             expected = set(case.get(key, []))

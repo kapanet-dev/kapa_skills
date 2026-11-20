@@ -82,6 +82,15 @@ class SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'expected unique confirmed applies_by_analogy'):
             smt.validate(data)
 
+    def test_when_required_rejects_unknown_and_gated_actions(self):
+        for action in ('typo', 'classify-candidate-as-p4-eligible'):
+            with self.subTest(action=action):
+                data = pilot()
+                rule = next(r for r in data['skills']['lca-land-compensation'] if r['id'] == 'p4-candidate-by-cutoff')
+                rule['when_required'] = action
+                with self.assertRaisesRegex(ValueError, 'when_required must name an independent required action'):
+                    smt.validate(data)
+
     def test_original_quote_must_be_in_cited_clause(self):
         data = pilot()
         rule = data['skills']['ura-management-disposal-plan'][0]
@@ -227,8 +236,9 @@ class WitnessTests(unittest.TestCase):
         self.data = pilot()
         findings = self.run_rules(lambda r: r['announcement']['applies_when'].pop('notice_relative_change_met'),
                                   'notice-one-threshold-missing: missing-requirement',
-                                  'notice-one-threshold-missing: expect-not-required', 'notice_relative_change_met=no')
-        self.assertEqual(len(findings), 2)
+                                  'notice-one-threshold-missing: expect-not-required',
+                                  'notice-one-threshold-missing: expect-forbidden', 'notice_relative_change_met=no')
+        self.assertEqual(len(findings), 3)
 
     def test_replacing_settlement_with_start_of_talks_rejects_timely_price(self):
         self.data = pilot()
@@ -243,12 +253,14 @@ class WitnessTests(unittest.TestCase):
         self.run_rules(lambda r: r['p4-candidate-by-cutoff']['applies_when'].pop('p4_reference_date'),
                        'p4-reference-on-or-after-notice: obligation-conflict: classify-candidate-as-p4-eligible')
 
+    def test_p5_does_not_require_p4_candidate_classification(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['p4-candidate-by-cutoff'].pop('when_required'),
+                       'p5-does-not-disqualify-candidate: expect-not-required')
+
     def test_p5_supersedes_p4_selection_not_candidate_eligibility(self):
         self.data = pilot()
-        def mutate(rules):
-            rules['announcement']['forbids'].append('classify-candidate-as-p4-eligible')
-            rules['announcement']['overrides'].append('p4-candidate-by-cutoff')
-        self.run_rules(mutate, 'p5-does-not-disqualify-candidate: missing-requirement',
+        self.run_rules(lambda r: r['announcement']['forbids'].append('classify-candidate-as-p4-eligible'),
                        'p5-does-not-disqualify-candidate: expect-not-forbidden')
 
     def test_unknown_change_time_is_not_forced_into_either_known_basis(self):
