@@ -348,7 +348,7 @@ def check(z, data, rules):
                                                    for k, v in r['applies_when'].items())]
         observed = {side: set() for side in EFFECTS}
         findings = action_conflicts(z, rules, data['domains'], groups, facts, observed)
-        scenario = ', '.join(f'{k}={v}' for k, v in facts.items() if v != data['baseline'][k]) or 'baseline'
+        scenario = ', '.join(f'{k}={v}' for k, v in case['facts'].items()) or 'baseline'
         for key, (side, present) in EXPECTATIONS.items():
             expected = set(case.get(key, []))
             delta = sorted(expected - observed[side] if present else expected & observed[side])

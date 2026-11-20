@@ -52,7 +52,8 @@ class SourceTests(unittest.TestCase):
 
     def test_confirmed_priority_is_projected_and_unmapped_effect_fails(self):
         data = pilot()
-        self.assertEqual(smt.validate(data)['announcement']['overrides'], ['post-recognition', 'pre-agreement'])
+        self.assertEqual(smt.validate(data)['announcement']['overrides'],
+                         ['p4-candidate-by-cutoff', 'post-recognition', 'pre-agreement'])
         announcement = next(r for r in data['skills']['lca-land-compensation'] if r['id'] == 'announcement')
         del announcement['forbids']
         with self.assertRaisesRegex(ValueError, 'unreflected confirmed overrides'):
@@ -206,6 +207,27 @@ class WitnessTests(unittest.TestCase):
         self.run_rules(lambda r: r['ura-taking-analogy']['applies_when'].update(
             ura_taking_matter=['left-to-analogy', 'specifically-regulated']),
             'ura-specific-and-separate-talks: expect-not-required')
+
+    def test_missing_notice_threshold_changes_price_basis(self):
+        self.data = pilot()
+        self.run_rules(lambda r: r['announcement']['applies_when'].pop('notice_relative_change_met'),
+                       'notice-one-threshold-missing: missing-requirement',
+                       'notice-one-threshold-missing: expect-not-required', 'notice_relative_change_met=no')
+
+    def test_replacing_settlement_with_start_of_talks_rejects_timely_price(self):
+        self.data = pilot()
+        def mutate(rules):
+            guard = rules['p4-candidate-after-cutoff']['applies_when']
+            guard['p4_candidate_publication'] = [guard['p4_candidate_publication'],
+                                                 'after-talks-by-settlement-or-award']
+        self.run_rules(mutate, 'p4-settlement-not-start: obligation-conflict: retain-post-recognition-candidate')
+
+    def test_losing_condition_citation_proviso_flags_a_compliant_report(self):
+        self.data = pilot()
+        def mutate(rules):
+            rule = rules['review-statute-disclosure-sufficient']
+            rule['requires'] = rule.pop('forbids')
+        self.run_rules(mutate, 'review-statute-only: expect-not-required', 'flag-missing-condition-disclosure')
 
     def test_window_boundary_gap(self):
         self.rows[0]['valid_from'] = '2026-09-09'

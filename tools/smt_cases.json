@@ -6,7 +6,6 @@
     "road_decision_notice": ["no","yes"],
     "area_class": ["ordinary","road-rail-river"],
     "recognition": ["not-applicable","pre-agreement","post"],
-    "notice_tests_met": ["no","yes"],
     "zoning_change": ["none","project-purpose","project-procedure"],
     "unpaid": ["no","yes"],
     "prior_use": ["unknown","known"],
@@ -28,7 +27,14 @@
     "ura_taking_matter": ["none","left-to-analogy","specifically-regulated"],
     "ura_housing_relocation_cutoff": ["no","yes"],
     "ura_nonapplicant_talks_expired_unsettled": ["no","yes"],
-    "ordinary_compensation_negotiation": ["no","yes"]
+    "ordinary_compensation_negotiation": ["no","yes"],
+    "notice_event": ["no","yes"],
+    "notice_area_met": ["no","yes"],
+    "notice_difference_pp_met": ["no","yes"],
+    "notice_relative_change_met": ["no","yes"],
+    "p4_candidate_publication": ["not-tested","after-talks-by-settlement-or-award","after-settlement-or-award"],
+    "condition_basis": ["none","statute","other-permitted"],
+    "condition_documentation": ["not-tested","missing","statute-only","details","both"]
   },
   "actions": [
     "recognize-road-notice",
@@ -55,7 +61,10 @@
     "apply-lca-to-ura-taking-matter",
     "use-ura-inspection-notice-for-housing-relocation",
     "pursue-nonapplicant-remedy-within-60-days",
-    "allow-30-days-ordinary-compensation-talks"
+    "allow-30-days-ordinary-compensation-talks",
+    "retain-post-recognition-candidate-for-ranking",
+    "cite-condition-statute-in-lieu",
+    "flag-missing-condition-disclosure"
   ],
   "skills": {
     "nlp-planning-facilities": [
@@ -80,7 +89,9 @@
       {"id": "unpaid-proxy","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a25-p1","quote": "알 수 없으면 당시 지목과 인근 이용상황 등을 참작하고"},"applies_when": {"acquisition": "yes","unpaid": "yes","prior_use": "unknown"},"requires": ["use-prior-use-proxies"]},
       {"id": "unpaid-label","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a25-p2","quote": "의뢰서에 미지급용지임을 표시한다"},"applies_when": {"acquisition": "yes","unpaid": "yes"},"requires": ["label-unpaid-request"]},
       {"id": "pre-agreement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p3","quote": "사업인정 전 협의는 가격시점에 공시된 것 중 가격시점에 가장 가까운 공시지가"},"applies_when": {"acquisition": "yes","recognition": "pre-agreement"},"requires": ["price-at-valuation"]},
-      {"id": "announcement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p5","quote": "가격시점에 공시된 것으로서 공고·고시일에 가장 가까운 것을 쓴다"},"applies_when": {"acquisition": "yes","recognition": ["pre-agreement","post"],"notice_tests_met": "yes","area_class": "ordinary"},"requires": ["price-at-announcement"],"forbids": ["price-at-valuation","price-at-recognition"]}
+      {"id": "announcement","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p5","quote": "가격시점에 공시된 것으로서 공고·고시일에 가장 가까운 것을 쓴다"},"applies_when": {"acquisition": "yes","recognition": ["pre-agreement","post"],"area_class": "ordinary","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"requires": ["price-at-announcement"],"forbids": ["price-at-valuation","price-at-recognition","retain-post-recognition-candidate-for-ranking"],"support": [{"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009451@285977#a38-2-p1","quote": "도로, 철도 또는 하천 관련 사업을 제외한 사업으로서 다음 각 호를 모두 충족하는 경우로 한다."}]},
+      {"id": "p4-candidate-by-cutoff","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중"},"applies_when": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award"},"requires": ["retain-post-recognition-candidate-for-ranking"]},
+      {"id": "p4-candidate-after-cutoff","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/source.md","clause_id": "law/009295@289333#a70-p4","quote": "해당 토지에 관한 협의의 성립 또는 재결 당시 공시된 공시지가 중"},"applies_when": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-settlement-or-award"},"forbids": ["retain-post-recognition-candidate-for-ranking"]}
     ],
     "ura-management-disposal-plan": [
       {"id": "early-permit-date","evidence": {"path": "laws/urban-redevelopment-act/ura-management-disposal-plan/SKILL.md","clause_id": "law/009410@284065#a74-p1-i5","quote": "사업시행계획인가 전에 법 제81조제3항에 따라 철거된 건축물은 시장·군수등에게 허가를 받은 날 기준 가격"},"applies_when": {"original_asset": "yes","early_demolition_81_3": "yes"},"requires": ["original-use-demolition-permit-date"],"forbids": ["original-use-approval-date"]},
@@ -106,6 +117,14 @@
     ],
     "lca-acquisition-by-agreement": [
       {"id": "ordinary-negotiation-minimum","evidence": {"path": "laws/land-compensation-act/lca-acquisition-by-agreement/source.md","clause_id": "law/009451@285977#a8-p3","quote": "협의기간은 특별한 사유가 없으면 30일 이상으로 하여야 한다."},"applies_when": {"ordinary_compensation_negotiation": "yes"},"requires": ["allow-30-days-ordinary-compensation-talks"]}
+    ],
+    "foundation-engagement": [
+      {"id": "condition-statute-discretion","evidence": {"path": "appraisal-practice-standards/foundations/foundation-engagement/source.md","clause_id": "apps@2100000229230#300-5.3","quote": "해당 법령을 적는 것으로 갈음할 수 있다."},"applies_when": {"condition_basis": "statute"},"permits": ["cite-condition-statute-in-lieu"]}
+    ],
+    "workflow-report-review": [
+      {"id": "review-statute-disclosure-sufficient","evidence": {"path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md","clause_id": "heading:절차","quote": "위 기재는 해당 법령을 적는 것으로 갈음할 수 있다([300-5.2]·[300-5.3])."},"applies_when": {"condition_basis": "statute","condition_documentation": ["statute-only","both"]},"forbids": ["flag-missing-condition-disclosure"],"relation": {"type": "same_rule","clause_id": "apps@2100000229230#300-5.3"}},
+      {"id": "review-statute-disclosure-absent","evidence": {"path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md","clause_id": "heading:절차","quote": "위 기재는 해당 법령을 적는 것으로 갈음할 수 있다([300-5.2]·[300-5.3])."},"applies_when": {"condition_basis": "statute","condition_documentation": "missing"},"requires": ["flag-missing-condition-disclosure"]},
+      {"id": "review-other-condition-details","evidence": {"path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md","clause_id": "heading:절차","quote": "그 조건을 전제로만 평가가 성립한다는 사실을 적었는지 확인한다"},"applies_when": {"condition_basis": "other-permitted","condition_documentation": ["missing","statute-only"]},"requires": ["flag-missing-condition-disclosure"]}
     ]
   },
   "timelines": {},
@@ -115,7 +134,6 @@
     "road_decision_notice": "no",
     "area_class": "ordinary",
     "recognition": "not-applicable",
-    "notice_tests_met": "no",
     "zoning_change": "none",
     "unpaid": "no",
     "prior_use": "unknown",
@@ -137,7 +155,14 @@
     "ura_taking_matter": "none",
     "ura_housing_relocation_cutoff": "no",
     "ura_nonapplicant_talks_expired_unsettled": "no",
-    "ordinary_compensation_negotiation": "no"
+    "ordinary_compensation_negotiation": "no",
+    "notice_event": "no",
+    "notice_area_met": "no",
+    "notice_difference_pp_met": "no",
+    "notice_relative_change_met": "no",
+    "p4_candidate_publication": "not-tested",
+    "condition_basis": "none",
+    "condition_documentation": "not-tested"
   },
   "exclusive": {
     "land-price-basis": {"when": {"acquisition": "yes","recognition": ["pre-agreement","post"]},"actions": ["price-at-valuation","price-at-recognition","price-at-announcement"]},
@@ -146,14 +171,18 @@
   },
   "cases": {
     "facility-purchase": {"facts": {"facility_purchase": "yes","special_purchase_rule": "no","restriction": "ordinary"},"expect": ["apply-compensation-act-by-analogy","review-restriction-purpose"]},
-    "road-acquisition": {"facts": {"acquisition": "yes","road_decision_notice": "yes","area_class": "road-rail-river","recognition": "post","notice_tests_met": "yes","restriction": "project","zoning_change": "project-purpose"},"expect": ["recognize-road-notice","price-at-recognition","use-prior-zoning"]},
+    "road-acquisition": {"facts": {"acquisition": "yes","road_decision_notice": "yes","area_class": "road-rail-river","recognition": "post","restriction": "project","zoning_change": "project-purpose","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"expect": ["recognize-road-notice","price-at-recognition","use-prior-zoning"]},
     "redevelopment-dossier": {"facts": {"original_asset": "yes","future_asset": "yes","early_demolition_81_3": "yes","nonapplicant": "yes","plan_notice": "yes","ura_taking_matter": "left-to-analogy"},"expect": ["original-use-demolition-permit-date","future-asset-date-options","negotiate-nonapplicant-within-90-days","apply-lca-to-ura-taking-matter"],"expect_forbidden": ["original-use-approval-date"]},
-    "partial-with-works": {"facts": {"acquisition": "yes","partial_take": "yes","remainder_price_loss": "yes","works_needed": "yes","recognition": "pre-agreement","area_class": "ordinary","notice_tests_met": "yes"},"expect": ["remainder-price-difference","remainder-works-cost","price-at-announcement"]},
+    "partial-with-works": {"facts": {"acquisition": "yes","partial_take": "yes","remainder_price_loss": "yes","works_needed": "yes","recognition": "pre-agreement","area_class": "ordinary","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "yes"},"expect": ["remainder-price-difference","remainder-works-cost","price-at-announcement"]},
     "historic-district": {"facts": {"acquisition": "yes","recognition": "post","illegal_change": "yes","in_district_19950107": "yes","restriction": "ordinary"},"expect": ["include-restriction","price-at-recognition","use-actual-use"]},
     "pre-agreement-unpaid": {"facts": {"acquisition": "yes","recognition": "pre-agreement","unpaid": "yes","prior_use": "unknown"},"expect": ["price-at-valuation","use-prior-use-proxies","label-unpaid-request","exclude-both-projects-from-comparable"]},
     "ordinary-filing-day-before": {"facts": {"initial_filing": "ordinary","filing_day": "2026-06-09"},"expect_not_forbidden": ["file-initial-taking-adjudication"]},
     "ordinary-filing-day-after": {"facts": {"initial_filing": "ordinary","filing_day": "2026-06-11"},"expect_forbidden": ["file-initial-taking-adjudication"]},
     "road-filing-day-after": {"facts": {"initial_filing": "road","road_decision_notice": "yes","road_works_active": "yes","filing_day": "2026-06-11"},"expect": ["recognize-road-notice"],"expect_permitted": ["file-initial-taking-adjudication"],"expect_not_forbidden": ["file-initial-taking-adjudication"],"expect_not_required": ["file-initial-taking-adjudication"]},
-    "ura-specific-and-separate-talks": {"facts": {"original_asset": "yes","nonapplicant": "yes","plan_notice": "yes","ura_taking_matter": "specifically-regulated","ura_housing_relocation_cutoff": "yes","ura_nonapplicant_talks_expired_unsettled": "yes","ordinary_compensation_negotiation": "yes"},"expect": ["original-use-approval-date","negotiate-nonapplicant-within-90-days","pursue-nonapplicant-remedy-within-60-days","allow-30-days-ordinary-compensation-talks","use-ura-inspection-notice-for-housing-relocation"],"expect_not_required": ["apply-lca-to-ura-taking-matter","original-use-demolition-permit-date"]}
+    "ura-specific-and-separate-talks": {"facts": {"original_asset": "yes","nonapplicant": "yes","plan_notice": "yes","ura_taking_matter": "specifically-regulated","ura_housing_relocation_cutoff": "yes","ura_nonapplicant_talks_expired_unsettled": "yes","ordinary_compensation_negotiation": "yes"},"expect": ["original-use-approval-date","negotiate-nonapplicant-within-90-days","pursue-nonapplicant-remedy-within-60-days","allow-30-days-ordinary-compensation-talks","use-ura-inspection-notice-for-housing-relocation"],"expect_not_required": ["apply-lca-to-ura-taking-matter","original-use-demolition-permit-date"]},
+    "notice-one-threshold-missing": {"facts": {"acquisition": "yes","recognition": "post","notice_event": "yes","notice_area_met": "yes","notice_difference_pp_met": "yes","notice_relative_change_met": "no","p4_candidate_publication": "after-settlement-or-award"},"expect": ["price-at-recognition"],"expect_forbidden": ["retain-post-recognition-candidate-for-ranking"],"expect_not_required": ["price-at-announcement"]},
+    "p4-settlement-not-start": {"facts": {"acquisition": "yes","recognition": "post","p4_candidate_publication": "after-talks-by-settlement-or-award"},"expect": ["price-at-recognition","retain-post-recognition-candidate-for-ranking"]},
+    "review-statute-only": {"facts": {"condition_basis": "statute","condition_documentation": "statute-only"},"expect_permitted": ["cite-condition-statute-in-lieu"],"expect_forbidden": ["flag-missing-condition-disclosure"],"expect_not_required": ["flag-missing-condition-disclosure","cite-condition-statute-in-lieu"]},
+    "review-client-statute-only": {"facts": {"condition_basis": "other-permitted","condition_documentation": "statute-only"},"expect": ["flag-missing-condition-disclosure"],"expect_not_permitted": ["cite-condition-statute-in-lieu"]}
   }
 }
