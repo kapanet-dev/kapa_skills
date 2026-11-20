@@ -33,7 +33,7 @@
     "00-pda-start": [{"id":"map-pda", "quote":"[pda-standard-land-price]", "applies_when":{"mode":"read","topic":"annual-standard-parcel"}, "requires":["read:pda-standard-land-price"]}],
     "00-nlp-start": [{"id":"map-nlp", "quote":"[nlp-coverage-floor-area-ratio]", "applies_when":{"mode":"read","topic":"zoning-ratio"}, "requires":["read:nlp-coverage-floor-area-ratio"]}],
     "00-ura-start": [{"id":"map-ura", "quote":"[ura-management-disposal-plan]", "applies_when":{"mode":"read","topic":"disposal-plan"}, "requires":["read:ura-management-disposal-plan"]}],
-    "00-pwa-start": [{"id":"map-road", "quote":"제99조(공용부담으로 인한 손실보상) | [pwa-transport]", "applies_when":{"mode":"read","topic":"road-act"}, "requires":["read:pwa-transport"]}],
+    "00-pwa-start": [{"id":"map-road", "quote":"제82조(토지 등의 수용 및 사용)", "applies_when":{"mode":"read","topic":"road-act"}, "requires":["read:pwa-transport"]}],
     "00-rel-start": [{"id":"map-building", "quote":"제119조 | 실무기준 [610-2.3] | [rel-building-housing]", "applies_when":{"mode":"read","topic":"building-decree-119"}, "requires":["read:rel-building-housing"]}],
     "workflow-compensation-chain": [{"id":"chain-enabling", "quote":"사업의 근거 법률을 확정한다", "applies_when":{"mode":"read","entry":"compensation-chain"}, "requires":["confirm-enabling-act"]}],
     "skill-reading-rules": [

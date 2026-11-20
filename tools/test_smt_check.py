@@ -105,7 +105,7 @@ class WitnessTests(unittest.TestCase):
 
     def test_pilot_cases(self):
         self.data = pilot()
-        self.run_model(0, *(f'case {name}: PASS' for name in self.data['cases']), 'source-review', 'findings: 0')
+        self.run_model(0, *(f'case {name}: PASS' for name in self.data['cases']), 'findings: 0')
 
     def test_missing_proviso_is_not_a_legal_contradiction(self):
         self.data = pilot()

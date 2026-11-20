@@ -14,7 +14,7 @@
   "actions": ["recognize-road-notice", "include-project-price-effect", "include-restriction", "use-prior-zoning", "price-at-valuation", "price-at-recognition", "price-at-announcement", "use-prior-use-proxies", "label-unpaid-request", "exclude-both-projects-from-comparable", "use-change-date-use", "use-actual-use", "remainder-price-difference", "remainder-works-cost", "negotiate-nonapplicant", "original-use-approval-date", "original-use-demolition-permit-date", "future-asset-date-options", "apply-compensation-act-by-analogy", "review-restriction-purpose"],
   "skills": {
     "nlp-planning-facilities": [
-      {"id":"purchase-analogy", "quote":"매수가격·절차에는 토지보상법을 준용한다", "applies_when":{"facility_purchase":"yes","special_purchase_rule":"no"}, "requires":["apply-compensation-act-by-analogy"]}
+      {"id":"purchase-analogy", "quote":"매수가격·절차에는 이 법에 특별한 규정이 있는 경우 외에는 토지보상법을 준용한다", "applies_when":{"facility_purchase":"yes","special_purchase_rule":"no"}, "requires":["apply-compensation-act-by-analogy"]}
     ],
     "workflow-compensation-chain": [
       {"id":"purpose-review", "quote":"원문 문구로 판단하고 근거를 남긴다", "applies_when":{"facility_purchase":"yes","special_purchase_rule":"no"}, "requires":["review-restriction-purpose"]}
@@ -37,11 +37,11 @@
       {"id":"announcement", "quote":"가격시점에 공시된 것으로서 공고·고시일에 가장 가까운 것을 쓴다", "applies_when":{"acquisition":"yes","recognition":["pre-agreement","post"],"notice_tests_met":"yes","area_class":"ordinary"}, "requires":["price-at-announcement"], "forbids":["price-at-valuation","price-at-recognition"], "overrides":["pre-agreement","post-recognition"]}
     ],
     "ura-management-disposal-plan": [
-      {"id":"early-permit-date", "source":"source.md", "quote":"사업시행계획인가 전에 제81조 제3항 에 따라 철거된 건축물은 시장ㆍ군수등에게 허가를 받은 날을 기준으로 한 가격", "applies_when":{"original_asset":"yes","early_demolition_81_3":"yes"}, "requires":["original-use-demolition-permit-date"], "forbids":["original-use-approval-date"], "overrides":["original-date"]},
+      {"id":"early-permit-date", "quote":"사업시행계획인가 전에 법 제81조제3항에 따라 철거된 건축물은 시장·군수등에게 허가를 받은 날 기준 가격", "applies_when":{"original_asset":"yes","early_demolition_81_3":"yes"}, "requires":["original-use-demolition-permit-date"], "forbids":["original-use-approval-date"]},
       {"id":"settlement-talks", "quote":"분양 미신청자 등과는 관리처분계획 인가·고시 다음 날부터 90일 이내에 손실보상 협의를 하여야 하고", "applies_when":{"nonapplicant":"yes","plan_notice":"yes"}, "requires":["negotiate-nonapplicant"]}
     ],
     "overlay-urban-redevelopment": [
-      {"id":"original-date", "quote":"종전자산은 사업시행인가고시일의 현황 기준이며", "applies_when":{"original_asset":"yes"}, "requires":["original-use-approval-date"]},
+      {"id":"original-date", "quote":"종전자산은 사업시행인가고시일의 현황 기준이나", "applies_when":{"original_asset":"yes","early_demolition_81_3":"no"}, "requires":["original-use-approval-date"]},
       {"id":"future-date", "quote":"종후자산은 분양신청기간 만료일이나 의뢰인 제시일 기준이며", "applies_when":{"future_asset":"yes"}, "requires":["future-asset-date-options"]}
     ],
     "overlay-compensation-land-acquisition": [
@@ -59,9 +59,9 @@
     "original-asset-basis": {"when":{"original_asset":"yes"}, "actions":["original-use-approval-date","original-use-demolition-permit-date"]}
   },
   "cases": {
-    "facility-purchase": {"facts":{"facility_purchase":"yes","special_purchase_rule":"no","restriction":"ordinary"}, "expect":["apply-compensation-act-by-analogy","review-restriction-purpose"], "review_gap":"Counterfactual facility_purchase=yes, special_purchase_rule=yes: nlp-planning-facilities/SKILL.md:40 omits the special-rule condition stated in workflow-compensation-chain/SKILL.md:29 and nlp-planning-facilities/source.md:111. The model retains the source qualification."},
+    "facility-purchase": {"facts":{"facility_purchase":"yes","special_purchase_rule":"no","restriction":"ordinary"}, "expect":["apply-compensation-act-by-analogy","review-restriction-purpose"]},
     "road-acquisition": {"facts":{"acquisition":"yes","road_decision_notice":"yes","area_class":"road-rail-river","recognition":"post","notice_tests_met":"yes","restriction":"project","zoning_change":"project-purpose"}, "expect":["recognize-road-notice","price-at-recognition","use-prior-zoning"]},
-    "redevelopment-dossier": {"facts":{"original_asset":"yes","future_asset":"yes","early_demolition_81_3":"yes","nonapplicant":"yes","plan_notice":"yes"}, "expect":["original-use-demolition-permit-date","future-asset-date-options","negotiate-nonapplicant"], "review_gap":"ura-management-disposal-plan/SKILL.md:32 and overlay-urban-redevelopment/SKILL.md:38 state the ordinary date; ura-management-disposal-plan/source.md:73 explicitly uses the permit date for the early-demolished building."},
+    "redevelopment-dossier": {"facts":{"original_asset":"yes","future_asset":"yes","early_demolition_81_3":"yes","nonapplicant":"yes","plan_notice":"yes"}, "expect":["original-use-demolition-permit-date","future-asset-date-options","negotiate-nonapplicant"]},
     "partial-with-works": {"facts":{"acquisition":"yes","partial_take":"yes","remainder_price_loss":"yes","works_needed":"yes","recognition":"pre-agreement","area_class":"ordinary","notice_tests_met":"yes"}, "expect":["remainder-price-difference","remainder-works-cost","price-at-announcement"]},
     "historic-district": {"facts":{"acquisition":"yes","recognition":"post","illegal_change":"yes","in_district_19950107":"yes","restriction":"ordinary"}, "expect":["include-restriction","price-at-recognition","use-actual-use"]},
     "pre-agreement-unpaid": {"facts":{"acquisition":"yes","recognition":"pre-agreement","unpaid":"yes","prior_use":"unknown"}, "expect":["price-at-valuation","use-prior-use-proxies","label-unpaid-request","exclude-both-projects-from-comparable"]}
