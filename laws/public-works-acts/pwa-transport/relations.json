@@ -1,0 +1,37 @@
+[
+  {
+    "type": "overrides",
+    "from": "law/001821@284465#a82-p2",
+    "to": "law/009295@289333#a23-p1",
+    "evidence": {
+      "path": "laws/public-works-acts/pwa-transport/source.md",
+      "clause_id": "law/001821@284465#a82-p2",
+      "quote": "도로관리청은 같은 법 제23조 제1항 및 제28조 제1항 에도 불구하고 도로공사의 시행기간에 재결을 신청할 수 있다."
+    },
+    "status": "confirmed",
+    "decision": "재결신청 기간",
+    "actor": "도로관리청",
+    "object": "도로공사에 필요한 토지 등의 수용·사용 재결",
+    "when": "도로구역 결정 또는 변경 고시가 있고 도로공사의 시행기간 중인 때",
+    "modality": "may",
+    "source_version": "law/001821@284465"
+  },
+  {
+    "type": "overrides",
+    "from": "law/001821@284465#a82-p2",
+    "to": "law/009295@289333#a28-p1",
+    "evidence": {
+      "path": "laws/public-works-acts/pwa-transport/source.md",
+      "clause_id": "law/001821@284465#a82-p2",
+      "quote": "도로관리청은 같은 법 제23조 제1항 및 제28조 제1항 에도 불구하고 도로공사의 시행기간에 재결을 신청할 수 있다."
+    },
+    "status": "confirmed",
+    "decision": "재결신청 기간",
+    "actor": "도로관리청",
+    "object": "도로공사에 필요한 토지 등의 수용·사용 재결",
+    "when": "도로구역 결정 또는 변경 고시가 있고 도로공사의 시행기간 중인 때",
+    "modality": "may",
+    "source_version": "law/001821@284465",
+    "note": "재결신청의 기간 특례이며 협의 관련 요건을 일반적으로 배제한다는 뜻이 아니다."
+  }
+]
