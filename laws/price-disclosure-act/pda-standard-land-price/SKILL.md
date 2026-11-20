@@ -94,7 +94,6 @@ description: 「부동산 가격공시법」 법 제3조–제9조·영·규칙�
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
 - `규칙 제3조: 「감정평가 및 감정평가사에 관한 법률」 제2조` → [apa-general](../../appraisal-act/apa-general/SKILL.md)
 - `규칙 제3조: 「국토의 계획 및 이용에 관한 법률」 제2조` → [nlp-general](../../national-land-planning-act/nlp-general/SKILL.md)
-- `규칙 제5조` → [pda-individual-land-price](../pda-individual-land-price/SKILL.md)
 - `법 제10조` → [pda-individual-land-price](../pda-individual-land-price/SKILL.md)
 - `법 제24조` → [pda-committee-misc](../pda-committee-misc/SKILL.md)
 - `법 제25조` → [pda-committee-misc](../pda-committee-misc/SKILL.md)

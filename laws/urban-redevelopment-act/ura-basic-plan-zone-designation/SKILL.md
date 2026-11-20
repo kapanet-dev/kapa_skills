@@ -134,7 +134,6 @@ description: 「도시 및 주거환경정비법」 법 제4–22조·영·규�
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
 - `규칙 제4조: 「국토의 계획 및 이용에 관한 법률」 제2조` → [nlp-general](../../national-land-planning-act/nlp-general/SKILL.md)
-- `규칙 제7조` → [ura-association](../ura-association/SKILL.md)
 - `법 제101조` → [ura-cost-sharing](../ura-cost-sharing/SKILL.md)
 - `법 제101조의5` → [ura-public-redevelopment](../ura-public-redevelopment/SKILL.md)
 - `법 제101조의6` → [ura-public-redevelopment](../ura-public-redevelopment/SKILL.md)

@@ -87,6 +87,7 @@ description: 「감정평가법」 법 제6–9조·영·규칙: 평가서 발�
 
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
+- `규칙 제2조: 「감정평가 및 감정평가사에 관한 법률 시행령」 제4조` → [apa-appraisal-basics](../apa-appraisal-basics/SKILL.md)
 - `규칙 제5조: 「도시 및 주거환경정비법」 제24조` → [ura-project-methods](../../urban-redevelopment-act/ura-project-methods/SKILL.md)
 - `규칙 제5조: 「도시 및 주거환경정비법」 제26조` → [ura-project-methods](../../urban-redevelopment-act/ura-project-methods/SKILL.md)
 - `법 제33조` → [apa-association](../apa-association/SKILL.md)

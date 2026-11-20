@@ -101,7 +101,6 @@ description: 「국토계획법」 법 제1–9조·영·규칙: 계획의 정�
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
 - `규칙 제2조의3` → [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md)
-- `규칙 제4조` → [nlp-zoning-designation](../nlp-zoning-designation/SKILL.md)
 - `법 제106조` → [nlp-planning-committee](../nlp-planning-committee/SKILL.md)
 - `법 제10조` → [nlp-metropolitan-plan](../nlp-metropolitan-plan/SKILL.md)
 - `법 제113조` → [nlp-planning-committee](../nlp-planning-committee/SKILL.md)

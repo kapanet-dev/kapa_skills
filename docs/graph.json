@@ -110,6 +110,7 @@
   "src": "apa-appraisal-report-review",
   "dst": "apa-appraisal-basics",
   "labels": [
+   "규칙 제2조: 「감정평가 및 감정평가사에 관한 법률 시행령」 제4조",
    "법 제3조"
   ]
  },
@@ -370,7 +371,8 @@
   "src": "apa-rule-principles-procedure",
   "dst": "apa-appraisal-basics",
   "labels": [
-   "평가규칙 제1조: 「감정평가 및 감정평가사에 관한 법률」 제3조"
+   "평가규칙 제1조: 「감정평가 및 감정평가사에 관한 법률」 제3조",
+   "평가규칙 제2조: 「감정평가 및 감정평가사에 관한 법률」 제3조"
   ]
  },
  {
@@ -1065,7 +1067,8 @@
   "dst": "lca-expropriation-committee",
   "labels": [
    "법 제49조",
-   "법 제54조"
+   "법 제54조",
+   "영 제2조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제49조"
   ]
  },
  {
@@ -1113,7 +1116,6 @@
   "src": "lca-general",
   "dst": "lca-project-preparation",
   "labels": [
-   "규칙 제4조",
    "법 제12조"
   ]
  },
@@ -1128,8 +1130,7 @@
   "src": "lca-general",
   "dst": "lca-repurchase-right",
   "labels": [
-   "법 제91조",
-   "영 제49조"
+   "법 제91조"
   ]
  },
  {
@@ -1865,7 +1866,6 @@
   "src": "nlp-general",
   "dst": "nlp-zoning-designation",
   "labels": [
-   "규칙 제4조",
    "법 제36조"
   ]
  },
@@ -1904,6 +1904,7 @@
   "src": "nlp-management-plan-procedure",
   "dst": "nlp-district-unit-plan",
   "labels": [
+   "규칙 제3조: 「국토의 계획 및 이용에 관한 법률」 제52조",
    "법 제51조",
    "법 제52조",
    "영 제42조의3",
@@ -2574,6 +2575,13 @@
   ]
  },
  {
+  "src": "overlay-financial-reporting",
+  "dst": "rel-movables-securities-accounting",
+  "labels": [
+   "「주식회사의 외부감사에 관한 법률」 제13조 (개정 전 번호 → 현행 제5조)"
+  ]
+ },
+ {
   "src": "overlay-urban-redevelopment",
   "dst": "asset-land",
   "labels": [
@@ -2811,7 +2819,6 @@
   "src": "pda-standard-land-price",
   "dst": "pda-individual-land-price",
   "labels": [
-   "규칙 제5조",
    "법 제10조"
   ]
  },
@@ -4322,7 +4329,6 @@
   "src": "ura-basic-plan-zone-designation",
   "dst": "ura-association",
   "labels": [
-   "규칙 제7조",
    "법 제31조",
    "법 제32조",
    "법 제35조",

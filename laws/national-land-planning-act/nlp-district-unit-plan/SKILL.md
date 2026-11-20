@@ -118,7 +118,7 @@ description: 「국토계획법」 법 제49조–제54조·영·규칙: 지구�
 **laws/national-land-planning-act**
 - [nlp-coverage-floor-area-ratio](../nlp-coverage-floor-area-ratio/SKILL.md) — `법 제52조`, `영 제46조`
 - [nlp-development-infrastructure](../nlp-development-infrastructure/SKILL.md) — `법 제52조`
-- [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md) — `법 제51조`, `법 제52조`, `영 제42조의3`, `영 제45조`, `영 제46조`, `영 제47조`
+- [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md) — `규칙 제3조 → 제52조`, `법 제51조`, `법 제52조`, `영 제42조의3`, `영 제45조`, `영 제46조`, `영 제47조`
 - [nlp-misc](../nlp-misc/SKILL.md) — `법 제54조`
 - [nlp-penalties](../nlp-penalties/SKILL.md) — `법 제54조`
 - [nlp-planning-committee](../nlp-planning-committee/SKILL.md) — `법 제50조`

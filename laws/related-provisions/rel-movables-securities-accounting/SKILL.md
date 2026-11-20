@@ -91,6 +91,7 @@ description: 자동차·선박·항공기·저작물, 거래소 허가, 한국�
 - [asset-stock](../../../appraisal-practice-standards/assets/intangibles/asset-stock/SKILL.md) — `「자본시장과 금융투자업에 관한 법률」 제373조의2`
 - [asset-vehicle](../../../appraisal-practice-standards/assets/movables/asset-vehicle/SKILL.md) — `「자동차관리법」 제2조`
 - [overlay-compensation-land-acquisition](../../../appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) — `「한국은행법」 제86조`
+- [overlay-financial-reporting](../../../appraisal-practice-standards/overlays/purpose/overlay-financial-reporting/SKILL.md) — `「주식회사의 외부감사에 관한 법률」 제13조 (개정 전 번호 → 현행 제5조)`
 
 **laws/appraisal-act**
 - [apa-appraisal-corporation](../../appraisal-act/apa-appraisal-corporation/SKILL.md) — `법 제29조 → 제5조`

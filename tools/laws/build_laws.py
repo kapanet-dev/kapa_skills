@@ -16,7 +16,30 @@ usage:
 """
 import json, pathlib, re, sys, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from lawstruct import keynum, cites, other_law_cites
+from lawstruct import ALIAS_DEFINITION, keynum, cites, other_law_cites
+
+LCA_NAME = r'공익사업을\s*위한\s*토지\s*등의\s*취득\s*및\s*보상에\s*관한\s*법률'
+LCA_TARGET = r'(?:「\s*' + LCA_NAME + r'\s*」|' + LCA_NAME + r'|(?<![가-힣])토지보상법)(?!\s*시행(?:령|규칙))'
+ANALOGY_VERB = r'준용\s*(?:하[는여고며므로지]|한다|한\s|할\s|된다|되[는며고어])'
+LCA_ANALOGY = re.compile(LCA_TARGET + r'\s*' + ALIAS_DEFINITION
+    # 다른 법령명이 나오면 중단하되, 같은 준용 목적어를 열거하는 경우는 포함한다.
+    + r'(?:\s*(?:,|ㆍ|및|또는|과|와)\s*「[^」]+」)*'
+    + r'(?:(?!「|[.!?。]|\b다만\b).)*?' + ANALOGY_VERB)
+LCA_ANAPHORA = re.compile(LCA_TARGET + r'(?:(?!「|[.!?。]).)*?제\s*\d+\s*조[^「.!?。]*\.\s*이 경우'
+    + r'[^「.!?。]*?같은\s*(?:법\s*제\s*\d+\s*조|조\s*제\s*\d+\s*항)[^「.!?。]*?' + ANALOGY_VERB)
+
+
+def lca_analogy(lines):
+    """같은 항 안의 직접 준용 문구 또는 명시적인 ‘같은 법/조’ 연결 후보."""
+    paragraphs = re.split(r'(?m)(?=^\s*[①-⑳㉑-㉟㊱-㊿])', '\n'.join(lines))
+    for paragraph in paragraphs:
+        text = ' '.join(paragraph.split())
+        match = LCA_ANALOGY.search(text) or LCA_ANAPHORA.search(text)
+        if match:
+            return match.group(0)
+    return None
+
+
 OLD_NAMES_B = {'항공법': '항공안전법', '주식회사의 외부감사에 관한 법률': '주식회사 등의 외부감사에 관한 법률'}
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -296,13 +319,14 @@ def build(c, check):
                         (', '.join(cite_str('', a['key']).strip() + (f"({a['title']})" if a['title'] else '') for a in arts) or '없음 — 별표의 해당 사업 근거 조항을 원문으로 확인') +
                         ' | ' + (', '.join(f'[{skill_dir(c, s)}](../{skill_dir(c, s)}/SKILL.md)' for s in sk) or '-') + ' |')
         gen_start['index'] = rows
-        sp = ['| 법률 | 조문 | 사업인정 의제 | 재결신청 기간 특례 | 토지보상법 준용 | 해당 문구(발췌) |', '|---|---|---|---|---|---|']
+        sp = ['자동 추출한 후보(미확정)다. 토지보상법 준용 표지는 같은 항에서 대상 법률과 준용 동사가 직접 결합하거나 ‘같은 법/조’로 이어질 때 붙인다. 원문으로 대상과 적용 범위를 확인한다.', '',
+              '| 법률 | 조문 | 사업인정 의제(미확정) | 재결신청 기간 특례(미확정) | 토지보상법 준용 문구 있음(미확정) | 해당 문구(발췌) |', '|---|---|---|---|---|---|']
         for d0 in c['docs']:
             for a in docs[d0['level']]['articles']:
                 txt = re.sub(r'\s+', ' ', ' '.join(a['lines']))
                 deem = re.search(r'사업인정[^.。]{0,80}?(?:으로|로)\s*(?:본다|보며|보고|보아|봄)', txt)
                 period = re.search(r'제\s*23\s*조[^.]{0,60}제\s*28\s*조[^.]{0,40}불구하고[^.]{0,160}', txt) or                          re.search(r'제\s*28\s*조[^.]{0,40}불구하고[^.]{0,160}', txt)
-                apply_ = '준용' in txt
+                apply_ = lca_analogy(a['lines'])
                 if not (deem or period or apply_):
                     continue
                 ex = (period or deem)
@@ -327,7 +351,8 @@ def cited_rows(c, docs, owner, annex_owner):
              if a['path'] and a['path'][0].startswith('제5장')]
     byname = {re.sub(r'\s+', '', d['name']): lv for lv, d in docs.items()}
     rows = collections.defaultdict(set)
-    pat = re.compile(r'(?:「([^」]+)」|(외감법))(?:"이라 한다\))?\s*(?:제(\d+)조(?:의(\d+))?|<?\s*별표\s*(\d+)\s*>?)')
+    pat = re.compile(r'(?:「([^」]+)」|(?<![가-힣])(외감법))\s*' + ALIAS_DEFINITION
+                     + r'(?:제(\d+)조(?:의(\d+))?|<?\s*별표\s*(\d+)\s*>?)')
     for who, text in srcs:
         text = re.sub(r'\s+', ' ', text)
         for m in pat.finditer(text):
