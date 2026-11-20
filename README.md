@@ -72,8 +72,9 @@ appraisal-practice-standards/
 - `tools/validate.py`:
   - frontmatter, 이름 유일성, leaf rule, 깨진 링크를 검사한다.
   - 입구·workflows 가 모든 스킬을 다루는지 검사한다.
-  - `split_standard.py --check`·`build_laws.py --check`·`graph.py --check` 를 함께 실행한다.
+  - `split_standard.py --check`·`build_laws.py --check`·`build_index.py --check`·`graph.py --check`·`relations.py --check` 를 함께 실행한다.
   - 읽기 규칙과 갱신 절차의 분리(`rules/`)를 검사한다.
+- [스킬 관계 등록부](docs/RELATIONS.md): 기존 인용 그래프를 유지하면서 탐색 후보, 수록 범위, 확인한 규칙 관계를 별도 조회 뷰에 모은다. 가드의 충족이나 법적 적용 여부를 보증하지 않는다.
 
 ```sh
 python -I tools/fetch_standard.py --check  # 현행 고시가 저장소 판본과 같은지 확인

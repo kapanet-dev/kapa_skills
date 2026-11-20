@@ -37,6 +37,8 @@
   - 스킬 이름이 다른 컬렉션과 겹치지 않게 한다.
 - 실무기준이 아닌 새 기준·고시 컬렉션은 저장소 최상위에 별도 폴더로 만든다. 같은 원칙(짧은 입구 + 내용 스킬 + 원문 `source.md`)을 따르고, 기존 컬렉션과의 관계를 입구에 적는다.
 
+- [관계 등록부](docs/RELATIONS.md)의 의미 간선은 근거를 소유한 스킬 옆의 선택적 `relations.json`에 한 번만 등록한다. `docs/relations.json`은 생성물이다. 인용·함께 읽기·수록 범위를 적용 의무나 우선순위로 바꾸지 않는다.
+
 ## 관계법령 컬렉션 (laws/)
 
 - 원문·생성 블록·배정표·별표 가공본·요약의 작성 규칙과 갱신 순서는 [skill-update-maintenance](rules/skill-update-maintenance/SKILL.md) 에 있다.
@@ -51,7 +53,8 @@
 python -I tools/split_standard.py --check   # 원문 배정·생성 블록 최신 여부
 python -I tools/laws/build_laws.py --check   # 법령: 조문 배정·생성물·요약 인용 누락
 python -I tools/laws/build_index.py --check  # 현행 조문·실무기준 조항 식별자 색인
-python -I tools/validate.py                 # 구조·링크·입구/workflows 범위·법령 검사 포함 (errors: 0)
+python -I tools/relations.py --check       # 관계 근거·정적 라우팅·순환·생성물 검사
+python -I tools/validate.py                 # 구조·링크·입구/workflows 범위·법령·관계 검사 포함 (errors: 0)
 ```
 
 ## 저장소 운영
