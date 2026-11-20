@@ -1,5 +1,21 @@
 [
  {
+  "decision": "시설부지 매수가격·절차 규정 적용",
+  "evidence": {
+   "clause_id": "law/009294@284013#a47-p4",
+   "path": "laws/national-land-planning-act/nlp-planning-facilities/source.md",
+   "quote": "이 법에 특별한 규정이 있는 경우 외에는 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 을 준용한다."
+  },
+  "from": "law/009294@284013#a47-p4",
+  "modality": "must",
+  "object": "법 제47조에 따라 매수 청구된 토지",
+  "source_version": "law/009294@284013",
+  "status": "confirmed",
+  "to": "law/009295@289333",
+  "type": "applies_by_analogy",
+  "when": "매수가격·매수절차 등의 해당 사항을 국토계획법이 특별히 규정하지 않은 경우"
+ },
+ {
   "decision": "수용·사용 규정 적용",
   "evidence": {
    "clause_id": "law/009410@284065#a65-p1",
@@ -14639,6 +14655,40 @@
   "to": "law/009295@289333#a28-p1",
   "type": "overrides",
   "when": "도로구역 결정 또는 변경 고시가 있고 도로공사의 시행기간 중인 때"
+ },
+ {
+  "actor": "보상평가 주체",
+  "decision": "취득 토지의 적용공시지가 선택",
+  "evidence": {
+   "clause_id": "law/009295@289333#a70-p5",
+   "path": "laws/land-compensation-act/lca-land-compensation/source.md",
+   "quote": "제3항 및 제4항에도 불구하고 공익사업의 계획 또는 시행이 공고되거나 고시됨으로 인하여 취득하여야 할 토지의 가격이 변동되었다고 인정되는 경우"
+  },
+  "from": "law/009295@289333#a70-p5",
+  "modality": "must",
+  "object": "협의 또는 재결로 취득하는 토지",
+  "source_version": "law/009295@289333",
+  "status": "confirmed",
+  "to": "law/009295@289333#a70-p3",
+  "type": "overrides",
+  "when": "토지보상법 시행령 제38조의2 및 공고·고시 관련 요건에 따라 취득 토지의 가격이 변동되었다고 인정되는 경우"
+ },
+ {
+  "actor": "보상평가 주체",
+  "decision": "취득 토지의 적용공시지가 선택",
+  "evidence": {
+   "clause_id": "law/009295@289333#a70-p5",
+   "path": "laws/land-compensation-act/lca-land-compensation/source.md",
+   "quote": "제3항 및 제4항에도 불구하고 공익사업의 계획 또는 시행이 공고되거나 고시됨으로 인하여 취득하여야 할 토지의 가격이 변동되었다고 인정되는 경우"
+  },
+  "from": "law/009295@289333#a70-p5",
+  "modality": "must",
+  "object": "협의 또는 재결로 취득하는 토지",
+  "source_version": "law/009295@289333",
+  "status": "confirmed",
+  "to": "law/009295@289333#a70-p4",
+  "type": "overrides",
+  "when": "토지보상법 시행령 제38조의2 및 공고·고시 관련 요건에 따라 취득 토지의 가격이 변동되었다고 인정되는 경우"
  },
  {
   "evidence": {

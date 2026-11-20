@@ -31,12 +31,47 @@ class SourceTests(unittest.TestCase):
 
     def test_quotes_action_vocabulary_and_override_targets(self):
         smt.validate(sample())
-        for change in ({'quote': 'MISSING NORM'}, {'requires': ['typo']}, {'overrides': ['typo']},
-                       {'applies_when': {'mode': 'typo'}}, {'require': ['verify-original']}):
+        for change in ({'requires': ['typo']}, {'applies_when': {'mode': 'typo'}},
+                       {'require': ['verify-original']}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 data = sample()
                 data['skills']['00-kapa-start'][0].update(change)
                 smt.validate(data)
+        for change in ({'quote': 'MISSING NORM'}, {'clause_id': 'heading:다른 제목'},
+                       {'path': '../SKILL.md'}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                data = sample()
+                data['skills']['00-kapa-start'][0]['evidence'].update(change)
+                smt.validate(data)
+
+    def test_priority_cannot_be_authored_in_smt(self):
+        data = sample()
+        data['skills']['lca-land-compensation'][1]['overrides'] = ['restriction-default']
+        with self.assertRaisesRegex(ValueError, 'must come from confirmed registry'):
+            smt.validate(data)
+
+    def test_confirmed_priority_is_projected_and_unmapped_effect_fails(self):
+        data = pilot()
+        self.assertEqual(smt.validate(data)['announcement']['overrides'], ['post-recognition', 'pre-agreement'])
+        announcement = next(r for r in data['skills']['lca-land-compensation'] if r['id'] == 'announcement')
+        del announcement['forbids']
+        with self.assertRaisesRegex(ValueError, 'unreflected confirmed overrides'):
+            smt.validate(data)
+
+    def test_semantic_reference_must_match_confirmed_relation(self):
+        data = pilot()
+        rule = data['skills']['nlp-planning-facilities'][0]
+        rule['relation']['clause_id'] = 'law/009410@284065#a65-p1'
+        with self.assertRaisesRegex(ValueError, 'expected unique confirmed applies_by_analogy'):
+            smt.validate(data)
+
+    def test_original_quote_must_be_in_cited_clause(self):
+        data = pilot()
+        rule = data['skills']['ura-management-disposal-plan'][0]
+        rule['evidence'].update(path=rule['evidence']['path'].replace('SKILL.md', 'source.md'),
+                                quote='사업시행자는 관리처분계획이 인가ㆍ고시된 다음 날부터 90일 이내에')
+        with self.assertRaisesRegex(ValueError, 'evidence quote missing'):
+            smt.validate(data)
 
     def test_timeline_matches_checked_in_as_of_selector(self):
         # Check every day of the small declared horizon, not just copied starts.
@@ -70,6 +105,17 @@ class WitnessTests(unittest.TestCase):
             for fragment in expected:
                 self.assertIn(fragment, buf.getvalue())
 
+    def run_rules(self, mutate, *expected):
+        # Mutations of the compiled model intentionally bypass input lint.
+        import z3
+        rules = smt.validate(self.data)
+        mutate(rules)
+        with redirect_stdout(io.StringIO()):
+            findings = smt.check(z3, self.data, rules)
+        self.assertGreaterEqual(len(findings), 1)
+        for fragment in expected:
+            self.assertTrue(any(fragment in line for line in findings), findings)
+
     def test_real_subset_and_adjacent_boundaries(self):
         self.run_model(0, 'findings: 0')
 
@@ -78,21 +124,27 @@ class WitnessTests(unittest.TestCase):
         self.run_model(1, 'skill-reading-rules/source-check requires', '00-laws-start/route-lca forbids',
                        'entry=act-article', 'mode=read', 'topic=acquired-land')
 
-    def test_missing_exception_precedence(self):
-        del self.rules['lca-land-compensation'][1]['overrides']
+    def test_missing_exception_guard(self):
+        del self.rules['lca-land-compensation'][0]['applies_when']['restriction']
         self.run_model(1, 'obligation-conflict: factor-in-restriction', 'restriction=direct-project-purpose')
 
     def test_higher_rule_resolves_only_where_active(self):
-        ordinary, exception = self.rules['lca-land-compensation'][:2]
-        # A third rule outranks both opposed defaults only for the special case.
+        import z3
+        rules = smt.validate(self.data)
+        ordinary = rules['restriction-default']
+        ordinary['applies_when'] = {**ordinary['applies_when'], 'restriction': ['ordinary', 'direct-project-purpose']}
         rival = dict(ordinary, id='rival', requires=[], forbids=['factor-in-restriction'])
-        self.rules['lca-land-compensation'].append(rival)
-        exception['overrides'].append('rival')
-        self.run_model(1, 'restriction=ordinary', 'findings: 1')
+        rules['rival'] = rival
+        rules['restriction-exception']['overrides'] = ['restriction-default', 'rival']
+        findings = smt.action_conflicts(z3, rules, self.data['domains'])
+        self.assertEqual(len(findings), 1)
+        self.assertIn('restriction=ordinary', findings[0])
 
     def test_static_precedence_cycle(self):
-        self.rules['lca-land-compensation'][0]['overrides'] = ['restriction-exception']
-        self.run_model(1, 'precedence-cycle:', 'restriction-default', 'restriction-exception', '(static ranking)')
+        def mutate(rules):
+            rules['restriction-default']['overrides'] = ['restriction-exception']
+            rules['restriction-exception']['overrides'] = ['restriction-default']
+        self.run_rules(mutate, 'precedence-cycle:', 'restriction-default', 'restriction-exception', '(static ranking)')
 
     def test_split_identity_overlap(self):
         self.rows[1]['valid_to'] = '2027-06-18'
@@ -115,9 +167,9 @@ class WitnessTests(unittest.TestCase):
 
     def test_routes_can_disagree_without_opposite_literals(self):
         self.data = pilot()
-        r = next(r for r in self.data['skills']['lca-land-compensation'] if r['id'] == 'announcement')
-        del r['forbids']
-        self.run_model(1, 'route-ambiguous: land-price-basis', 'partial-with-works: CONFLICT')
+        def mutate(rules):
+            del rules['announcement']['forbids']
+        self.run_rules(mutate, 'route-ambiguous: land-price-basis', 'partial-with-works: route-ambiguous')
 
     def test_dead_branch_and_uncovered_case(self):
         self.data = pilot()

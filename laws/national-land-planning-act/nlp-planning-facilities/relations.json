@@ -1,0 +1,18 @@
+[
+  {
+    "type": "applies_by_analogy",
+    "from": "law/009294@284013#a47-p4",
+    "to": "law/009295@289333",
+    "evidence": {
+      "path": "laws/national-land-planning-act/nlp-planning-facilities/source.md",
+      "clause_id": "law/009294@284013#a47-p4",
+      "quote": "이 법에 특별한 규정이 있는 경우 외에는 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 을 준용한다."
+    },
+    "status": "confirmed",
+    "decision": "시설부지 매수가격·절차 규정 적용",
+    "object": "법 제47조에 따라 매수 청구된 토지",
+    "when": "매수가격·매수절차 등의 해당 사항을 국토계획법이 특별히 규정하지 않은 경우",
+    "modality": "must",
+    "source_version": "law/009294@284013"
+  }
+]

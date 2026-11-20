@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "domains": {
     "mode": ["read", "explicit-revision-update"],
     "revision": ["unchanged", "changed"],
@@ -11,49 +11,49 @@
   "actions": ["edit-repository", "check-standard-and-laws", "verify-original", "perform-appraisal", "factor-in-restriction", "minister-hear-landowner", "consult-local-ordinance", "include-subjective-value", "confirm-enabling-act"],
   "skills": {
     "00-kapa-start": [
-      {"id":"root-law", "quote":"국토계획법·도시정비법·토지보상법·감정평가법·부동산공시법 조문", "applies_when":{"mode":"read","entry":"act-article"}, "requires":["read:00-laws-start"]},
-      {"id":"root-practice", "quote":"감정평가 의뢰·평가서·수임", "applies_when":{"mode":"read","entry":["engagement","report-review"]}, "requires":["read:00-practice-standards-start"]},
-      {"id":"root-chain", "quote":"공익사업 수용·보상 사건 (근거법·토지보상법·실무기준이 함께 걸림)", "applies_when":{"mode":"read","entry":"compensation-chain"}, "requires":["read:workflow-compensation-chain"]}
+      {"id": "root-law","evidence": {"path": "00-kapa-start/SKILL.md","clause_id": "heading:출발점별 안내","quote": "국토계획법·도시정비법·토지보상법·감정평가법·부동산공시법 조문"},"applies_when": {"mode": "read","entry": "act-article"},"requires": ["read:00-laws-start"]},
+      {"id": "root-practice","evidence": {"path": "00-kapa-start/SKILL.md","clause_id": "heading:출발점별 안내","quote": "감정평가 의뢰·평가서·수임"},"applies_when": {"mode": "read","entry": ["engagement","report-review"]},"requires": ["read:00-practice-standards-start"]},
+      {"id": "root-chain","evidence": {"path": "00-kapa-start/SKILL.md","clause_id": "heading:출발점별 안내","quote": "공익사업 수용·보상 사건 (근거법·토지보상법·실무기준이 함께 걸림)"},"applies_when": {"mode": "read","entry": "compensation-chain"},"requires": ["read:workflow-compensation-chain"]}
     ],
     "00-practice-standards-start": [
-      {"id":"route-engagement", "quote":"맡아도 되나", "applies_when":{"mode":"read","entry":"engagement"}, "requires":["read:workflow-engagement-check"]},
-      {"id":"route-review", "quote":"작성된 감정평가서, 적정성 심사", "applies_when":{"mode":"read","entry":"report-review"}, "requires":["read:workflow-report-review"]}
+      {"id": "route-engagement","evidence": {"path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md","clause_id": "heading:1. 작업 유형 → 작업 절차 스킬","quote": "맡아도 되나"},"applies_when": {"mode": "read","entry": "engagement"},"requires": ["read:workflow-engagement-check"]},
+      {"id": "route-review","evidence": {"path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md","clause_id": "heading:1. 작업 유형 → 작업 절차 스킬","quote": "작성된 감정평가서, 적정성 심사"},"applies_when": {"mode": "read","entry": "report-review"},"requires": ["read:workflow-report-review"]}
     ],
     "00-laws-start": [
-      {"id":"route-lca", "quote":"손실보상(토지·물건·권리", "applies_when":{"mode":"read","entry":"act-article","topic":"acquired-land"}, "requires":["read:00-lca-start"]},
-      {"id":"route-apa", "quote":"평가규칙: 감정평가 원칙·절차·물건별 방법", "applies_when":{"mode":"read","entry":"act-article","topic":"appraisal-capacity"}, "requires":["read:00-apa-start"]},
-      {"id":"route-pda", "quote":"표준지·개별공시지가", "applies_when":{"mode":"read","entry":"act-article","topic":"annual-standard-parcel"}, "requires":["read:00-pda-start"]},
-      {"id":"route-nlp", "quote":"건폐율·용적률", "applies_when":{"mode":"read","entry":"act-article","topic":"zoning-ratio"}, "requires":["read:00-nlp-start"]},
-      {"id":"route-ura", "quote":"관리처분계획(종전·종후자산)", "applies_when":{"mode":"read","entry":"act-article","topic":"disposal-plan"}, "requires":["read:00-ura-start"]},
-      {"id":"route-pwa", "quote":"토지보상법 별표의 근거법 115개", "applies_when":{"mode":"read","topic":"road-act"}, "requires":["read:00-pwa-start"]},
-      {"id":"route-rel", "quote":"다른 법령 조항(건축법", "applies_when":{"mode":"read","topic":"building-decree-119"}, "requires":["read:00-rel-start"]}
+      {"id": "route-lca","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "손실보상(토지·물건·권리"},"applies_when": {"mode": "read","entry": "act-article","topic": "acquired-land"},"requires": ["read:00-lca-start"]},
+      {"id": "route-apa","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "평가규칙: 감정평가 원칙·절차·물건별 방법"},"applies_when": {"mode": "read","entry": "act-article","topic": "appraisal-capacity"},"requires": ["read:00-apa-start"]},
+      {"id": "route-pda","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "표준지·개별공시지가"},"applies_when": {"mode": "read","entry": "act-article","topic": "annual-standard-parcel"},"requires": ["read:00-pda-start"]},
+      {"id": "route-nlp","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "건폐율·용적률"},"applies_when": {"mode": "read","entry": "act-article","topic": "zoning-ratio"},"requires": ["read:00-nlp-start"]},
+      {"id": "route-ura","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "관리처분계획(종전·종후자산)"},"applies_when": {"mode": "read","entry": "act-article","topic": "disposal-plan"},"requires": ["read:00-ura-start"]},
+      {"id": "route-pwa","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "토지보상법 별표의 근거법 115개"},"applies_when": {"mode": "read","topic": "road-act"},"requires": ["read:00-pwa-start"]},
+      {"id": "route-rel","evidence": {"path": "laws/00-laws-start/SKILL.md","clause_id": "heading:컬렉션 고르기","quote": "다른 법령 조항(건축법"},"applies_when": {"mode": "read","topic": "building-decree-119"},"requires": ["read:00-rel-start"]}
     ],
-    "00-lca-start": [{"id":"map-land", "quote":"[lca-land-compensation]", "applies_when":{"mode":"read","topic":"acquired-land"}, "requires":["read:lca-land-compensation"]}],
-    "00-apa-start": [{"id":"map-apa", "quote":"[apa-rule-principles-procedure]", "applies_when":{"mode":"read","topic":"appraisal-capacity"}, "requires":["read:apa-rule-principles-procedure"]}],
-    "00-pda-start": [{"id":"map-pda", "quote":"[pda-standard-land-price]", "applies_when":{"mode":"read","topic":"annual-standard-parcel"}, "requires":["read:pda-standard-land-price"]}],
-    "00-nlp-start": [{"id":"map-nlp", "quote":"[nlp-coverage-floor-area-ratio]", "applies_when":{"mode":"read","topic":"zoning-ratio"}, "requires":["read:nlp-coverage-floor-area-ratio"]}],
-    "00-ura-start": [{"id":"map-ura", "quote":"[ura-management-disposal-plan]", "applies_when":{"mode":"read","topic":"disposal-plan"}, "requires":["read:ura-management-disposal-plan"]}],
-    "00-pwa-start": [{"id":"map-road", "quote":"제82조(토지 등의 수용 및 사용)", "applies_when":{"mode":"read","topic":"road-act"}, "requires":["read:pwa-transport"]}],
-    "00-rel-start": [{"id":"map-building", "quote":"제119조 | 실무기준 [610-2.3] | [rel-building-housing]", "applies_when":{"mode":"read","topic":"building-decree-119"}, "requires":["read:rel-building-housing"]}],
-    "workflow-compensation-chain": [{"id":"chain-enabling", "quote":"사업의 근거 법률을 확정한다", "applies_when":{"mode":"read","entry":"compensation-chain"}, "requires":["confirm-enabling-act"]}],
+    "00-lca-start": [{"id": "map-land","evidence": {"path": "laws/land-compensation-act/00-lca-start/SKILL.md","clause_id": "heading:주제 지도","quote": "[lca-land-compensation]"},"applies_when": {"mode": "read","topic": "acquired-land"},"requires": ["read:lca-land-compensation"]}],
+    "00-apa-start": [{"id": "map-apa","evidence": {"path": "laws/appraisal-act/00-apa-start/SKILL.md","clause_id": "heading:주제 지도","quote": "[apa-rule-principles-procedure]"},"applies_when": {"mode": "read","topic": "appraisal-capacity"},"requires": ["read:apa-rule-principles-procedure"]}],
+    "00-pda-start": [{"id": "map-pda","evidence": {"path": "laws/price-disclosure-act/00-pda-start/SKILL.md","clause_id": "heading:주제 지도","quote": "[pda-standard-land-price]"},"applies_when": {"mode": "read","topic": "annual-standard-parcel"},"requires": ["read:pda-standard-land-price"]}],
+    "00-nlp-start": [{"id": "map-nlp","evidence": {"path": "laws/national-land-planning-act/00-nlp-start/SKILL.md","clause_id": "heading:주제 지도","quote": "[nlp-coverage-floor-area-ratio]"},"applies_when": {"mode": "read","topic": "zoning-ratio"},"requires": ["read:nlp-coverage-floor-area-ratio"]}],
+    "00-ura-start": [{"id": "map-ura","evidence": {"path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md","clause_id": "heading:주제 지도","quote": "[ura-management-disposal-plan]"},"applies_when": {"mode": "read","topic": "disposal-plan"},"requires": ["read:ura-management-disposal-plan"]}],
+    "00-pwa-start": [{"id": "map-road","evidence": {"path": "laws/public-works-acts/00-pwa-start/SKILL.md","clause_id": "heading:법률별 색인","quote": "제82조(토지 등의 수용 및 사용)"},"applies_when": {"mode": "read","topic": "road-act"},"requires": ["read:pwa-transport"]}],
+    "00-rel-start": [{"id": "map-building","evidence": {"path": "laws/related-provisions/00-rel-start/SKILL.md","clause_id": "heading:인용 문맥표","quote": "제119조 | 실무기준 [610-2.3] | [rel-building-housing]"},"applies_when": {"mode": "read","topic": "building-decree-119"},"requires": ["read:rel-building-housing"]}],
+    "workflow-compensation-chain": [{"id": "chain-enabling","evidence": {"path": "laws/workflow-compensation-chain/SKILL.md","clause_id": "heading:2. 근거법을 확정하고 특례를 먼저 확인한다","quote": "사업의 근거 법률을 확정한다"},"applies_when": {"mode": "read","entry": "compensation-chain"},"requires": ["confirm-enabling-act"]}],
     "skill-reading-rules": [
-      {"id":"read-only", "quote":"읽는 동안에는 저장소 파일을 바꾸지 않는다", "applies_when":{"mode":"read"}, "forbids":["edit-repository"]},
-      {"id":"source-check", "quote":"결론과 인용은 같은 폴더의 `source.md`(원문)로 확인한다", "applies_when":{"mode":"read","entry":"act-article"}, "requires":["verify-original"]}
+      {"id": "read-only","evidence": {"path": "rules/skill-reading-rules/SKILL.md","clause_id": "heading:skill-reading-rules — 스킬 읽기 규칙","quote": "읽는 동안에는 저장소 파일을 바꾸지 않는다"},"applies_when": {"mode": "read"},"forbids": ["edit-repository"]},
+      {"id": "source-check","evidence": {"path": "rules/skill-reading-rules/SKILL.md","clause_id": "heading:1. 읽는 순서","quote": "결론과 인용은 같은 폴더의 `source.md`(원문)로 확인한다"},"applies_when": {"mode": "read","entry": "act-article"},"requires": ["verify-original"]}
     ],
     "skill-update-maintenance": [
-      {"id":"compare-both", "quote":"지시가 한쪽만 말해도 실무기준과 관계법령을 함께 확인한다", "applies_when":{"mode":"explicit-revision-update"}, "requires":["check-standard-and-laws"]},
-      {"id":"unchanged", "quote":"세 결과를 사용자에게 보고하고 끝낸다(파일 변경 없음)", "applies_when":{"mode":"explicit-revision-update","revision":"unchanged"}, "forbids":["edit-repository"]},
-      {"id":"record-update", "quote":"`CHANGELOG.md` 의 `[Unreleased]` 에 기록한다", "applies_when":{"mode":"explicit-revision-update","revision":"changed"}, "requires":["edit-repository"]}
+      {"id": "compare-both","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:적용 범위","quote": "지시가 한쪽만 말해도 실무기준과 관계법령을 함께 확인한다"},"applies_when": {"mode": "explicit-revision-update"},"requires": ["check-standard-and-laws"]},
+      {"id": "unchanged","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:1. 확인 (무엇이 바뀌었나)","quote": "세 결과를 사용자에게 보고하고 끝낸다(파일 변경 없음)"},"applies_when": {"mode": "explicit-revision-update","revision": "unchanged"},"forbids": ["edit-repository"]},
+      {"id": "record-update","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:6. 기록과 반영","quote": "`CHANGELOG.md` 의 `[Unreleased]` 에 기록한다"},"applies_when": {"mode": "explicit-revision-update","revision": "changed"},"requires": ["edit-repository"]}
     ],
-    "apa-rule-principles-procedure": [{"id":"capacity", "quote":"능력상 불가능·매우 곤란하거나", "applies_when":{"mode":"read","topic":"appraisal-capacity","capacity":"impossible-or-very-difficult"}, "forbids":["perform-appraisal"]}],
+    "apa-rule-principles-procedure": [{"id": "capacity","evidence": {"path": "laws/appraisal-act/apa-rule-principles-procedure/SKILL.md","clause_id": "law/006140@254883#a3-i1","quote": "능력상 불가능·매우 곤란하거나"},"applies_when": {"mode": "read","topic": "appraisal-capacity","capacity": "impossible-or-very-difficult"},"forbids": ["perform-appraisal"]}],
     "lca-land-compensation": [
-      {"id":"restriction-default", "quote":"공법상 제한은 제한 상태대로 평가하되", "applies_when":{"mode":"read","topic":"acquired-land","restriction":["ordinary","direct-project-purpose"]}, "requires":["factor-in-restriction"]},
-      {"id":"restriction-exception", "quote":"해당 사업의 직접 목적 제한은 없는 상태를 상정한다(규칙 제23조)", "applies_when":{"mode":"read","topic":"acquired-land","restriction":"direct-project-purpose"}, "forbids":["factor-in-restriction"], "overrides":["restriction-default"]},
-      {"id":"law-objective", "quote":"주관적 가치 등은 고려하지 않는다(법 제70조", "applies_when":{"mode":"read","topic":"acquired-land"}, "forbids":["include-subjective-value"]}
+      {"id": "restriction-default","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a23-p1","quote": "공법상 제한은 제한 상태대로 평가하되"},"applies_when": {"mode": "read","topic": "acquired-land","restriction": "ordinary"},"requires": ["factor-in-restriction"]},
+      {"id": "restriction-exception","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009471@261727#a23-p1","quote": "해당 사업의 직접 목적 제한은 없는 상태를 상정한다(규칙 제23조)"},"applies_when": {"mode": "read","topic": "acquired-land","restriction": "direct-project-purpose"},"forbids": ["factor-in-restriction"]},
+      {"id": "law-objective","evidence": {"path": "laws/land-compensation-act/lca-land-compensation/SKILL.md","clause_id": "law/009295@289333#a70-p2","quote": "주관적 가치 등은 고려하지 않는다(법 제70조"},"applies_when": {"mode": "read","topic": "acquired-land"},"forbids": ["include-subjective-value"]}
     ],
-    "overlay-compensation-land-acquisition": [{"id":"standard-objective", "quote":"주관적 가치나 특별 용도는 고려하지 않는다", "applies_when":{"mode":"read","topic":"acquired-land"}, "forbids":["include-subjective-value"]}],
-    "pda-standard-land-price": [{"id":"owner-opinion", "quote":"장관은 조사·평가 시 소유자의 의견을 들어야 하며", "applies_when":{"mode":"read","topic":"annual-standard-parcel"}, "requires":["minister-hear-landowner"]}],
-    "nlp-coverage-floor-area-ratio": [{"id":"ordinance", "quote":"실제 적용에는 해당 조례를 확인한다", "applies_when":{"mode":"read","topic":"zoning-ratio"}, "requires":["consult-local-ordinance"]}]
+    "overlay-compensation-land-acquisition": [{"id": "standard-objective","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-5.1","quote": "주관적 가치나 특별 용도는 고려하지 않는다"},"applies_when": {"mode": "read","topic": "acquired-land"},"forbids": ["include-subjective-value"]}],
+    "pda-standard-land-price": [{"id": "owner-opinion","evidence": {"path": "laws/price-disclosure-act/pda-standard-land-price/SKILL.md","clause_id": "law/001827@219361#a3-p2","quote": "장관은 조사·평가 시 소유자의 의견을 들어야 하며"},"applies_when": {"mode": "read","topic": "annual-standard-parcel"},"requires": ["minister-hear-landowner"]}],
+    "nlp-coverage-floor-area-ratio": [{"id": "ordinance","evidence": {"path": "laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md","clause_id": "law/009419@288857#a84-p1","quote": "실제 적용에는 해당 조례를 확인한다"},"applies_when": {"mode": "read","topic": "zoning-ratio"},"requires": ["consult-local-ordinance"]}]
   },
   "timelines": {
     "land-compensation-act/act": {
