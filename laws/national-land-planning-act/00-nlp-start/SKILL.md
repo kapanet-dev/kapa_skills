@@ -12,6 +12,7 @@ description: 국토계획법(국토의 계획 및 이용에 관한 법률)·시�
 
 - 용도지역·용도지구·용도구역의 지정과 그 안의 건축제한·건폐율·용적률을 확인할 때. 감정평가의 공법상 제한(실무기준 [400-2.2] 현황기준, [610-1.7.5] 공법상 제한을 받는 토지, [810-6.1])의 내용을 볼 때
 - 도시·군계획시설, 지구단위계획, 개발행위허가, 기반시설부담 등 토지 이용 규제를 볼 때
+- [nlp-land-transaction-permit](../nlp-land-transaction-permit/SKILL.md): 국토계획법 구 제10장 배정 조문의 삭제 여부를 확인할 때만 읽는다. 현행 허가 요건은 「부동산 거래신고 등에 관한 법률」 등 해당 법령과 적용 판본을 별도로 확인한다.
 - 도시·군계획시설사업으로 토지를 수용·사용할 때(토지보상법 준용)
 
 ## 주제 지도
@@ -35,7 +36,7 @@ description: 국토계획법(국토의 계획 및 이용에 관한 법률)·시�
 | [nlp-facility-project](../nlp-facility-project/SKILL.md) | 도시·군계획시설사업의 시행 — 단계별 집행계획, 시행자, 실시계획, 토지 수용·사용(토지보상법 준용) | 법 85–100조 · 영 95–103조 · 규칙 14–17조 |
 | [nlp-costs](../nlp-costs/SKILL.md) | 비용 — 비용 부담, 보조·융자, 공공시설 관리자 비용 부담 | 법 101–105의2조 · 영 104–107조 |
 | [nlp-planning-committee](../nlp-planning-committee/SKILL.md) | 도시계획위원회 — 중앙·지방 도시계획위원회, 분과위원회, 전문위원 | 법 106–116조 · 영 108–115조 · 규칙 18–30조 |
-| [nlp-land-transaction-permit](../nlp-land-transaction-permit/SKILL.md) | 토지거래의 허가 등 (제10장) | 법 117–126조 · 영 116–125조 |
+| [nlp-land-transaction-permit](../nlp-land-transaction-permit/SKILL.md) | 토지거래의 허가 등 (구 제10장 — 수록 법·영 조문 삭제) | 법 117–126조 · 영 116–125조 |
 | [nlp-misc](../nlp-misc/SKILL.md) | 보칙 — 시범도시, 보고·검사, 청문, 권한 위임·위탁, 도시계획 정보 | 법 127–139조 · 영 126–133의2조 · 규칙 31–35조 |
 | [nlp-penalties](../nlp-penalties/SKILL.md) | 벌칙 — 벌칙·양벌규정·과태료 | 법 140–144조 · 영 134조 · 규칙 36–37조 |
 <!-- END GENERATED:map -->

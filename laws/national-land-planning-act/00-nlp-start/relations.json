@@ -45,7 +45,7 @@
     "status": "confirmed",
     "to": "skill/nlp-development-infrastructure",
     "type": "routes_to",
-    "when": "개발행위로 기반시설이 부족할 때 개발밀도관리구역이나 기반시설부담구역 지정 및 해당 건축행위의 기반시설설치비용 부과·징수 여부를 확인할 때 읽는다."
+    "when": "주거·상업·공업지역의 개발행위로 기반시설의 처리·공급·수용능력 부족이 예상되고 설치가 곤란하여 제66조의 개발밀도관리구역 지정을 검토할 때, 제67조제1항 각 호의 지정 요건이나 개발행위 집중으로 계획적 관리가 필요한 단서에 따라 기반시설부담구역 지정을 검토할 때, 또는 그 부담구역 안에서 제68조의 대상 건축행위에 대한 기반시설설치비용 부과·산정을 검토할 때 읽는다."
   },
   {
     "evidence": {
@@ -130,5 +130,17 @@
     "to": "skill/nlp-zoning-restrictions",
     "type": "routes_to",
     "when": "지정된 용도지역·용도지구·용도구역에서의 건축물·시설 제한, 미지정 지역의 적용 기준, 기존 건축물 특례 또는 둘 이상 지역·지구·구역에 걸치는 대지의 적용 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "언제 읽나",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "- [nlp-land-transaction-permit](../nlp-land-transaction-permit/SKILL.md): 국토계획법 구 제10장 배정 조문의 삭제 여부를 확인할 때만 읽는다. 현행 허가 요건은 「부동산 거래신고 등에 관한 법률」 등 해당 법령과 적용 판본을 별도로 확인한다."
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-land-transaction-permit",
+    "type": "routes_to",
+    "when": "국토계획법 구 제10장에 배정된 법·시행령 조문의 삭제 여부만 확인할 때 읽으며, 현행 토지거래허가 요건은 「부동산 거래신고 등에 관한 법률」 등 해당 법령과 적용 판본을 별도로 확인한다."
   }
 ]
