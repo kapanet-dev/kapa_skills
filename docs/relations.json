@@ -44450,10 +44450,9 @@
    "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "confirmed",
+  "status": "candidate",
   "to": "skill/overlay-compensation-rights",
-  "type": "routes_to",
-  "when": "공익사업으로 제한·정지·취소되는 광업권·어업권 등의 손실보상 감정평가에 읽으며, 허가·신고어업으로 준용할 때에는 내수면어업법 제11조제2항의 신고어업을 제외한다."
+  "type": "routes_to"
  },
  {
   "evidence": {
@@ -44610,9 +44609,10 @@
    "quote": "| [apa-rule-methods-by-object](../apa-rule-methods-by-object/SKILL.md) | 감정평가에 관한 규칙 — 물건별 감정평가방법(토지·건물·일괄·산림·과수원·공장재단·광업재단·자동차 등·동산·임대료·무형자산·유가증권·가치하락분·그 밖의 물건) | 평가규칙 14–26조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-rule-methods-by-object",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가에 관한 규칙에서 대상물건별 주된 평가방법을 결정할 때 읽으며, 토지는 감정평가법 제3조의 본문·단서에 따라 공시지가기준법과 거래사례비교법을 구분한다."
  },
  {
   "evidence": {
@@ -45314,9 +45314,10 @@
    "quote": "| **개정·버전 확인** | \"현행 기준인가\", 오래된 기준시점 | [foundation-general-provisions](../foundations/foundation-general-provisions/SKILL.md) 부칙 목록. 이 컬렉션은 제2023-522호 기준이다 |"
   },
   "from": "skill/00-practice-standards-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/foundation-general-provisions",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "실무기준 고시의 시행일·적용례나 과거 기준시점의 판본을 확인할 때 수록된 부칙을 읽으며, 부칙만으로 확인할 수 없는 과거 본문은 해당 판본을 따로 확인한다."
  },
  {
   "evidence": {
@@ -45392,9 +45393,10 @@
    "quote": "| 「문화유산의 보존 및 활용에 관한 법률」 | 2026. 6. 24. | 제83조(토지의 수용 또는 사용) | [pwa-agri-ocean-culture](../pwa-agri-ocean-culture/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-agri-ocean-culture",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 문화유산 보존·농어촌·관광·공원 등 이 스킬에 연결된 법률을 찾았고 그 법률의 취득·수용·사용 또는 손실보상·이주대책 연결 조항을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45403,9 +45405,10 @@
    "quote": "| 「공간정보의 구축 및 관리 등에 관한 법률」 | 2026. 7. 1. | 제102조(토지등의 출입 등에 따른 손실보상), 제103조(토지의 수용 또는 사용) | [pwa-defense-public-special](../pwa-defense-public-special/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-defense-public-special",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 기본측량·국방·학교시설·민간투자 등 이 스킬에 연결된 법률을 찾았고 그 법률의 수용·사용, 출입 손실보상 또는 사업인정·재결 특례를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45414,9 +45417,10 @@
    "quote": "| 「농어업재해대책법」 | 2026. 8. 15. | 제7조(응급조치) | [pwa-environment-disaster](../pwa-environment-disaster/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-environment-disaster",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 농어업재해대책법 등 이 스킬에 연결된 환경·재해 관련 법률을 찾았고 그 법률의 수용·사용, 응급조치 손실보상 또는 그 재결·불복과 토지보상법의 연결을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45425,42 +45429,46 @@
    "quote": "| 「석탄산업법」 | 2025. 10. 1. | 제23조(석탄가공 공장의 이전ㆍ단지화) | [pwa-industry-energy](../pwa-industry-energy/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-industry-energy",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 석탄·전기·통신·산업 등에 관한 이 스킬의 수록 법률을 찾았고 그 법률의 수용·사용·장애물 제거 및 손실보상이나 사업인정·재결 특례를 확인할 때 읽는다."
  },
  {
   "evidence": {
    "clause_id": "법률별 색인",
    "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
-   "quote": "| 「간선급행버스체계의 건설 및 운영에 관한 특별법」 | 2026. 1. 2. | 제10조(수용 및 사용) | [pwa-transport](../pwa-transport/SKILL.md) |"
+   "quote": "| 「도로법」 | 2026. 9. 18. | 제28조(입체적 도로구역), 제44조(협의에 의한 토지의 매수), 제82조(토지 등의 수용 및 사용), 제97조(공익을 위한 처분), 제98조(도로관리청에 대한 명령), 제99조(공용부담으로 인한 손실보상) | [pwa-transport](../pwa-transport/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-transport",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 도로법 등 이 스킬에 연결된 교통 관련 근거법을 찾았고 수용·사용이나 보상과 토지보상법의 연결을 확인할 때 읽으며, 도로법 제82조에서는 도로구역 결정·변경 고시와 도로공사 시행기간을 구분하여 확인한다."
  },
  {
   "evidence": {
    "clause_id": "법률별 색인",
    "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
-   "quote": "| 「공공토지의 비축에 관한 법률」 | 2026. 1. 2. | 제2조(정의), 제5조(공공토지비축 시행계획), 제10조(비축대상토지의 구분비축), 제14조(공공개발용 토지의 비축사업계획과 승인), 제16조(토지수용), 제17조(공공개발용 토지의 매수 청구) | [pwa-urban-housing-regional](../pwa-urban-housing-regional/SKILL.md) |"
+   "quote": "| 「도시개발법」 | 2026. 7. 1. | 제22조(토지등의 수용 또는 사용), 제24조(이주대책 등), 제33조(공공시설의 용지 등에 관한 조치), 제38조(장애물 등의 이전과 제거), 제65조(손실보상) | [pwa-urban-housing-regional](../pwa-urban-housing-regional/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-urban-housing-regional",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 도시개발법·택지개발촉진법·공공토지 비축 등 이 스킬에 연결된 법률을 찾았고 그 법률의 토지 취득·수용·사용 또는 보상 관련 특례를 확인할 때 읽는다."
  },
  {
   "evidence": {
    "clause_id": "법률별 색인",
    "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
-   "quote": "| 「지하수법」 | 2026. 9. 26. | 제18조의2(토지 등의 수용 및 사용) | [pwa-water](../pwa-water/SKILL.md) |"
+   "quote": "| 「하천법」 | 2026. 9. 18. | 제35조(하천점용에 대한 손실보상의 협의 등), 제70조(공익을 위한 처분 등), 제76조(공용부담 등으로 인한 손실보상), 제78조(토지 등의 수용ㆍ사용), 제80조(매수청구의 절차 등) | [pwa-water](../pwa-water/SKILL.md) |"
   },
   "from": "skill/00-pwa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pwa-water",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "법률별 색인에서 하천법·지하수법 등 이 스킬에 연결된 물 관련 근거법을 찾았고 그 법률의 수용·사용, 손실보상·매수청구 또는 사업인정·재결 특례를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45792,9 +45800,10 @@
    "quote": "    - 농업·축산·잠업 손실, 휴직·실직: [lca-business-farming-loss](../../../laws/land-compensation-act/lca-business-farming-loss/SKILL.md)"
   },
   "from": "skill/workflow-appraisal",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/lca-business-farming-loss",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업으로 인한 농업·축산·잠업 손실 또는 근로자의 휴직·실직 보상 기준을 확인할 때 읽으며, 농업손실은 수확 전 농작물 자체의 보상과 구분한다."
  },
  {
   "evidence": {
@@ -45803,9 +45812,10 @@
    "quote": "    - 건축물·공작물·수목·농작물·분묘: [lca-objects-compensation](../../../laws/land-compensation-act/lca-objects-compensation/SKILL.md)"
   },
   "from": "skill/workflow-appraisal",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/lca-objects-compensation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업에서 편입 토지의 건축물·공작물·수목·분묘, 잔여 건축물 또는 수확 전 농작물의 손실보상 감정평가 기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45814,9 +45824,10 @@
    "quote": "    - 사업지구 밖 보상: [lca-other-losses](../../../laws/land-compensation-act/lca-other-losses/SKILL.md)"
   },
   "from": "skill/workflow-appraisal",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/lca-other-losses",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업시행지구 밖의 토지등이나 영업·농어업 피해가 보상 대상인지, 또는 잔여지를 포함한 취득·사용 토지 외의 토지에 공사비 등의 보상이 필요한지 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45825,9 +45836,10 @@
    "quote": "    - 이주대책·이주정착금·주거이전비·동산 이전비: [lca-relocation](../../../laws/land-compensation-act/lca-relocation/SKILL.md)"
   },
   "from": "skill/workflow-appraisal",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/lca-relocation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업으로 인한 이주대책·이주정착금·주거이전비·이사비 또는 동산 이전비의 보상 요건을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -46084,9 +46096,10 @@
    "quote": "평가 수행보다 먼저 한다. 근거 조항은 [foundation-engagement](../../foundations/foundation-engagement/SKILL.md)([300])와"
   },
   "from": "skill/workflow-engagement-check",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/foundation-engagement",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "의뢰서·수임계약 사항을 확정하거나 수임제한, 조건의 부가 또는 수임 후 철회 사유를 판단할 때 읽는다."
  },
  {
   "evidence": {
@@ -46095,9 +46108,10 @@
    "quote": "[foundation-ethics](../../foundations/foundation-ethics/SKILL.md)([200])의 `source.md` 에서 확인한다."
   },
   "from": "skill/workflow-engagement-check",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/foundation-ethics",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "수임 여부를 판단하면서 이해관계 등 불공정한 감정평가 우려나 보수·청렴·비밀보호 등 윤리상 제한을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -46128,9 +46142,10 @@
    "quote": "   [절차와 방법](../../foundations/foundation-procedure-and-approaches/SKILL.md)에서 기준가치(F4, [400-2.1])와 현황기준의 예외(F5, [400-2.2])를 확인한다. [의뢰와 수임](../../foundations/foundation-engagement/SKILL.md)에서는 조건(F5, [300-5])과 기준시점(F6, [300-4])을 확인하고, 해당 특칙이 기준가치나 기준시점을 따로 정하는지도 본다."
   },
   "from": "skill/workflow-report-review",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/foundation-engagement",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "작성된 감정평가서에서 계약상 기본사항과 기준시점·감정평가조건의 근거 및 예외를 검토할 때 관계법규나 목적별 특칙에 다른 기준이 있는지도 함께 확인한다."
  },
  {
   "evidence": {
@@ -46139,9 +46154,10 @@
    "quote": "   [절차와 방법](../../foundations/foundation-procedure-and-approaches/SKILL.md)에서 기준가치(F4, [400-2.1])와 현황기준의 예외(F5, [400-2.2])를 확인한다. [의뢰와 수임](../../foundations/foundation-engagement/SKILL.md)에서는 조건(F5, [300-5])과 기준시점(F6, [300-4])을 확인하고, 해당 특칙이 기준가치나 기준시점을 따로 정하는지도 본다."
   },
   "from": "skill/workflow-report-review",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/foundation-procedure-and-approaches",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "작성된 감정평가서에서 시장가치·현황 기준의 원칙과 예외 또는 시산가액 검토를 점검할 때 관계법규와 목적별 특칙에 별도 기준이 있는지도 함께 확인한다."
  },
  {
   "evidence": {

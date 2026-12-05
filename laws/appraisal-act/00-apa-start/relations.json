@@ -34,5 +34,17 @@
     "to": "skill/apa-rule-principles-procedure",
     "type": "routes_to",
     "when": "다른 법령의 특칙을 먼저 확인한 뒤 감정평가에 관한 규칙에 따른 시장가치·현황·개별물건 원칙과 예외, 기준시점, 실지조사 또는 평가 절차를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-rule-methods-by-object](../apa-rule-methods-by-object/SKILL.md) | 감정평가에 관한 규칙 — 물건별 감정평가방법(토지·건물·일괄·산림·과수원·공장재단·광업재단·자동차 등·동산·임대료·무형자산·유가증권·가치하락분·그 밖의 물건) | 평가규칙 14–26조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-rule-methods-by-object",
+    "type": "routes_to",
+    "when": "감정평가에 관한 규칙에서 대상물건별 주된 평가방법을 결정할 때 읽으며, 토지는 감정평가법 제3조의 본문·단서에 따라 공시지가기준법과 거래사례비교법을 구분한다."
   }
 ]

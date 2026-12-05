@@ -111,18 +111,6 @@
     "evidence": {
       "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
       "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-      "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
-    },
-    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-    "status": "confirmed",
-    "to": "skill/overlay-compensation-rights",
-    "type": "routes_to",
-    "when": "공익사업으로 제한·정지·취소되는 광업권·어업권 등의 손실보상 감정평가에 읽으며, 허가·신고어업으로 준용할 때에는 내수면어업법 제11조제2항의 신고어업을 제외한다."
-  },
-  {
-    "evidence": {
-      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
-      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
       "quote": "| 상담·자문, 정보제공 (법 제10조제6호·제7호 업무) | [overlay-consulting](../../overlays/purpose/overlay-consulting/SKILL.md) | 이 절 우선, 나머지 [100]–[600] **준용** [750-1] | 필요 시 물건 스킬 |"
     },
     "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
@@ -154,5 +142,53 @@
     "to": "skill/overlay-urban-redevelopment",
     "type": "routes_to",
     "when": "도시정비법상 정비사업 관련 종전·종후자산, 국공유재산 처분, 매도청구 또는 수용·사용의 감정평가를 할 때 해당 목적과 기준시점을 구분하여 읽으며, 수용·사용은 토지보상법과 [800] 기준을 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 농업·축산·잠업 손실, 휴직·실직: [lca-business-farming-loss](../../../laws/land-compensation-act/lca-business-farming-loss/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-business-farming-loss",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 농업·축산·잠업 손실 또는 근로자의 휴직·실직 보상 기준을 확인할 때 읽으며, 농업손실은 수확 전 농작물 자체의 보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 건축물·공작물·수목·농작물·분묘: [lca-objects-compensation](../../../laws/land-compensation-act/lca-objects-compensation/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-objects-compensation",
+    "type": "routes_to",
+    "when": "공익사업에서 편입 토지의 건축물·공작물·수목·분묘, 잔여 건축물 또는 수확 전 농작물의 손실보상 감정평가 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 사업지구 밖 보상: [lca-other-losses](../../../laws/land-compensation-act/lca-other-losses/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-other-losses",
+    "type": "routes_to",
+    "when": "공익사업시행지구 밖의 토지등이나 영업·농어업 피해가 보상 대상인지, 또는 잔여지를 포함한 취득·사용 토지 외의 토지에 공사비 등의 보상이 필요한지 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 이주대책·이주정착금·주거이전비·동산 이전비: [lca-relocation](../../../laws/land-compensation-act/lca-relocation/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-relocation",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 이주대책·이주정착금·주거이전비·이사비 또는 동산 이전비의 보상 요건을 확인할 때 읽는다."
   }
 ]

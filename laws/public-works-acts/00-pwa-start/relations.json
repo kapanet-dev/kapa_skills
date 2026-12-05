@@ -22,5 +22,89 @@
     "to": "skill/ura-implementation-measures",
     "type": "routes_to",
     "when": "도시정비법 제63조가 허용하는 정비사업의 수용·사용에서 제65조의 토지보상법 준용 범위, 사업시행계획인가 등의 고시에 따른 의제, 재결신청 기간 특례 또는 대통령령상 손실보상 특례를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「문화유산의 보존 및 활용에 관한 법률」 | 2026. 6. 24. | 제83조(토지의 수용 또는 사용) | [pwa-agri-ocean-culture](../pwa-agri-ocean-culture/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-agri-ocean-culture",
+    "type": "routes_to",
+    "when": "법률별 색인에서 문화유산 보존·농어촌·관광·공원 등 이 스킬에 연결된 법률을 찾았고 그 법률의 취득·수용·사용 또는 손실보상·이주대책 연결 조항을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「공간정보의 구축 및 관리 등에 관한 법률」 | 2026. 7. 1. | 제102조(토지등의 출입 등에 따른 손실보상), 제103조(토지의 수용 또는 사용) | [pwa-defense-public-special](../pwa-defense-public-special/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-defense-public-special",
+    "type": "routes_to",
+    "when": "법률별 색인에서 기본측량·국방·학교시설·민간투자 등 이 스킬에 연결된 법률을 찾았고 그 법률의 수용·사용, 출입 손실보상 또는 사업인정·재결 특례를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「농어업재해대책법」 | 2026. 8. 15. | 제7조(응급조치) | [pwa-environment-disaster](../pwa-environment-disaster/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-environment-disaster",
+    "type": "routes_to",
+    "when": "법률별 색인에서 농어업재해대책법 등 이 스킬에 연결된 환경·재해 관련 법률을 찾았고 그 법률의 수용·사용, 응급조치 손실보상 또는 그 재결·불복과 토지보상법의 연결을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「석탄산업법」 | 2025. 10. 1. | 제23조(석탄가공 공장의 이전ㆍ단지화) | [pwa-industry-energy](../pwa-industry-energy/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-industry-energy",
+    "type": "routes_to",
+    "when": "법률별 색인에서 석탄·전기·통신·산업 등에 관한 이 스킬의 수록 법률을 찾았고 그 법률의 수용·사용·장애물 제거 및 손실보상이나 사업인정·재결 특례를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「도로법」 | 2026. 9. 18. | 제28조(입체적 도로구역), 제44조(협의에 의한 토지의 매수), 제82조(토지 등의 수용 및 사용), 제97조(공익을 위한 처분), 제98조(도로관리청에 대한 명령), 제99조(공용부담으로 인한 손실보상) | [pwa-transport](../pwa-transport/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-transport",
+    "type": "routes_to",
+    "when": "법률별 색인에서 도로법 등 이 스킬에 연결된 교통 관련 근거법을 찾았고 수용·사용이나 보상과 토지보상법의 연결을 확인할 때 읽으며, 도로법 제82조에서는 도로구역 결정·변경 고시와 도로공사 시행기간을 구분하여 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「도시개발법」 | 2026. 7. 1. | 제22조(토지등의 수용 또는 사용), 제24조(이주대책 등), 제33조(공공시설의 용지 등에 관한 조치), 제38조(장애물 등의 이전과 제거), 제65조(손실보상) | [pwa-urban-housing-regional](../pwa-urban-housing-regional/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-urban-housing-regional",
+    "type": "routes_to",
+    "when": "법률별 색인에서 도시개발법·택지개발촉진법·공공토지 비축 등 이 스킬에 연결된 법률을 찾았고 그 법률의 토지 취득·수용·사용 또는 보상 관련 특례를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "법률별 색인",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "| 「하천법」 | 2026. 9. 18. | 제35조(하천점용에 대한 손실보상의 협의 등), 제70조(공익을 위한 처분 등), 제76조(공용부담 등으로 인한 손실보상), 제78조(토지 등의 수용ㆍ사용), 제80조(매수청구의 절차 등) | [pwa-water](../pwa-water/SKILL.md) |"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/pwa-water",
+    "type": "routes_to",
+    "when": "법률별 색인에서 하천법·지하수법 등 이 스킬에 연결된 물 관련 근거법을 찾았고 그 법률의 수용·사용, 손실보상·매수청구 또는 사업인정·재결 특례를 확인할 때 읽는다."
   }
 ]
