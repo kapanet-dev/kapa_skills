@@ -154,5 +154,77 @@
     "to": "skill/nlp-basic-plan",
     "type": "routes_to",
     "when": "도시·군기본계획의 수립 권한·대상·내용과 생활권계획 특례, 기초조사·공청회·의회 의견청취, 확정·승인 또는 사후 정비를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-costs](../nlp-costs/SKILL.md) | 비용 — 비용 부담, 보조·융자, 공공시설 관리자 비용 부담 | 법 101–105의2조 · 영 104–107조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-costs",
+    "type": "routes_to",
+    "when": "광역도시계획·도시군계획 수립과 시설사업의 비용 부담, 수익 지자체의 분담·협의와 불성립 시 결정, 조사·지형도면·시설사업의 보조·융자 또는 취락지구·방재지구 지원을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-general](../nlp-general/SKILL.md) | 총칙 — 목적·정의·국토 이용 원칙·도시계획의 지위·용도지역 구분 등 | 법 1–9조 · 영 1–6조 · 규칙 1–2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-general",
+    "type": "routes_to",
+    "when": "국토계획법상 계획·시설·용도지역의 정의와 구분, 이용·관리 원칙과 생활인프라 수준 평가, 국가·광역·도시군계획의 위계 또는 타법에 따른 구역 지정과 도시군관리계획 변경 의제의 조정을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-metropolitan-plan](../nlp-metropolitan-plan/SKILL.md) | 광역도시계획 | 법 10–17의2조 · 영 7–13의2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-metropolitan-plan",
+    "type": "routes_to",
+    "when": "둘 이상의 지방자치단체에 걸친 광역계획권 지정이나 광역도시계획의 수립·기초조사·공청회·의견청취·승인·조정 또는 협의회 운영을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-misc](../nlp-misc/SKILL.md) | 보칙 — 시범도시, 보고·검사, 청문, 권한 위임·위탁, 도시계획 정보 | 법 127–139조 · 영 126–133의2조 · 규칙 31–35조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-misc",
+    "type": "routes_to",
+    "when": "국토계획법상 시범도시의 지정·지원, 국토이용정보 활용과 전문기관 자문, 타인 토지의 조사 출입·일시사용과 손실보상, 위반자 처분·행정심판·청문·보고검사, 권리의무 승계 또는 감독·권한 위임위탁을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-penalties](../nlp-penalties/SKILL.md) | 벌칙 — 벌칙·양벌규정·과태료 | 법 140–144조 · 영 134조 · 규칙 36–37조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-penalties",
+    "type": "routes_to",
+    "when": "국토계획법상 무허가 개발·건축제한 위반·조치명령 불이행·기반시설설치비용 면탈 등의 형벌이나 양벌규정 또는 보고·검사 관련 과태료를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-planning-committee](../nlp-planning-committee/SKILL.md) | 도시계획위원회 — 중앙·지방 도시계획위원회, 분과위원회, 전문위원 | 법 106–116조 · 영 108–115조 · 규칙 18–30조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-planning-committee",
+    "type": "routes_to",
+    "when": "중앙·지방도시계획위원회의 업무·구성·운영, 분과위 심의·의결정족수, 위원의 제척·회피와 회의록 공개, 전문위원 또는 도시·군계획상임기획단을 확인할 때 읽는다."
   }
 ]
