@@ -44166,9 +44166,10 @@
    "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-fishery-right",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "면허 어업권 자체의 일반 감정평가 기준을 확인할 때 읽으며, 공익사업에 따른 어업권 손실의 보상 기준은 [830]과 관계법규에서 별도로 확인한다."
  },
  {
   "evidence": {
@@ -44221,9 +44222,10 @@
    "quote": "| 보상 — 공익사업으로 **취득**하는 토지 | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) | 토지보상법 등에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **적용** [810-2] | [asset-land](../../assets/real-estate/asset-land/SKILL.md) (810이 정하지 않은 사항) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-land",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "일반 토지의 감정평가 방법을 확인하거나 공익사업 취득 토지 보상평가에서 관계법규와 [810]에 별도 규정이 없는 물건별 기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44254,9 +44256,10 @@
    "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-mining-foundation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업으로 인한 광업권 손실보상에서 [830-4.2.2]에 따라 광산의 감정평가방법 [620-2.3]을 준용하거나 광업재단 자체를 일반 감정평가할 때 읽는다."
  },
  {
   "evidence": {
@@ -44265,9 +44268,10 @@
    "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-mining-right",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "등록 광구의 광업권 자체에 대한 일반 감정평가 기준을 확인할 때 읽으며, 공익사업에 따른 광업권 손실의 보상 기준은 [830]과 관계법규에서 별도로 확인한다."
  },
  {
   "evidence": {
@@ -44386,9 +44390,10 @@
    "quote": "| 경매 (집행법원의 최저매각가격 결정) | [overlay-auction](../../overlays/purpose/overlay-auction/SKILL.md) | 관계법규에 따로 정한 것 외에는 [100]–[600] **적용** [720-②] | 물건 스킬 |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-auction",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "경매사건의 관할 집행법원이 경매물건의 최저매각가격을 정하기 위해 감정평가를 의뢰한 경우 읽는다."
  },
  {
   "evidence": {
@@ -44397,9 +44402,10 @@
    "quote": "| 담보 (금융기관등의 대출 담보) | [overlay-collateral](../../overlays/purpose/overlay-collateral/SKILL.md) | 관계법규에 따로 정한 것 외에는 [100]–[600] **적용**, 세부사항은 금융기관등과의 협약으로 정할 수 있으나 관계법규·이 기준에 어긋나면 안 됨 [710-②·③] | 물건 스킬 |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-collateral",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "금융기관등이 대출을 하거나 채무자가 대출을 받기 위하여 담보물건의 감정평가를 의뢰한 경우 읽으며 별도 협약은 관계법규와 실무기준의 범위 안에서 확인한다."
  },
  {
   "evidence": {
@@ -44408,9 +44414,10 @@
    "quote": "| 보상 — 영업의 폐지·휴업 손실 | [overlay-compensation-business-loss](../../overlays/compensation/overlay-compensation-business-loss/SKILL.md) | 토지보상법 시행규칙 제45조–제47조 등 외에는 이 절 우선, 나머지 [100]–[600] **준용** [840-2] | 이전비·감손상당액은 [840-6.5]·[840-6.6]에서 정함 (원문이 물건 스킬을 직접 인용하지 않음) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-compensation-business-loss",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업으로 영업을 폐지하거나 휴업하여 그 손실을 감정평가할 때 읽으며 토지보상법 시행규칙 제45조~제47조 등 별도 관계법규를 먼저 확인한다."
  },
  {
   "evidence": {
@@ -44419,9 +44426,10 @@
    "quote": "| 보상 — 공익사업으로 **취득**하는 토지 | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) | 토지보상법 등에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **적용** [810-2] | [asset-land](../../assets/real-estate/asset-land/SKILL.md) (810이 정하지 않은 사항) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-compensation-land-acquisition",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업을 위해 취득하는 토지의 손실을 감정평가하거나 [820-5.2.1] 제2호에 해당하는 지상·지하 공간의 일부 사용 보상에서 [810-5.6]에 따른 기초 토지가액을 산정할 때 읽는다."
  },
  {
   "evidence": {
@@ -44430,9 +44438,10 @@
    "quote": "| 보상 — 공익사업으로 **사용**하는 토지 (지상·지하 공간 사용 포함) | [overlay-compensation-land-use](../../overlays/compensation/overlay-compensation-land-use/SKILL.md) | 토지보상법·도시철도법·전기사업법 등에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **준용** [820-2] | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) (토지가액 기준) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-compensation-land-use",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업을 위해 토지나 지상·지하 공간의 일부를 사용하여 생기는 손실의 감정평가에서 한시 사용과 구분지상권 설정 또는 사실상 영구 사용 등을 구분할 때 읽는다."
  },
  {
   "evidence": {
@@ -44441,9 +44450,10 @@
    "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-compensation-rights",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공익사업으로 제한·정지·취소되는 광업권·어업권 등의 손실보상 감정평가에 읽으며, 허가·신고어업으로 준용할 때에는 내수면어업법 제11조제2항의 신고어업을 제외한다."
  },
  {
   "evidence": {
@@ -44452,9 +44462,10 @@
    "quote": "| 상담·자문, 정보제공 (법 제10조제6호·제7호 업무) | [overlay-consulting](../../overlays/purpose/overlay-consulting/SKILL.md) | 이 절 우선, 나머지 [100]–[600] **준용** [750-1] | 필요 시 물건 스킬 |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-consulting",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법 제10조제6호의 상담·자문이나 제7호의 토지등 이용·개발에 대한 조언·정보 제공 업무를 수행할 때 관계법규에 따로 정한 사항을 먼저 확인한 뒤 읽는다."
  },
  {
   "evidence": {
@@ -44463,9 +44474,10 @@
    "quote": "| 재무보고 (외감법 회계처리기준의 공정가치, 공공기관 자산 재평가) | [overlay-financial-reporting](../../overlays/purpose/overlay-financial-reporting/SKILL.md) | 관계법규·K-IFRS에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **준용** [740-1-①]; 공공 자산 재평가에 준용 [740-1-②] | 물건 스킬 |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-financial-reporting",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "외감법상 회계처리기준에 따른 재무보고 목적의 공정가치를 추정하거나 국가·지자체·공공기관의 자산·시설 재평가나 회계업무 관련 감정평가에서 관계법규 및 K-IFRS의 별도 규정을 확인한 뒤 읽는다."
  },
  {
   "evidence": {
@@ -44474,9 +44486,10 @@
    "quote": "| 도시정비 (도정법 정비사업: 종전·종후자산, 국공유재산 처분, 매도청구, 수용등) | [overlay-urban-redevelopment](../../overlays/purpose/overlay-urban-redevelopment/SKILL.md) | 이 절 우선, 정하지 않은 사항은 [100]–[600] **준용** [730-1-①] | 물건 스킬 |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/overlay-urban-redevelopment",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "도시정비법상 정비사업 관련 종전·종후자산, 국공유재산 처분, 매도청구 또는 수용·사용의 감정평가를 할 때 해당 목적과 기준시점을 구분하여 읽으며, 수용·사용은 토지보상법과 [800] 기준을 확인한다."
  },
  {
   "evidence": {
@@ -44496,9 +44509,10 @@
    "quote": "| [apa-appraisal-basics](../apa-appraisal-basics/SKILL.md) | 감정평가의 기준·직무·의뢰 — 토지 감정평가 기준(공시지가), 기준제정기관, 평가의뢰기관, 감정평가법인등 추천 | 법 3–5조 · 영 3–5조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-appraisal-basics",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법인등이 개별 토지를 감정평가할 때 적용하는 표준지공시지가 기준과 적정 실거래가 등의 예외 또는 감정평가 의뢰·추천의 법적 요건을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44518,9 +44532,10 @@
    "quote": "| [apa-appraisal-report-review](../apa-appraisal-report-review/SKILL.md) | 감정평가서·심사·적정성 검토·타당성조사·표본조사·정보체계 | 법 6–9조 · 영 6–8의2조 · 규칙 2–6조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-appraisal-report-review",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가서의 법적 발급·보존 요건, 발급 전 법인 내부 심사, 발급 후 외부 적정성 검토 또는 장관의 타당성조사를 구분하여 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44606,9 +44621,10 @@
    "quote": "| [apa-rule-principles-procedure](../apa-rule-principles-procedure/SKILL.md) | 감정평가에 관한 규칙 — 총칙·의무·적용범위, 시장가치·현황·개별물건 기준 원칙, 절차, 기본적 사항, 대상물건 확인, 감정평가방식과 시산가액 조정 | 평가규칙 1–12조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-rule-principles-procedure",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "다른 법령의 특칙을 먼저 확인한 뒤 감정평가에 관한 규칙에 따른 시장가치·현황·개별물건 원칙과 예외, 기준시점, 실지조사 또는 평가 절차를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45239,9 +45255,10 @@
    "quote": "| [pda-housing-price](../pda-housing-price/SKILL.md) | 주택가격 공시 — 표준주택가격, 개별주택가격, 공동주택가격, 주택가격 공시의 효력 | 법 16–19조 · 영 26–47조 · 규칙 10–20조 |"
   },
   "from": "skill/00-pda-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pda-housing-price",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "부동산공시법상 표준주택·개별주택·공동주택 가격의 조사·산정, 공시, 이의신청 또는 공시 효력을 확인할 때 읽으며 사적 의뢰에 따른 감정평가와 구분한다."
  },
  {
   "evidence": {
@@ -45250,9 +45267,10 @@
    "quote": "| [pda-individual-land-price](../pda-individual-land-price/SKILL.md) | 개별공시지가 — 결정·공시, 산정 기준, 검증, 의견청취, 이의신청, 정정, 타인토지 출입, 비용 보조, 부동산 가격정보 조사 | 법 10–15조 · 영 14–25조 · 규칙 5–9조 |"
   },
   "from": "skill/00-pda-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pda-individual-land-price",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "시·군·구가 결정·공시하는 개별공시지가의 산정·검증·의견청취·이의신청·정정 또는 표준지의 개별공시지가 간주 예외를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45261,9 +45279,10 @@
    "quote": "| [pda-non-residential-price](../pda-non-residential-price/SKILL.md) | 비주거용 부동산가격 공시 — 비주거용 표준·개별·집합부동산가격, 공시의 효력 | 법 20–23조 · 영 48–70조 · 규칙 21–31조 |"
   },
   "from": "skill/00-pda-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pda-non-residential-price",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "부동산공시법상 비주거용 표준·개별·집합부동산의 가격 공시 가능 여부와 그 절차·이의신청 또는 공시 효력을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45272,9 +45291,10 @@
    "quote": "| [pda-standard-land-price](../pda-standard-land-price/SKILL.md) | 표준지공시지가 — 표준지 선정, 조사·평가 기준·의뢰·절차, 공시, 열람, 이의신청, 적용, 효력 | 법 3–9조 · 영 2–13조 · 규칙 2–4조 |"
   },
   "from": "skill/00-pda-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pda-standard-land-price",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "국토교통부장관이 공시하는 표준지공시지가의 표준지 선정·조사평가·공시·이의신청이나 지가산정과 개별 토지 감정평가에서의 기준 효력을 확인할 때 읽는다."
  },
  {
   "evidence": {

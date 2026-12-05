@@ -1,0 +1,38 @@
+[
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-appraisal-basics](../apa-appraisal-basics/SKILL.md) | 감정평가의 기준·직무·의뢰 — 토지 감정평가 기준(공시지가), 기준제정기관, 평가의뢰기관, 감정평가법인등 추천 | 법 3–5조 · 영 3–5조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-appraisal-basics",
+    "type": "routes_to",
+    "when": "감정평가법인등이 개별 토지를 감정평가할 때 적용하는 표준지공시지가 기준과 적정 실거래가 등의 예외 또는 감정평가 의뢰·추천의 법적 요건을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-appraisal-report-review](../apa-appraisal-report-review/SKILL.md) | 감정평가서·심사·적정성 검토·타당성조사·표본조사·정보체계 | 법 6–9조 · 영 6–8의2조 · 규칙 2–6조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-appraisal-report-review",
+    "type": "routes_to",
+    "when": "감정평가서의 법적 발급·보존 요건, 발급 전 법인 내부 심사, 발급 후 외부 적정성 검토 또는 장관의 타당성조사를 구분하여 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-rule-principles-procedure](../apa-rule-principles-procedure/SKILL.md) | 감정평가에 관한 규칙 — 총칙·의무·적용범위, 시장가치·현황·개별물건 기준 원칙, 절차, 기본적 사항, 대상물건 확인, 감정평가방식과 시산가액 조정 | 평가규칙 1–12조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-rule-principles-procedure",
+    "type": "routes_to",
+    "when": "다른 법령의 특칙을 먼저 확인한 뒤 감정평가에 관한 규칙에 따른 시장가치·현황·개별물건 원칙과 예외, 기준시점, 실지조사 또는 평가 절차를 확인할 때 읽는다."
+  }
+]
