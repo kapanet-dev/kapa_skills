@@ -1,0 +1,14 @@
+[
+  {
+    "evidence": {
+      "clause_id": "1. 작업 유형 → 작업 절차 스킬",
+      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
+      "quote": "| **개정·버전 확인** | \"현행 기준인가\", 오래된 기준시점 | [foundation-general-provisions](../foundations/foundation-general-provisions/SKILL.md) 부칙 목록. 이 컬렉션은 제2023-522호 기준이다 |"
+    },
+    "from": "skill/00-practice-standards-start",
+    "status": "confirmed",
+    "to": "skill/foundation-general-provisions",
+    "type": "routes_to",
+    "when": "실무기준 고시의 시행일·적용례나 과거 기준시점의 판본을 확인할 때 수록된 부칙을 읽으며, 부칙만으로 확인할 수 없는 과거 본문은 해당 판본을 따로 확인한다."
+  }
+]

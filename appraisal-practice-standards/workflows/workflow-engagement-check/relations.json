@@ -1,0 +1,26 @@
+[
+  {
+    "evidence": {
+      "clause_id": "workflow-engagement-check — 수임 판단",
+      "path": "appraisal-practice-standards/workflows/workflow-engagement-check/SKILL.md",
+      "quote": "평가 수행보다 먼저 한다. 근거 조항은 [foundation-engagement](../../foundations/foundation-engagement/SKILL.md)([300])와"
+    },
+    "from": "skill/workflow-engagement-check",
+    "status": "confirmed",
+    "to": "skill/foundation-engagement",
+    "type": "routes_to",
+    "when": "의뢰서·수임계약 사항을 확정하거나 수임제한, 조건의 부가 또는 수임 후 철회 사유를 판단할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "workflow-engagement-check — 수임 판단",
+      "path": "appraisal-practice-standards/workflows/workflow-engagement-check/SKILL.md",
+      "quote": "[foundation-ethics](../../foundations/foundation-ethics/SKILL.md)([200])의 `source.md` 에서 확인한다."
+    },
+    "from": "skill/workflow-engagement-check",
+    "status": "confirmed",
+    "to": "skill/foundation-ethics",
+    "type": "routes_to",
+    "when": "수임 여부를 판단하면서 이해관계 등 불공정한 감정평가 우려나 보수·청렴·비밀보호 등 윤리상 제한을 확인할 때 읽는다."
+  }
+]

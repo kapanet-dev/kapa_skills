@@ -1,0 +1,362 @@
+[
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용하되 내수면어업법 제11조제2항에 따른 신고어업은 제외 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-fishery-right",
+    "type": "routes_to",
+    "when": "면허 어업권 자체의 일반 감정평가 기준을 확인할 때 읽으며, 공익사업에 따른 어업권 손실의 보상 기준은 [830]과 관계법규에서 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 공익사업으로 **취득**하는 토지 | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) | 토지보상법 등에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **적용** [810-2] | [asset-land](../../assets/real-estate/asset-land/SKILL.md) (810이 정하지 않은 사항) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-land",
+    "type": "routes_to",
+    "when": "일반 토지의 감정평가 방법을 확인하거나 공익사업 취득 토지 보상평가에서 관계법규와 [810]에 별도 규정이 없는 물건별 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용하되 내수면어업법 제11조제2항에 따른 신고어업은 제외 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-mining-foundation",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 광업권 손실보상에서 [830-4.2.2]에 따라 광산의 감정평가방법 [620-2.3]을 준용하거나 광업재단 자체를 일반 감정평가할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용하되 내수면어업법 제11조제2항에 따른 신고어업은 제외 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-mining-right",
+    "type": "routes_to",
+    "when": "등록 광구의 광업권 자체에 대한 일반 감정평가 기준을 확인할 때 읽으며, 공익사업에 따른 광업권 손실의 보상 기준은 [830]과 관계법규에서 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 경매 (집행법원의 최저매각가격 결정) | [overlay-auction](../../overlays/purpose/overlay-auction/SKILL.md) | 관계법규에 따로 정한 것 외에는 [100]–[600] **적용** [720-②] | 물건 스킬 |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-auction",
+    "type": "routes_to",
+    "when": "경매사건의 관할 집행법원이 경매물건의 최저매각가격을 정하기 위해 감정평가를 의뢰한 경우 읽으며, 관계법규에서 따로 정한 사항을 제외하고 [100]–[600]을 적용한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 담보 (금융기관등의 대출 담보) | [overlay-collateral](../../overlays/purpose/overlay-collateral/SKILL.md) | 관계법규에 따로 정한 것 외에는 [100]–[600] **적용**, 세부사항은 금융기관등과의 협약으로 정할 수 있으나 관계법규·이 기준에 어긋나면 안 됨 [710-②·③] | 물건 스킬 |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-collateral",
+    "type": "routes_to",
+    "when": "금융기관등이 대출을 하거나 채무자가 대출을 받기 위해 담보물건의 감정평가를 의뢰한 경우 읽으며, 관계법규에서 따로 정한 사항을 제외하고 [100]–[600]을 적용하되 금융기관등과의 별도 협약은 관계법규와 실무기준에 어긋나지 않아야 한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 영업의 폐지·휴업 손실 | [overlay-compensation-business-loss](../../overlays/compensation/overlay-compensation-business-loss/SKILL.md) | 토지보상법 시행규칙 제45조–제47조 등 외에는 이 절 우선, 나머지 [100]–[600] **준용** [840-2] | 이전비·감손상당액은 [840-6.5]·[840-6.6]에서 정함 (원문이 물건 스킬을 직접 인용하지 않음) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-business-loss",
+    "type": "routes_to",
+    "when": "공익사업으로 영업을 폐지하거나 휴업하여 그 손실을 감정평가할 때 읽으며 토지보상법 시행규칙 제45조~제47조 등 별도 관계법규를 먼저 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 공익사업으로 **취득**하는 토지 | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) | 토지보상법 등에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **적용** [810-2] | [asset-land](../../assets/real-estate/asset-land/SKILL.md) (810이 정하지 않은 사항) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-land-acquisition",
+    "type": "routes_to",
+    "when": "토지보상법 등 관계법규에서 따로 정한 사항을 우선 확인한 뒤, 공익사업 취득 토지의 손실보상평가에서 [810]을 적용할 때, 일부 편입 후 남은 잔여지의 가치하락 손실액([810-6.3.3])이나 매수 가액([810-6.3.4]) 또는 환매토지의 환매 당시 가액([810-6.3.5])을 평가할 때, 또는 별도 관계법규 기준이 없고 지상·지하 공간 일부에 구분지상권을 설정하거나 임대차계약 등으로 그 공간을 사실상 영구적으로 사용하여 [820-5.2.1] 제2호가 가리키는 [810-5.6]의 기초 토지가액을 산정할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 공익사업으로 **사용**하는 토지 (지상·지하 공간 사용 포함) | [overlay-compensation-land-use](../../overlays/compensation/overlay-compensation-land-use/SKILL.md) | 토지보상법·도시철도법·전기사업법 등에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **준용** [820-2] | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) (토지가액 기준) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-land-use",
+    "type": "routes_to",
+    "when": "공익사업을 위한 토지 또는 지상·지하 공간 일부의 사용에 대한 손실보상평가에서 토지보상법·도시철도법·전기사업법 등 관계법규에 따로 정한 기준을 우선 확인한 뒤, 그 밖의 사항에 대해 [820]의 한시 사용과 구분지상권 설정 또는 사실상 영구 사용 등의 기준을 구분할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 상담·자문, 정보제공 (법 제10조제6호·제7호 업무) | [overlay-consulting](../../overlays/purpose/overlay-consulting/SKILL.md) | 이 절 우선, 나머지 [100]–[600] **준용** [750-1] | 필요 시 물건 스킬 |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-consulting",
+    "type": "routes_to",
+    "when": "감정평가법 제10조제6호의 상담·자문이나 제7호의 토지등 이용·개발에 대한 조언·정보 제공 업무를 수행할 때 관계법규에 따로 정한 사항을 먼저 확인한 뒤 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 재무보고 (외감법 회계처리기준의 공정가치, 공공기관 자산 재평가) | [overlay-financial-reporting](../../overlays/purpose/overlay-financial-reporting/SKILL.md) | 관계법규·K-IFRS에 따로 정한 것 외에는 이 절 우선, 나머지 [100]–[600] **준용** [740-1-①]; 공공 자산 재평가에 준용 [740-1-②] | 물건 스킬 |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-financial-reporting",
+    "type": "routes_to",
+    "when": "외감법상 회계처리기준에 따른 재무보고 목적의 공정가치를 추정하거나 국가·지자체·공공기관의 자산·시설 재평가나 회계업무 관련 감정평가에서 관계법규 및 K-IFRS의 별도 규정을 확인한 뒤 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 도시정비 (종전·종후자산, 정비사업 목적의 국·공유재산 우선매각, 재건축사업구역 내 도정법 제64조의 매도청구, 제63조·제65조의 수용·사용) | [overlay-urban-redevelopment](../../overlays/purpose/overlay-urban-redevelopment/SKILL.md) | 관계법규에 따로 정한 것 외에는 이 절에 따르고, 미규정 사항은 [100]–[600] **준용** [730-1-①]; 수용·사용의 평가는 토지보상법·[800]에 따름 [730-3.5] | 물건 스킬; 제73조의 분양 미신청자 등에 대한 매도청구소송·현금청산은 제73조·시행령 제60조를 별도 확인 |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-urban-redevelopment",
+    "type": "routes_to",
+    "when": "도시정비법상 종전·종후자산, 정비사업 목적의 국·공유재산 우선매각 또는 재건축사업구역 내 제64조의 매도청구(실무기준 인용 구 제39조)에 따른 감정평가를 검토하거나, 제63조·제65조에 따른 정비사업구역 내 토지등의 수용·사용 보상평가를 확인할 때 읽되, 관계법규에서 따로 정한 사항을 우선하고 수용·사용은 [730-3.5]에서 토지보상법과 [800]으로 이어지며 제73조의 분양 미신청자 등에 대한 매도청구소송·현금청산은 제64조와 구분하여 제73조·시행령 제60조를 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 농업·축산·잠업 손실, 휴직·실직: [lca-business-farming-loss](../../../laws/land-compensation-act/lca-business-farming-loss/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-business-farming-loss",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 농업·축산·잠업 손실 또는 근로자의 휴직·실직 보상 기준을 확인할 때 읽으며, 농업손실은 수확 전 농작물 자체의 보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 건축물·공작물·수목·농작물·분묘: [lca-objects-compensation](../../../laws/land-compensation-act/lca-objects-compensation/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-objects-compensation",
+    "type": "routes_to",
+    "when": "공익사업에서 편입 토지의 건축물·공작물·수목·분묘, 잔여 건축물 또는 수확 전 농작물의 손실보상 감정평가 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 사업지구 밖 보상: [lca-other-losses](../../../laws/land-compensation-act/lca-other-losses/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-other-losses",
+    "type": "routes_to",
+    "when": "공익사업시행지구 밖의 토지등이나 영업·농어업 피해가 보상 대상인지, 또는 잔여지를 포함한 취득·사용 토지 외의 토지에 공사비 등의 보상이 필요한지 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "    - 이주대책·이주정착금·주거이전비·동산 이전비: [lca-relocation](../../../laws/land-compensation-act/lca-relocation/SKILL.md)"
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lca-relocation",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 이주대책·이주정착금·주거이전비·이사비 또는 동산 이전비의 보상 요건을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 상가건물 권리금 (유형·무형재산) | [asset-key-money](../../assets/income-and-loss/asset-key-money/SKILL.md) | [670-4] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-key-money",
+    "type": "routes_to",
+    "when": "상가건물에서 영업재산의 양도·이용대가로 지급하는 권리금 자체를 감정평가할 때 읽으며 공익사업으로 인한 영업 폐업·휴업 손실보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 소음·진동·일조침해·환경오염 등으로 인한 가치하락분 | [asset-noise-value-loss](../../assets/income-and-loss/asset-noise-value-loss/SKILL.md) | [670-2] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-noise-value-loss",
+    "type": "routes_to",
+    "when": "장기간 지속된 소음·진동·일조침해·환경오염 등으로 대상물건의 객관적 가치가 떨어져 그 발생 전 대비 가치하락분을 산정할 때 읽으며 공익사업의 토지사용 보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 임대료 (사용료 포함) | [asset-rent](../../assets/income-and-loss/asset-rent/SKILL.md) | [670-3] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-rent",
+    "type": "routes_to",
+    "when": "임대차계약에 기초한 사용대가의 적정 임대료 등을 감정평가할 때 읽으며, 임대 중인 물건 자체의 가액 또는 공익사업의 토지사용 손실보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 건물 (단독 평가), 증축·미등재·녹색건축물 등 특수한 건물 | [asset-building](../../assets/real-estate/asset-building/SKILL.md) | [610-2] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-building",
+    "type": "routes_to",
+    "when": "건물을 독립적으로 평가하거나 복합부동산의 건물 부분 또는 공장에 속한 건물에 대한 건물 평가기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 아파트·오피스텔·상가 호실 등 집합건물 구분소유 부동산, 대지권 없는 구분건물 | [asset-condominium](../../assets/real-estate/asset-condominium/SKILL.md) | [610-3.1] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-condominium",
+    "type": "routes_to",
+    "when": "집합건물의 전유·공유부분 및 대지사용권을 구분소유 부동산으로 평가하거나 대지사용권이 없는 구분건물의 처리 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-factory-foundation",
+    "type": "routes_to",
+    "when": "공장재단·공장 전체를 평가할 때 구성 물건 가액의 합산 원칙과 계속적 수익이 예상되는 경우 등의 일괄평가 요건을 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-goodwill",
+    "type": "routes_to",
+    "when": "초과수익 능력인 영업권 자체를 평가하거나 공장 평가에서 영업권이 무형자산에 포함되어 [650-3]을 준용할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-intellectual-property",
+    "type": "routes_to",
+    "when": "특허권·저작권 등 지식재산권 자체를 평가하거나 공장 평가에서 지식재산권을 무형자산으로 평가하여 [650-4]를 준용할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 토지+건물 복합부동산 (개별 원칙, 일체 거래 시 일괄) | [asset-land-building-composite](../../assets/real-estate/asset-land-building-composite/SKILL.md) + [asset-land](../../assets/real-estate/asset-land/SKILL.md) + [asset-building](../../assets/real-estate/asset-building/SKILL.md) | [610-3.2] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-land-building-composite",
+    "type": "routes_to",
+    "when": "토지와 건물이 결합된 복합부동산 평가에서 개별평가 원칙과 일체 거래에 따른 일괄평가의 요건을 구분할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-machinery",
+    "type": "routes_to",
+    "when": "기계기구류나 과잉유휴시설을 평가하거나 공장 평가에서 이들 구성 물건의 평가방법을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 위에 없는 물건·권리 | [asset-other](../../assets/asset-other/SKILL.md) — 비슷한 물건이나 권리 등의 경우에 준하여 평가 | [670-5] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-other",
+    "type": "routes_to",
+    "when": "관계법규를 먼저 확인한 뒤 실무기준이 규정하지 않은 물건·권리의 감정평가에서 유사 물건·권리의 기준을 찾을 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 공사중단 건축물등 | [asset-suspended-construction](../../assets/real-estate/asset-suspended-construction/SKILL.md) | [610-7] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-suspended-construction",
+    "type": "routes_to",
+    "when": "건축법 제21조에 따른 착공신고 후 또는 주택법 제16조제2항에 따른 공사착수 후 건축·대수선 중 공사 중단이 확인된 건축물과 그에 관한 권리·대지·정착물 등을 감정평가할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2단계 — 우선순위 스택을 정한다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "  - 물건: [670-5] — 비슷한 물건·권리에 준하여 평가한다 ([asset-other](../../assets/asset-other/SKILL.md))."
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/asset-other",
+    "type": "routes_to",
+    "when": "관계법규·실무기준에 별도 물건 규정이 없는 대상의 감정평가에서 비슷한 물건이나 권리의 기준을 찾아 준하여 평가할 때 읽으며 보상 항목에 별도 절이 없다는 이유로 이 경로를 적용하지 않는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 보상 — 광업권·어업권 (제한·정지·취소) | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) | 광업권: 관계법규 외 이 절, 나머지 [100]–[600] **준용** [830-2-①]; 어업권: 관계법규 외 이 절 [830-2-②], 허가·신고어업에 준용하되 내수면어업법 제11조제2항에 따른 신고어업은 제외 [830-2-③] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) (광산 평가는 [620-2.3] 준용 [830-4.2.2]); 일반 평가 기준은 [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md), [asset-fishery-right](../../assets/intangibles/asset-fishery-right/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-rights",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 광업권·어업권의 제한·정지·취소에 따른 손실보상평가에서 관계법규가 따로 정한 사항을 제외하고 [830]을 확인하거나, 허가어업·신고어업의 손실보상평가에 어업권 기준을 준용할 때 읽되 내수면어업법 제11조제2항에 따른 신고어업은 그 준용에서 제외한다."
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "quote": "| [pda-housing-price](../pda-housing-price/SKILL.md) | 주택가격 공시 — 표준주택가격, 개별주택가격, 공동주택가격, 주택가격 공시의 효력 | 법 16–19조 · 영 26–47조 · 규칙 10–20조 |"
+    },
+    "from": "skill/00-pda-start",
+    "status": "confirmed",
+    "to": "skill/pda-housing-price",
+    "type": "routes_to",
+    "when": "부동산공시법상 표준주택·개별주택·공동주택 가격의 조사·산정, 공시, 이의신청 또는 공시 효력을 확인할 때 읽으며 사적 의뢰에 따른 감정평가와 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "quote": "| [pda-individual-land-price](../pda-individual-land-price/SKILL.md) | 개별공시지가 — 결정·공시, 산정 기준, 검증, 의견청취, 이의신청, 정정, 타인토지 출입, 비용 보조, 부동산 가격정보 조사 | 법 10–15조 · 영 14–25조 · 규칙 5–9조 |"
+    },
+    "from": "skill/00-pda-start",
+    "status": "confirmed",
+    "to": "skill/pda-individual-land-price",
+    "type": "routes_to",
+    "when": "시·군·구가 결정·공시하는 개별공시지가의 산정·검증·의견청취·이의신청·정정 또는 표준지의 개별공시지가 간주 예외를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "quote": "| [pda-non-residential-price](../pda-non-residential-price/SKILL.md) | 비주거용 부동산가격 공시 — 비주거용 표준·개별·집합부동산가격, 공시의 효력 | 법 20–23조 · 영 48–70조 · 규칙 21–31조 |"
+    },
+    "from": "skill/00-pda-start",
+    "status": "confirmed",
+    "to": "skill/pda-non-residential-price",
+    "type": "routes_to",
+    "when": "부동산공시법상 비주거용 표준·개별·집합부동산의 가격 공시 가능 여부와 그 절차·이의신청 또는 공시 효력을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "quote": "| [pda-standard-land-price](../pda-standard-land-price/SKILL.md) | 표준지공시지가 — 표준지 선정, 조사·평가 기준·의뢰·절차, 공시, 열람, 이의신청, 적용, 효력 | 법 3–9조 · 영 2–13조 · 규칙 2–4조 |"
+    },
+    "from": "skill/00-pda-start",
+    "status": "confirmed",
+    "to": "skill/pda-standard-land-price",
+    "type": "routes_to",
+    "when": "국토교통부장관이 공시하는 표준지공시지가의 표준지 선정·조사평가·공시·이의신청이나 지가산정과 개별 토지 감정평가에서의 기준 효력을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "quote": "| [pda-committee-misc](../pda-committee-misc/SKILL.md) | 부동산가격공시위원회와 보칙 — 중앙·시군구 위원회, 공시보고서, 적정가격 반영 계획, 공시가격정보체계, 회의록 공개, 업무위탁, 수수료, 공무원 의제 | 법 24–30조 · 영 71–77조 · 규칙 32조 |"
+    },
+    "from": "skill/00-pda-start",
+    "status": "confirmed",
+    "to": "skill/pda-committee-misc",
+    "type": "routes_to",
+    "when": "중앙 또는 시·군·구 부동산가격공시위원회의 심의 사항, 공시보고서·가격정보 공개나 공시 업무위탁을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "quote": "| [pda-general](../pda-general/SKILL.md) | 총칙 — 목적·정의(주택·공동주택·단독주택·비주거용 부동산·적정가격) | 법 1–2조 · 영 1조 · 규칙 1조 |"
+    },
+    "from": "skill/00-pda-start",
+    "status": "confirmed",
+    "to": "skill/pda-general",
+    "type": "routes_to",
+    "when": "부동산공시법의 적용에서 주택·공동주택·단독주택·비주거용 부동산이나 적정가격의 법정 정의를 확인할 때 읽는다."
+  }
+]
