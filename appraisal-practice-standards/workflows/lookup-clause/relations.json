@@ -166,5 +166,329 @@
     "to": "skill/asset-land-building-composite",
     "type": "routes_to",
     "when": "색인에서 복합부동산의 정의·자료·평가방법에 관한 [610-3.2] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 국산기계기구류의 재조달원가 | 조항 제목 | [630-1.3.1.1] | [asset-machinery](../../assets/industrial/asset-machinery/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-machinery",
+    "type": "routes_to",
+    "when": "색인에서 국산기계기구류의 재조달원가나 과잉유휴시설 등 [630]에 연결된 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 광업재단 | 정의 | [620-2.1] | [asset-mining-foundation](../../assets/industrial/asset-mining-foundation/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-mining-foundation",
+    "type": "routes_to",
+    "when": "색인에서 광업재단의 정의나 광산 평가에 관한 [620-2] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 광업권 | 정의 | [650-1.1] | [asset-mining-right](../../assets/intangibles/asset-mining-right/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-mining-right",
+    "type": "routes_to",
+    "when": "색인에서 광업권의 정의나 일반 감정평가에 관한 [650-1] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄷ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 동산 | 정의 | [670-1.1] | [asset-movable](../../assets/movables/asset-movable/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-movable",
+    "type": "routes_to",
+    "when": "색인에서 동산의 정의·자료·평가방법에 관한 [670-1] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㅅ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 소음 | 별칭 → 소음등 | [670-2] | [asset-noise-value-loss](../../assets/income-and-loss/asset-noise-value-loss/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-noise-value-loss",
+    "type": "routes_to",
+    "when": "색인에서 소음·일조 등 별칭이나 가치하락분 평가에 관한 [670-2] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 과수원 | 정의 | [610-5.1] | [asset-orchard](../../assets/real-estate/asset-orchard/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-orchard",
+    "type": "routes_to",
+    "when": "색인에서 과수원의 정의·자료·평가방법에 관한 [610-5] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 그 밖의 물건의 감정평가 | 조항 제목 | [670-5] | [asset-other](../../assets/asset-other/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-other",
+    "type": "routes_to",
+    "when": "색인에서 그 밖의 물건의 감정평가 [670-5]를 찾아 유사 물건·권리의 기준을 쓰는 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㅇ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 임대료 | 정의 | [670-3.1] | [asset-rent](../../assets/income-and-loss/asset-rent/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-rent",
+    "type": "routes_to",
+    "when": "색인에서 임대료 자체의 정의·자료·평가방법에 관한 [670-3] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㅇ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 염전 | 정의 | [610-6.1] | [asset-salt-farm](../../assets/real-estate/asset-salt-farm/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-salt-farm",
+    "type": "routes_to",
+    "when": "색인에서 염전의 정의·자료·평가방법에 관한 [610-6] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㅅ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 선박 | 정의 | [640-3.1] | [asset-ship](../../assets/movables/asset-ship/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-ship",
+    "type": "routes_to",
+    "when": "색인에서 선박 또는 어선 별칭 등 [640-3]에 연결된 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㅂ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 비상장주식 | 조항 제목 | [660-1.2] | [asset-stock](../../assets/intangibles/asset-stock/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-stock",
+    "type": "routes_to",
+    "when": "색인에서 비상장주식 등 상장·비상장주식의 정의·자료·방법에 관한 [660-1] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 공사중단 건축물 | 정의 | [610-7.1] | [asset-suspended-construction](../../assets/real-estate/asset-suspended-construction/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-suspended-construction",
+    "type": "routes_to",
+    "when": "색인에서 공사중단 건축물등의 정의·평가 기준에 관한 [610-7] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㅈ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 자동차 | 정의 | [640-1.1] | [asset-vehicle](../../assets/movables/asset-vehicle/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/asset-vehicle",
+    "type": "routes_to",
+    "when": "색인에서 자동차의 정의·자료·평가방법에 관한 [640-1] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 감정평가서 | 조항 제목 | [500] | [foundation-appraisal-report](../../foundations/foundation-appraisal-report/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/foundation-appraisal-report",
+    "type": "routes_to",
+    "when": "색인에서 감정평가서의 형식·기재·서명·심사·발급·보존 등에 관한 [500] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 감정평가 수임계약의 기본적 사항 | 조항 제목 | [300-3] | [foundation-engagement](../../foundations/foundation-engagement/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/foundation-engagement",
+    "type": "routes_to",
+    "when": "색인에서 감정평가의 수임계약·제한·조건·기준시점·철회 등 [300]에 연결된 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "기타",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| AVM | 별칭 → 자동가치산정모형 | [200-5] | [foundation-ethics](../../foundations/foundation-ethics/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/foundation-ethics",
+    "type": "routes_to",
+    "when": "색인에서 자동가치산정모형의 별칭 AVM이나 감정평가업자의 윤리에 관한 [200] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 가치형성요인 | 정의 | [100-2] | [foundation-general-provisions](../../foundations/foundation-general-provisions/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/foundation-general-provisions",
+    "type": "routes_to",
+    "when": "색인에서 가치형성요인·시장가치 등 총칙의 용어 정의나 이 스킬로 연결되는 고시의 행정사항·부칙 관련 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 감가상각 | 별칭 → 감가수정 | [400-3.2.1.3] | [foundation-procedure-and-approaches](../../foundations/foundation-procedure-and-approaches/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/foundation-procedure-and-approaches",
+    "type": "routes_to",
+    "when": "색인에서 감가수정의 별칭인 감가상각이나 평가 절차·원칙·방식·시산가액 조정 등 [400] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 경매평가 | 정의 | [720] | [overlay-auction](../../overlays/purpose/overlay-auction/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-auction",
+    "type": "routes_to",
+    "when": "색인에서 집행법원의 최저매각가격 결정을 위한 경매평가의 정의나 적용 규정 [720]을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄷ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 담보평가 | 정의 | [710] | [overlay-collateral](../../overlays/purpose/overlay-collateral/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-collateral",
+    "type": "routes_to",
+    "when": "색인에서 담보평가의 정의나 적용 규정 [710]을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 그 밖의 부대비용 | 조항 제목 | [840-6.7] | [overlay-compensation-business-loss](../../overlays/compensation/overlay-compensation-business-loss/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-business-loss",
+    "type": "routes_to",
+    "when": "색인에서 영업 폐지·휴업, 이전비나 그 밖의 부대비용 등 영업손실 보상평가 [840]의 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 개간비 등 | 조항 제목 | [810-6.3.1] | [overlay-compensation-land-acquisition](../../overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-land-acquisition",
+    "type": "routes_to",
+    "when": "색인에서 개간비·미지급용지·잔여지 등 취득 토지 보상평가 [810]의 항목을 찾아 해당 원문을 확인하거나, 지장물 별칭으로 [810-3]의 건축물 등 정의만 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 건축물 등 이용저해율 | 조항 제목 | [820-5.2.2.2] | [overlay-compensation-land-use](../../overlays/compensation/overlay-compensation-land-use/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-land-use",
+    "type": "routes_to",
+    "when": "색인에서 입체이용저해율·구분지상권 등 공익사업에 사용하는 토지와 공간의 보상평가 [820] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 광산의 휴업에 대한 감정평가 | 조항 제목 | [830-4.3] | [overlay-compensation-rights](../../overlays/compensation/overlay-compensation-rights/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-compensation-rights",
+    "type": "routes_to",
+    "when": "색인에서 광산 휴업 또는 광업권·어업권 등의 보상평가 [830] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 감정평가와 관련된 상담 및 자문 등 | 조항 제목 | [750] | [overlay-consulting](../../overlays/purpose/overlay-consulting/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-consulting",
+    "type": "routes_to",
+    "when": "색인에서 감정평가 상담·자문 또는 이용·개발 조언·정보제공 [750] 항목을 찾아 해당 원문을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "기타",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| K-IFRS | 별칭 → 한국채택국제회계기준 | [740] | [overlay-financial-reporting](../../overlays/purpose/overlay-financial-reporting/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-financial-reporting",
+    "type": "routes_to",
+    "when": "색인에서 K-IFRS·공정가치 등 재무보고평가 [740] 항목을 찾아 실무기준 원문을 확인할 때 읽으며, 회계기준 자체의 원문 조회와 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "ㄱ",
+      "path": "appraisal-practice-standards/workflows/lookup-clause/terms.md",
+      "quote": "| 국ㆍ공유재산의 처분 | 정의 | [730-1] | [overlay-urban-redevelopment](../../overlays/purpose/overlay-urban-redevelopment/SKILL.md) |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+    "status": "confirmed",
+    "to": "skill/overlay-urban-redevelopment",
+    "type": "routes_to",
+    "when": "색인에서 정비사업 목적의 국·공유재산 우선매각, 종전·종후자산, 재건축 매도청구 또는 정비사업 수용·사용의 평가 등 [730]에 연결된 항목을 찾아 해당 원문을 확인할 때 읽는다."
   }
 ]
