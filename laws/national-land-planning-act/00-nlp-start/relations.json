@@ -142,5 +142,17 @@
     "to": "skill/nlp-land-transaction-permit",
     "type": "routes_to",
     "when": "국토계획법 구 제10장에 배정된 법·시행령 조문의 삭제 여부만 확인할 때 읽으며, 현행 토지거래허가 요건은 「부동산 거래신고 등에 관한 법률」 등 해당 법령과 적용 판본을 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-basic-plan](../nlp-basic-plan/SKILL.md) | 도시·군기본계획 | 법 18–23조 · 영 14–17의2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-basic-plan",
+    "type": "routes_to",
+    "when": "도시·군기본계획의 수립 권한·대상·내용과 생활권계획 특례, 기초조사·공청회·의회 의견청취, 확정·승인 또는 사후 정비를 확인할 때 읽는다."
   }
 ]

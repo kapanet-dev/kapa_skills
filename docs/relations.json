@@ -44089,9 +44089,10 @@
    "quote": "| 자동차 / 건설기계 / 선박 / 항공기 | [asset-vehicle](../../assets/movables/asset-vehicle/SKILL.md) / [asset-construction-machinery](../../assets/movables/asset-construction-machinery/SKILL.md) / [asset-ship](../../assets/movables/asset-ship/SKILL.md) / [asset-aircraft](../../assets/movables/asset-aircraft/SKILL.md) | [640-1]–[640-4] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-aircraft",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "실무기준 [640-4]가 다루는 비행기·비행선·활공기·회전익 항공기 등 항공용 기기의 일반 감정평가에서 자료와 평가방법을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44100,9 +44101,10 @@
    "quote": "| 주식 (상장·비상장) / 채권 / 기업가치 | [asset-stock](../../assets/intangibles/asset-stock/SKILL.md) / [asset-bond](../../assets/intangibles/asset-bond/SKILL.md) / [asset-enterprise-value](../../assets/intangibles/asset-enterprise-value/SKILL.md) | [660-1]–[660-3] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-bond",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "국채·지방채·특수채·사채·기업어음 등 지급청구권이 표시된 채권을 평가하거나 상장채권과 비상장채권의 평가방법을 구분할 때 읽는다."
  },
  {
   "evidence": {
@@ -44135,9 +44137,10 @@
    "quote": "| 자동차 / 건설기계 / 선박 / 항공기 | [asset-vehicle](../../assets/movables/asset-vehicle/SKILL.md) / [asset-construction-machinery](../../assets/movables/asset-construction-machinery/SKILL.md) / [asset-ship](../../assets/movables/asset-ship/SKILL.md) / [asset-aircraft](../../assets/movables/asset-aircraft/SKILL.md) | [640-1]–[640-4] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-construction-machinery",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "건설기계관리법 시행령 별표 1에 해당하는 건설공사용 기계를 감정평가할 때 자료와 평가방법을 확인한다."
  },
  {
   "evidence": {
@@ -44146,9 +44149,10 @@
    "quote": "| 주식 (상장·비상장) / 채권 / 기업가치 | [asset-stock](../../assets/intangibles/asset-stock/SKILL.md) / [asset-bond](../../assets/intangibles/asset-bond/SKILL.md) / [asset-enterprise-value](../../assets/intangibles/asset-enterprise-value/SKILL.md) | [660-1]–[660-3] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-enterprise-value",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "자기자본·타인자본으로 구성된 기업의 유·무형자산 가치를 감정평가하거나 비상장주식이나 영업권의 평가에서 해당 기업가치 산정 규정이 필요한 때 읽는다."
  },
  {
   "evidence": {
@@ -44181,9 +44185,10 @@
    "quote": "| 산림 (입목·죽과 그 토지) | [asset-forest](../../assets/real-estate/asset-forest/SKILL.md) | [610-4] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-forest",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "[610-4.1]이 정한 산림의 산지·입목·임업부대시설을 평가하거나 산지와 입목의 구분·일괄 평가 및 유실수 단지의 준용 범위를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44288,9 +44293,10 @@
    "quote": "| 동산 — 상품·원재료·반제품·재공품·제품 등 | [asset-movable](../../assets/movables/asset-movable/SKILL.md) | [670-1] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-movable",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "상품·원재료·반제품·재공품·제품·생산품 등 [670-1]에 해당하는 동산의 일반 감정평가에서 자료와 방법을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44311,9 +44317,10 @@
    "quote": "| 과수원 | [asset-orchard](../../assets/real-estate/asset-orchard/SKILL.md) | [610-5] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-orchard",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "집단 재배 과수류와 그 토지·접속 부속시설물 부지의 감정평가에서 주거용 건물이 있는 부지를 제외하거나 [610-4.3.1]에 따라 유실수 단지에 이 기준을 준용할 때 읽는다."
  },
  {
   "evidence": {
@@ -44346,9 +44353,10 @@
    "quote": "| 염전 | [asset-salt-farm](../../assets/real-estate/asset-salt-farm/SKILL.md) | [610-6] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-salt-farm",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "소금 생산·제조용 염전의 지면과 해주·소금창고·용수로·배수로 등 관련 시설의 감정평가를 할 때 읽는다."
  },
  {
   "evidence": {
@@ -44357,9 +44365,10 @@
    "quote": "| 자동차 / 건설기계 / 선박 / 항공기 | [asset-vehicle](../../assets/movables/asset-vehicle/SKILL.md) / [asset-construction-machinery](../../assets/movables/asset-construction-machinery/SKILL.md) / [asset-ship](../../assets/movables/asset-ship/SKILL.md) / [asset-aircraft](../../assets/movables/asset-aircraft/SKILL.md) | [640-1]–[640-4] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-ship",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "수상·수중 항행용 기선·범선·부선 등 선박의 일반 감정평가에서 자료와 방법을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44368,9 +44377,10 @@
    "quote": "| 주식 (상장·비상장) / 채권 / 기업가치 | [asset-stock](../../assets/intangibles/asset-stock/SKILL.md) / [asset-bond](../../assets/intangibles/asset-bond/SKILL.md) / [asset-enterprise-value](../../assets/intangibles/asset-enterprise-value/SKILL.md) | [660-1]–[660-3] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-stock",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "증권시장에 상장된 주권 또는 주권비상장법인의 주권을 감정평가할 때 각각의 자료와 평가방법을 확인한다."
  },
  {
   "evidence": {
@@ -44391,9 +44401,10 @@
    "quote": "| 자동차 / 건설기계 / 선박 / 항공기 | [asset-vehicle](../../assets/movables/asset-vehicle/SKILL.md) / [asset-construction-machinery](../../assets/movables/asset-construction-machinery/SKILL.md) / [asset-ship](../../assets/movables/asset-ship/SKILL.md) / [asset-aircraft](../../assets/movables/asset-aircraft/SKILL.md) | [640-1]–[640-4] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-vehicle",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "원동기 또는 견인으로 육상을 이동할 목적으로 제작된 자동차의 감정평가에서 자료와 평가방법을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44533,9 +44544,10 @@
    "quote": "| [apa-appraisal-corporation](../apa-appraisal-corporation/SKILL.md) | 감정평가법인 — 설립·해산·자본금·인가취소, 합병·정관변경 | 법 29–32조 · 영 24–29조 · 규칙 20–23조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-appraisal-corporation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법인의 설립·인가·등기 통보, 인원·자본금, 합병·정관 변경·해산 또는 법인등의 설립인가 취소·업무정지를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44556,9 +44568,10 @@
    "quote": "| [apa-appraiser-qualification](../apa-appraiser-qualification/SKILL.md) | 감정평가법인등의 업무, 감정평가사 자격·결격·자격취소, 시험·일부면제·부정행위, 실무수습·교육연수 | 법 10–16조 · 영 9–16의2조 · 규칙 7–12의2조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-appraiser-qualification",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법인등의 업무 범위, 감정평가사 자격·결격·취소, 시험·면제·부정행위 제재·자격증 발급 또는 실무수습·교육연수의 요건을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44567,9 +44580,10 @@
    "quote": "| [apa-association](../apa-association/SKILL.md) | 한국감정평가사협회 — 설립·회칙·회원가입·윤리규정·자문·교육연수, 공제사업 | 법 33–38조 · 영 30–33조 · 규칙 24조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-association",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "한국감정평가사협회의 설립인가·회칙·회원가입·윤리규정, 자문·추천, 교육연수·경력관리 또는 공제사업과 부설기관을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44578,9 +44592,10 @@
    "quote": "| [apa-discipline-penalty](../apa-discipline-penalty/SKILL.md) | 징계·감정평가관리ㆍ징계위원회, 과징금, 보칙(청문·위탁·지도감독), 벌칙·과태료 | 법 39–52조 · 영 34–51조 · 규칙 25–27조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-discipline-penalty",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법상 징계·공고·정보열람이나 위원회, 과징금의 부과·이의·납부·징수와 체납, 청문·위탁·지도감독 또는 형벌·몰수·양벌·과태료를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44589,9 +44604,10 @@
    "quote": "| [apa-duties-liability](../apa-duties-liability/SKILL.md) | 감정평가법인등의 의무와 책임 — 성실의무, 비밀엄수, 명의대여 금지, 손해배상책임(보험), 감정평가 유도·요구 금지 | 법 25–28의2조 · 영 23조 · 규칙 19–19의3조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-duties-liability",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법인등의 성실·비밀 의무, 명의대여·감정평가 유도 및 요구 금지 또는 배상책임·보험 등 보장조치를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44600,9 +44616,10 @@
    "quote": "| [apa-general](../apa-general/SKILL.md) | 총칙 — 목적·정의(토지등·감정평가·감정평가업·감정평가법인등) | 법 1–2조 · 영 1–2조 · 규칙 1조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-general",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가법의 목적과 법정 용어를 확인하거나 토지등의 재산·권리 범위에서 감정평가·감정평가업·감정평가법인등을 구분할 때 읽는다."
  },
  {
   "evidence": {
@@ -44611,9 +44628,10 @@
    "quote": "| [apa-registration-office](../apa-registration-office/SKILL.md) | 등록·갱신등록·등록취소, 외국감정평가사, 사무소 개설·고용인·명칭, 수수료, 사무직원 | 법 17–24조 · 영 17–22조 · 규칙 13–18의2조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-registration-office",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가사의 등록·갱신 및 거부·취소, 외국감정평가사의 인가, 사무소 개설·명칭, 고용인 신고·사무직원 또는 수수료·실비를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44977,9 +44995,10 @@
    "quote": "| [lca-penalties](../lca-penalties/SKILL.md) | 벌칙 — 벌칙·양벌규정·과태료 | 법 93–99조 · 영 50의3–51조 |"
   },
   "from": "skill/00-lca-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/lca-penalties",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "토지보상법 위반으로 부정 보상·부정 평가, 무허가 출입·행위, 인도 불이행 또는 조사 불응 등에 해당하는 형벌·양벌·과태료를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45036,9 +45055,10 @@
    "quote": "| [nlp-basic-plan](../nlp-basic-plan/SKILL.md) | 도시·군기본계획 | 법 18–23조 · 영 14–17의2조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-basic-plan",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "도시·군기본계획의 수립 권한·대상·내용과 생활권계획 특례, 기초조사·공청회·의회 의견청취, 확정·승인 또는 사후 정비를 확인할 때 읽는다."
  },
  {
   "evidence": {
