@@ -44211,9 +44211,10 @@
    "quote": "| 상가건물 권리금 (유형·무형재산) | [asset-key-money](../../assets/income-and-loss/asset-key-money/SKILL.md) | [670-4] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-key-money",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "상가건물에서 영업재산의 양도·이용대가로 지급하는 권리금 자체를 감정평가할 때 읽으며 공익사업으로 인한 영업 폐업·휴업 손실보상과 구분한다."
  },
  {
   "evidence": {
@@ -44291,9 +44292,10 @@
    "quote": "| 소음·진동·일조침해·환경오염 등으로 인한 가치하락분 | [asset-noise-value-loss](../../assets/income-and-loss/asset-noise-value-loss/SKILL.md) | [670-2] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-noise-value-loss",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "장기간 지속된 소음·진동·일조침해·환경오염 등으로 대상물건의 객관적 가치가 떨어져 그 발생 전 대비 가치하락분을 산정할 때 읽으며 공익사업의 토지사용 보상과 구분한다."
  },
  {
   "evidence": {
@@ -44324,9 +44326,10 @@
    "quote": "| 임대료 (사용료 포함) | [asset-rent](../../assets/income-and-loss/asset-rent/SKILL.md) | [670-3] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-rent",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "임대차계약에 기초한 사용대가의 적정 임대료 등을 감정평가할 때 읽으며, 임대 중인 물건 자체의 가액 또는 공익사업의 토지사용 손실보상과 구분한다."
  },
  {
   "evidence": {
@@ -45044,9 +45047,10 @@
    "quote": "| [nlp-coverage-floor-area-ratio](../nlp-coverage-floor-area-ratio/SKILL.md) | 용도지역의 건폐율·용적률 | 법 77–78조 · 영 84–85조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-coverage-floor-area-ratio",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "국토계획법상 용도지역의 건폐율·용적률 최대한도나 시행령과 조례의 적용 및 완화 기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45055,9 +45059,10 @@
    "quote": "| [nlp-development-infrastructure](../nlp-development-infrastructure/SKILL.md) | 개발행위에 따른 기반시설의 설치 — 개발밀도관리구역·기반시설부담구역·기반시설설치비용 | 법 66–75조 · 영 62–70의11조 · 규칙 11의2–12조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-development-infrastructure",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "개발행위로 기반시설이 부족할 때 개발밀도관리구역이나 기반시설부담구역 지정 및 해당 건축행위의 기반시설설치비용 부과·징수 여부를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45066,9 +45071,10 @@
    "quote": "| [nlp-development-permit](../nlp-development-permit/SKILL.md) | 개발행위의 허가 — 대상·기준·절차·준공검사·공공시설 귀속 | 법 56–65조 · 영 51–61조 · 규칙 9–11조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-development-permit",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "건축·형질변경·토석채취·토지분할 등의 행위가 국토계획법상 개발행위허가 대상인지 또는 허가기준·준공과 공공시설 귀속이 쟁점일 때 읽되 도시·군계획사업에 의한 행위 등의 예외를 확인한다."
  },
  {
   "evidence": {
@@ -45077,9 +45083,10 @@
    "quote": "| [nlp-district-unit-plan](../nlp-district-unit-plan/SKILL.md) | 지구단위계획 — 구역 지정, 계획 내용, 건축 제한 완화 | 법 49–55조 · 영 42의3–48, 50–50의2조 · 규칙 8의3–8의4조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-district-unit-plan",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "지구단위계획구역의 지정과 계획 내용을 확인하거나 해당 구역에서 건축·용도변경 등이 구체적인 지구단위계획에 적합해야 하는지와 완화·예외를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45111,9 +45118,10 @@
    "quote": "| [nlp-growth-management-plan](../nlp-growth-management-plan/SKILL.md) | 성장관리계획 | 법 75의2–75의4조 · 영 70의12–70의15조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-growth-management-plan",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "녹지·관리·농림·자연환경보전지역 등에서 성장관리계획구역 지정 및 계획을 확인하거나 해당 구역의 개발행위·용도변경이 성장관리계획에 적합한지 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45133,9 +45141,10 @@
    "quote": "| [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md) | 도시·군관리계획의 수립 절차 — 입안·제안·기초조사·주민의견·결정·고시·지형도면 | 법 24–35조 · 영 18, 19의2–29, 49조 · 규칙 2의2–3조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-management-plan-procedure",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "도시·군관리계획의 입안·제안·기초조사·의견청취·결정 및 지형도면 고시라는 일반 절차를 확인할 때 읽으며 공간재구조화계획 등 별도 절차의 준용 범위는 해당 규정에서 확인한다."
  },
  {
   "evidence": {
@@ -45200,9 +45209,10 @@
    "quote": "| [nlp-spatial-restructuring-plan](../nlp-spatial-restructuring-plan/SKILL.md) | 공간재구조화계획 | 법 35의2–35의7조 · 영 29의2–29의6조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-spatial-restructuring-plan",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "도시혁신구역·복합용도구역 및 함께 지정하는 입체복합구역을 위한 공간재구조화계획의 입안·결정·효력 발생과 관리계획 절차의 준용 범위를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45211,9 +45221,10 @@
    "quote": "| [nlp-zoning-designation](../nlp-zoning-designation/SKILL.md) | 용도지역·용도지구·용도구역의 지정 — 세분, 개발제한구역·도시자연공원구역·시가화조정구역·수산자원보호구역·도시혁신구역 등 | 법 36–42조 · 영 19, 30–34조 · 규칙 4–5조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-zoning-designation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "국토계획법상 용도지역·용도지구·용도구역의 지정 또는 변경 대상·권한·요건을 확인할 때 읽으며 지정된 지역에서 개별 건축행위가 허용되는지는 별도로 확인한다."
  },
  {
   "evidence": {
@@ -45222,9 +45233,10 @@
    "quote": "| [nlp-zoning-restrictions](../nlp-zoning-restrictions/SKILL.md) | 용도지역·용도지구·용도구역에서의 행위 제한 — 건축제한(별표), 미지정·미세분 지역, 개발제한구역 등, 시가화조정구역, 기존 건축물 특례, 둘 이상 지역에 걸친 대지 | 법 76, 79–84조 · 영 71–83, 86–94조 · 규칙 13–13의2조 |"
   },
   "from": "skill/00-nlp-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/nlp-zoning-restrictions",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "지정된 용도지역·용도지구·용도구역에서의 건축물·시설 제한, 미지정 지역의 적용 기준, 기존 건축물 특례 또는 둘 이상 지역·지구·구역에 걸치는 대지의 적용 기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45566,9 +45578,10 @@
    "quote": "| [ura-association](../ura-association/SKILL.md) | 조합설립추진위원회 및 조합의 설립 — 추진위원회, 조합설립인가, 토지등소유자 동의, 조합원 자격, 정관, 임원, 총회, 대의원회 | 법 31–49조 · 영 25–45조 · 규칙 7–9조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-association",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "정비사업의 추진위원회 승인, 조합설립인가, 토지등소유자의 동의 산정·조합원 자격 또는 총회 등의 권한이 쟁점일 때 읽는다."
  },
  {
   "evidence": {
@@ -45577,9 +45590,10 @@
    "quote": "| [ura-basic-plan-zone-designation](../ura-basic-plan-zone-designation/SKILL.md) | 기본계획의 수립 및 정비구역의 지정 — 기본계획, 정비계획 입안·결정, 정비구역 지정·해제, 행위제한 | 법 4–22조 · 영 5–17조 · 규칙 2–5조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-basic-plan-zone-designation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "도시정비법상 정비기본계획 수립, 정비계획의 입안·결정, 정비구역 지정·해제 또는 구역 내 행위제한을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45588,9 +45602,10 @@
    "quote": "| [ura-completion-measures](../ura-completion-measures/SKILL.md) | 공사완료에 따른 조치 — 준공인가, 이전고시, 대지·건축물 권리 확정, 청산금 | 법 83–91조 · 영 74–76조 · 규칙 15조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-completion-measures",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "정비사업 공사 완료 후 준공인가·이전고시·권리 확정 또는 분양받은 사람의 종전·종후 가격 차이에 대한 청산금을 확인할 때 읽으며 분양 미신청자 등의 손실보상·현금청산과 구분한다."
  },
  {
   "evidence": {
@@ -45690,9 +45705,10 @@
    "quote": "| [ura-project-methods](../ura-project-methods/SKILL.md) | 정비사업의 시행방법 등 — 시행방법, 시행자, 시공자 선정, 계약 방법 | 법 23–30조 · 영 18–24의2조 · 규칙 6–6의2조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-project-methods",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "주거환경개선·재개발·재건축의 시행 방식이나 시행자·공동시행·대행·시공자 선정 요건이 쟁점일 때 읽으며 공공시행자·신탁업자 특례는 별도로 확인한다."
  },
  {
   "evidence": {
@@ -45701,9 +45717,10 @@
    "quote": "| [ura-public-operator-special](../ura-public-operator-special/SKILL.md) | 공공시행자 및 지정개발자 사업시행의 특례 | 법 101의8–101의10조 · 영 80의4–80의6조 · 규칙 17의2–17의4조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-public-operator-special",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "제26조에 따라 시행자로 지정되려는 토지주택공사등 또는 제27조제1항의 신탁업자에게 적용되는 정비구역 지정 제안·동시 시행자 지정·통합 정비사업계획 특례를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45712,9 +45729,10 @@
    "quote": "| [ura-public-redevelopment](../ura-public-redevelopment/SKILL.md) | 공공재개발사업 및 공공재건축사업 | 법 101의2–101의7조 · 영 80의2–80의3조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-public-redevelopment",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공공재개발 예정구역 및 정비구역의 지정·해제, 공공재개발·공공재건축에 대한 용적률·주택 공급 등의 특례를 확인할 때 읽으며 공공시행자 지정 일반과 구분한다."
  },
  {
   "evidence": {

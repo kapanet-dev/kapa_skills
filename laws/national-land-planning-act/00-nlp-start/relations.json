@@ -22,5 +22,113 @@
     "to": "skill/nlp-planning-facilities",
     "type": "routes_to",
     "when": "도시·군계획시설의 결정·설치·관리 또는 제47조의 장기미집행 시설부지 매수청구·제48조의 실효 등을 확인할 때 읽되 제95조의 시설사업 수용·사용과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-coverage-floor-area-ratio](../nlp-coverage-floor-area-ratio/SKILL.md) | 용도지역의 건폐율·용적률 | 법 77–78조 · 영 84–85조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-coverage-floor-area-ratio",
+    "type": "routes_to",
+    "when": "국토계획법상 용도지역의 건폐율·용적률 최대한도나 시행령과 조례의 적용 및 완화 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-development-infrastructure](../nlp-development-infrastructure/SKILL.md) | 개발행위에 따른 기반시설의 설치 — 개발밀도관리구역·기반시설부담구역·기반시설설치비용 | 법 66–75조 · 영 62–70의11조 · 규칙 11의2–12조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-development-infrastructure",
+    "type": "routes_to",
+    "when": "개발행위로 기반시설이 부족할 때 개발밀도관리구역이나 기반시설부담구역 지정 및 해당 건축행위의 기반시설설치비용 부과·징수 여부를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-development-permit](../nlp-development-permit/SKILL.md) | 개발행위의 허가 — 대상·기준·절차·준공검사·공공시설 귀속 | 법 56–65조 · 영 51–61조 · 규칙 9–11조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-development-permit",
+    "type": "routes_to",
+    "when": "건축·형질변경·토석채취·토지분할 등의 행위가 국토계획법상 개발행위허가 대상인지 또는 허가기준·준공과 공공시설 귀속이 쟁점일 때 읽되 도시·군계획사업에 의한 행위 등의 예외를 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-district-unit-plan](../nlp-district-unit-plan/SKILL.md) | 지구단위계획 — 구역 지정, 계획 내용, 건축 제한 완화 | 법 49–55조 · 영 42의3–48, 50–50의2조 · 규칙 8의3–8의4조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-district-unit-plan",
+    "type": "routes_to",
+    "when": "지구단위계획구역의 지정과 계획 내용을 확인하거나 해당 구역에서 건축·용도변경 등이 구체적인 지구단위계획에 적합해야 하는지와 완화·예외를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-growth-management-plan](../nlp-growth-management-plan/SKILL.md) | 성장관리계획 | 법 75의2–75의4조 · 영 70의12–70의15조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-growth-management-plan",
+    "type": "routes_to",
+    "when": "녹지·관리·농림·자연환경보전지역 등에서 성장관리계획구역 지정 및 계획을 확인하거나 해당 구역의 개발행위·용도변경이 성장관리계획에 적합한지 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md) | 도시·군관리계획의 수립 절차 — 입안·제안·기초조사·주민의견·결정·고시·지형도면 | 법 24–35조 · 영 18, 19의2–29, 49조 · 규칙 2의2–3조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-management-plan-procedure",
+    "type": "routes_to",
+    "when": "도시·군관리계획의 입안·제안·기초조사·의견청취·결정 및 지형도면 고시라는 일반 절차를 확인할 때 읽으며 공간재구조화계획 등 별도 절차의 준용 범위는 해당 규정에서 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-spatial-restructuring-plan](../nlp-spatial-restructuring-plan/SKILL.md) | 공간재구조화계획 | 법 35의2–35의7조 · 영 29의2–29의6조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-spatial-restructuring-plan",
+    "type": "routes_to",
+    "when": "도시혁신구역·복합용도구역 및 함께 지정하는 입체복합구역을 위한 공간재구조화계획의 입안·결정·효력 발생과 관리계획 절차의 준용 범위를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-zoning-designation](../nlp-zoning-designation/SKILL.md) | 용도지역·용도지구·용도구역의 지정 — 세분, 개발제한구역·도시자연공원구역·시가화조정구역·수산자원보호구역·도시혁신구역 등 | 법 36–42조 · 영 19, 30–34조 · 규칙 4–5조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-zoning-designation",
+    "type": "routes_to",
+    "when": "국토계획법상 용도지역·용도지구·용도구역의 지정 또는 변경 대상·권한·요건을 확인할 때 읽으며 지정된 지역에서 개별 건축행위가 허용되는지는 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-zoning-restrictions](../nlp-zoning-restrictions/SKILL.md) | 용도지역·용도지구·용도구역에서의 행위 제한 — 건축제한(별표), 미지정·미세분 지역, 개발제한구역 등, 시가화조정구역, 기존 건축물 특례, 둘 이상 지역에 걸친 대지 | 법 76, 79–84조 · 영 71–83, 86–94조 · 규칙 13–13의2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-zoning-restrictions",
+    "type": "routes_to",
+    "when": "지정된 용도지역·용도지구·용도구역에서의 건축물·시설 제한, 미지정 지역의 적용 기준, 기존 건축물 특례 또는 둘 이상 지역·지구·구역에 걸치는 대지의 적용 기준을 확인할 때 읽는다."
   }
 ]

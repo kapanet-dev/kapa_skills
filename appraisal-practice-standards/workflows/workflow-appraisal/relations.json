@@ -190,5 +190,41 @@
     "to": "skill/lca-relocation",
     "type": "routes_to",
     "when": "공익사업으로 인한 이주대책·이주정착금·주거이전비·이사비 또는 동산 이전비의 보상 요건을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 상가건물 권리금 (유형·무형재산) | [asset-key-money](../../assets/income-and-loss/asset-key-money/SKILL.md) | [670-4] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-key-money",
+    "type": "routes_to",
+    "when": "상가건물에서 영업재산의 양도·이용대가로 지급하는 권리금 자체를 감정평가할 때 읽으며 공익사업으로 인한 영업 폐업·휴업 손실보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 소음·진동·일조침해·환경오염 등으로 인한 가치하락분 | [asset-noise-value-loss](../../assets/income-and-loss/asset-noise-value-loss/SKILL.md) | [670-2] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-noise-value-loss",
+    "type": "routes_to",
+    "when": "장기간 지속된 소음·진동·일조침해·환경오염 등으로 대상물건의 객관적 가치가 떨어져 그 발생 전 대비 가치하락분을 산정할 때 읽으며 공익사업의 토지사용 보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "B. 대상물건 → 스킬 (F3)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "| 임대료 (사용료 포함) | [asset-rent](../../assets/income-and-loss/asset-rent/SKILL.md) | [670-3] |"
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/asset-rent",
+    "type": "routes_to",
+    "when": "임대차계약에 기초한 사용대가의 적정 임대료 등을 감정평가할 때 읽으며, 임대 중인 물건 자체의 가액 또는 공익사업의 토지사용 손실보상과 구분한다."
   }
 ]
