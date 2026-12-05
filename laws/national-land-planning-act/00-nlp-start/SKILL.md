@@ -34,7 +34,7 @@ description: 국토계획법(국토의 계획 및 이용에 관한 법률)·시�
 | [nlp-zoning-restrictions](../nlp-zoning-restrictions/SKILL.md) | 용도지역·용도지구·용도구역에서의 행위 제한 — 건축제한(별표), 미지정·미세분 지역, 개발제한구역 등, 시가화조정구역, 기존 건축물 특례, 둘 이상 지역에 걸친 대지 | 법 76, 79–84조 · 영 71–83, 86–94조 · 규칙 13–13의2조 |
 | [nlp-coverage-floor-area-ratio](../nlp-coverage-floor-area-ratio/SKILL.md) | 용도지역의 건폐율·용적률 | 법 77–78조 · 영 84–85조 |
 | [nlp-facility-project](../nlp-facility-project/SKILL.md) | 도시·군계획시설사업의 시행 — 단계별 집행계획, 시행자, 실시계획, 토지 수용·사용(토지보상법 준용) | 법 85–100조 · 영 95–103조 · 규칙 14–17조 |
-| [nlp-costs](../nlp-costs/SKILL.md) | 비용 — 비용 부담, 보조·융자, 공공시설 관리자 비용 부담 | 법 101–105의2조 · 영 104–107조 |
+| [nlp-costs](../nlp-costs/SKILL.md) | 비용 — 계획·시설사업비 부담, 수익 지자체 분담, 보조·융자와 지구 지원 | 법 101–105의2조 · 영 104–107조 |
 | [nlp-planning-committee](../nlp-planning-committee/SKILL.md) | 도시계획위원회 — 중앙·지방 도시계획위원회, 분과위원회, 전문위원 | 법 106–116조 · 영 108–115조 · 규칙 18–30조 |
 | [nlp-land-transaction-permit](../nlp-land-transaction-permit/SKILL.md) | 토지거래의 허가 등 (구 제10장 — 수록 법·영 조문 삭제) | 법 117–126조 · 영 116–125조 |
 | [nlp-misc](../nlp-misc/SKILL.md) | 보칙 — 시범도시, 보고·검사, 청문, 권한 위임·위탁, 도시계획 정보 | 법 127–139조 · 영 126–133의2조 · 규칙 31–35조 |

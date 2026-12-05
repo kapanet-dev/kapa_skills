@@ -80,6 +80,22 @@ class RegistryTests(unittest.TestCase):
                 (self.root / '00-kapa-start/relations.json').unlink()
                 (self.root / f'{folder}/SKILL.md').unlink()
 
+    def test_facets_owner_backreference_is_not_a_route(self):
+        folder = 'appraisal-practice-standards/workflows/workflow-appraisal'
+        workflow = 'skill/workflow-appraisal'
+        doc = f'document/{folder}/facets.md'
+        self.write(self.entry, f'# 입구\n[절차](../{folder}/SKILL.md)\n[다른 절차](../{self.proc})\n')
+        self.write(f'{folder}/SKILL.md', '# 절차\n[조회](facets.md)\n')
+        self.write(f'{folder}/facets.md', '# 조회표\n> [절차](SKILL.md)의 조회표다.\n\n'
+                   '## 물건\n[내용](../../../content/goal/SKILL.md)\n')
+        registry = R.Registry(self.root)
+        edges, orphans, dead = registry.build()
+        self.assertEqual((registry.errors, orphans, dead), ([], [], []))
+        routes = {(e['from'], e['to']) for e in edges if e['type'] == 'routes_to'}
+        self.assertNotIn((doc, workflow), routes)
+        self.assertIn((workflow, doc), routes)
+        self.assertIn((doc, 'skill/goal'), routes)
+
     def test_confirm_route_rejects_missing_guard_bad_heading_and_unrelated_quote(self):
         self.write(self.entry, '---\nname: 00-kapa-start\n---\n# 입구\n\n무관한 문장\n\n'
                    '- [절차](../workflows/workflow-do/SKILL.md)\n## 다른 표제\n\n끝\n')
