@@ -1,0 +1,26 @@
+[
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-facility-project](../nlp-facility-project/SKILL.md) | 도시·군계획시설사업의 시행 — 단계별 집행계획, 시행자, 실시계획, 토지 수용·사용(토지보상법 준용) | 법 85–100조 · 영 95–103조 · 규칙 14–17조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-facility-project",
+    "type": "routes_to",
+    "when": "국토계획법상 도시·군계획시설사업의 시행자 지정·실시계획 인가·고시나 제95조 수용·사용과 제96조의 사업인정 의제·재결신청 기간 특례를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-planning-facilities](../nlp-planning-facilities/SKILL.md) | 도시·군계획시설 — 설치·관리, 공동구, 광역시설, 장기미집행 시설의 매수청구·실효·해제 | 법 43–48의2조 · 영 35–42의2조 · 규칙 6–8의2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-planning-facilities",
+    "type": "routes_to",
+    "when": "도시·군계획시설의 결정·설치·관리 또는 제47조의 장기미집행 시설부지 매수청구·제48조의 실효 등을 확인할 때 읽되 제95조의 시설사업 수용·사용과 구분한다."
+  }
+]

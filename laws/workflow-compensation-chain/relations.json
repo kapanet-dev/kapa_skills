@@ -58,5 +58,149 @@
     "to": "skill/lca-repurchase-right",
     "type": "routes_to",
     "when": "이미 협의취득하거나 수용한 토지가 불필요해졌거나 취득 토지 전부가 일정 기간 이용되지 않아 종전 소유자 또는 포괄승계인의 환매권을 검토할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 토지 / 물건 / 권리 / 영업·농업 / 이주대책 / 그 밖의 손실 | [lca-land-compensation](../land-compensation-act/lca-land-compensation/SKILL.md) / [lca-objects-compensation](../land-compensation-act/lca-objects-compensation/SKILL.md) / [lca-rights-compensation](../land-compensation-act/lca-rights-compensation/SKILL.md) / [lca-business-farming-loss](../land-compensation-act/lca-business-farming-loss/SKILL.md) / [lca-relocation](../land-compensation-act/lca-relocation/SKILL.md) / [lca-other-losses](../land-compensation-act/lca-other-losses/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-business-farming-loss",
+    "type": "routes_to",
+    "when": "공익사업으로 인한 영업·농업 등 제77조의 손실보상을 확인할 때 읽으며, 편입 농지의 영농손실은 수확 전 농작물 자체에 대한 보상과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 보상 원칙, 보상액 가격시점, 감정평가 의뢰(법 제68조) | [lca-compensation-principles](../land-compensation-act/lca-compensation-principles/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-compensation-principles",
+    "type": "routes_to",
+    "when": "토지보상법상 보상 원칙, 협의·재결별 가격시점이나 감정평가 의뢰를 확인할 때 읽으며, 장기미집행 시설 매수청구에서는 국토계획법 제47조제4항의 준용 범위와 특칙을 먼저 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "2. 근거법을 확정하고 특례를 먼저 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "   - 토지보상법 제4조(공익사업)와 그 별표가 근거법 목록이다: [lca-general](../land-compensation-act/lca-general/SKILL.md)"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-general",
+    "type": "routes_to",
+    "when": "해당 사업 및 취득·사용 대상이 토지보상법 제3조·제4조 또는 제4조제8호 관련 별표의 범위에 드는지 확인하여 적용할 개별 사업법을 찾을 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 토지 / 물건 / 권리 / 영업·농업 / 이주대책 / 그 밖의 손실 | [lca-land-compensation](../land-compensation-act/lca-land-compensation/SKILL.md) / [lca-objects-compensation](../land-compensation-act/lca-objects-compensation/SKILL.md) / [lca-rights-compensation](../land-compensation-act/lca-rights-compensation/SKILL.md) / [lca-business-farming-loss](../land-compensation-act/lca-business-farming-loss/SKILL.md) / [lca-relocation](../land-compensation-act/lca-relocation/SKILL.md) / [lca-other-losses](../land-compensation-act/lca-other-losses/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-land-compensation",
+    "type": "routes_to",
+    "when": "취득·사용 토지 또는 잔여지의 보상 기준을 확인할 때 읽으며, 장기미집행 시설부지 매수는 국토계획법 제47조의 특례와 준용 범위를 먼저 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 토지 / 물건 / 권리 / 영업·농업 / 이주대책 / 그 밖의 손실 | [lca-land-compensation](../land-compensation-act/lca-land-compensation/SKILL.md) / [lca-objects-compensation](../land-compensation-act/lca-objects-compensation/SKILL.md) / [lca-rights-compensation](../land-compensation-act/lca-rights-compensation/SKILL.md) / [lca-business-farming-loss](../land-compensation-act/lca-business-farming-loss/SKILL.md) / [lca-relocation](../land-compensation-act/lca-relocation/SKILL.md) / [lca-other-losses](../land-compensation-act/lca-other-losses/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-objects-compensation",
+    "type": "routes_to",
+    "when": "편입 토지의 건축물·공작물·수목·분묘 또는 수확 전 농작물 자체의 손실을 평가할 때 읽으며 영농손실은 별도 항목으로 검토한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 토지 / 물건 / 권리 / 영업·농업 / 이주대책 / 그 밖의 손실 | [lca-land-compensation](../land-compensation-act/lca-land-compensation/SKILL.md) / [lca-objects-compensation](../land-compensation-act/lca-objects-compensation/SKILL.md) / [lca-rights-compensation](../land-compensation-act/lca-rights-compensation/SKILL.md) / [lca-business-farming-loss](../land-compensation-act/lca-business-farming-loss/SKILL.md) / [lca-relocation](../land-compensation-act/lca-relocation/SKILL.md) / [lca-other-losses](../land-compensation-act/lca-other-losses/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-other-losses",
+    "type": "routes_to",
+    "when": "공익사업시행지구 밖의 토지등이나 영업·농어업 피해 또는 잔여지를 포함한 취득·사용 토지 외의 토지에 관한 비용 보상 등을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 토지 / 물건 / 권리 / 영업·농업 / 이주대책 / 그 밖의 손실 | [lca-land-compensation](../land-compensation-act/lca-land-compensation/SKILL.md) / [lca-objects-compensation](../land-compensation-act/lca-objects-compensation/SKILL.md) / [lca-rights-compensation](../land-compensation-act/lca-rights-compensation/SKILL.md) / [lca-business-farming-loss](../land-compensation-act/lca-business-farming-loss/SKILL.md) / [lca-relocation](../land-compensation-act/lca-relocation/SKILL.md) / [lca-other-losses](../land-compensation-act/lca-other-losses/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-relocation",
+    "type": "routes_to",
+    "when": "공익사업 때문에 생활 근거를 상실한 사람이나 이전이 필요한 공장·동산 등에 대한 이주대책·이주정착금·주거이전비·동산 이전비의 보상 요건을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 토지보상법의 절차와 보상 항목을 확인한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 토지 / 물건 / 권리 / 영업·농업 / 이주대책 / 그 밖의 손실 | [lca-land-compensation](../land-compensation-act/lca-land-compensation/SKILL.md) / [lca-objects-compensation](../land-compensation-act/lca-objects-compensation/SKILL.md) / [lca-rights-compensation](../land-compensation-act/lca-rights-compensation/SKILL.md) / [lca-business-farming-loss](../land-compensation-act/lca-business-farming-loss/SKILL.md) / [lca-relocation](../land-compensation-act/lca-relocation/SKILL.md) / [lca-other-losses](../land-compensation-act/lca-other-losses/SKILL.md) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/lca-rights-compensation",
+    "type": "routes_to",
+    "when": "토지나 물건의 보상과 별도로 광업권·어업권·양식업권 또는 물 등의 사용에 관한 권리에 대한 공익사업 손실보상을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 출발점을 파악한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 국토계획법 도시·군계획시설사업 | 도시계획도로·공원 등 시설사업, 장기미집행 시설 부지 매수청구 | [nlp-facility-project](../national-land-planning-act/nlp-facility-project/SKILL.md) (법 제88조 실시계획, 법 제96조 토지보상법 준용), [nlp-planning-facilities](../national-land-planning-act/nlp-planning-facilities/SKILL.md) (법 제47조 매수청구) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/nlp-facility-project",
+    "type": "routes_to",
+    "when": "국토계획법상 도시·군계획시설사업의 실시계획과 고시, 제95조의 수용·사용이나 제96조의 토지보상법 준용·재결신청 기간 특례가 쟁점일 때 읽으며 제47조의 장기미집행 매수청구와 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 출발점을 파악한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 국토계획법 도시·군계획시설사업 | 도시계획도로·공원 등 시설사업, 장기미집행 시설 부지 매수청구 | [nlp-facility-project](../national-land-planning-act/nlp-facility-project/SKILL.md) (법 제88조 실시계획, 법 제96조 토지보상법 준용), [nlp-planning-facilities](../national-land-planning-act/nlp-planning-facilities/SKILL.md) (법 제47조 매수청구) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/nlp-planning-facilities",
+    "type": "routes_to",
+    "when": "장기미집행 시설부지 매수청구가 쟁점일 때 제47조의 고시 후 10년 미집행, 지목이 대인 토지, 실시계획인가 등에 따른 제외 및 매수가격·절차의 준용 범위를 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 출발점을 파악한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 도시정비법 정비사업 | 재개발 수용, 현금청산, 손실보상 | [ura-implementation-measures](../urban-redevelopment-act/ura-implementation-measures/SKILL.md) (법 제62조·제63조·제65조), [ura-management-disposal-plan](../urban-redevelopment-act/ura-management-disposal-plan/SKILL.md) (영 제60조 분양신청을 하지 않은 자 등) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/ura-implementation-measures",
+    "type": "routes_to",
+    "when": "정비사업에서 임시거주시설 등 설치에 따른 손실보상이나 제63조가 허용하는 수용·사용과 제65조의 준용·특례를 확인할 때 읽으며 재건축의 수용은 제63조가 인용한 사업에 한정됨을 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 출발점을 파악한다",
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "quote": "| 도시정비법 정비사업 | 재개발 수용, 현금청산, 손실보상 | [ura-implementation-measures](../urban-redevelopment-act/ura-implementation-measures/SKILL.md) (법 제62조·제63조·제65조), [ura-management-disposal-plan](../urban-redevelopment-act/ura-management-disposal-plan/SKILL.md) (영 제60조 분양신청을 하지 않은 자 등) |"
+    },
+    "from": "skill/workflow-compensation-chain",
+    "status": "confirmed",
+    "to": "skill/ura-management-disposal-plan",
+    "type": "routes_to",
+    "when": "분양 미신청·철회·신청 불가 또는 분양대상 제외에 따른 손실보상 협의, 협의 불성립 후 수용재결 신청·매도청구소송의 해당 절차 또는 현금청산금 협의 방식을 확인할 때 읽는다."
   }
 ]

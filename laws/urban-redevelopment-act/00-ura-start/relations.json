@@ -1,0 +1,38 @@
+[
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-implementation-measures](../ura-implementation-measures/SKILL.md) | 정비사업 시행을 위한 조치 — 임시거주시설, 손실보상, 토지등 수용·사용(토지보상법 준용), 매도청구, 지상권 등 계약 해지 | 법 61–71조 · 영 53–58조 · 규칙 11조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-implementation-measures",
+    "type": "routes_to",
+    "when": "도시정비법상 임시거주시설·임시상가 관련 손실보상, 제63조의 수용·사용과 제65조의 특례 또는 제64조의 재건축 매도청구 중 해당 절차를 구분하여 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-implementation-plan](../ura-implementation-plan/SKILL.md) | 사업시행계획 — 사업시행계획인가, 계획서 작성, 임대주택 건설, 재건축사업 등의 용적률 완화 | 법 50–60조 · 영 46–52조 · 규칙 10조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-implementation-plan",
+    "type": "routes_to",
+    "when": "정비사업에서 사업시행계획의 작성·인가·변경·고시 자체를 확인할 때 읽으며 수용·사용의 의제나 관리처분 평가 기준은 각각의 근거 조문을 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-management-disposal-plan](../ura-management-disposal-plan/SKILL.md) | 관리처분계획 — 분양공고·신청, 관리처분계획 인가·기준, 주택 공급, 종전자산·종후자산 평가, 이전고시 전 조치 | 법 72–82조 · 영 59–73조 · 규칙 12–14조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-management-disposal-plan",
+    "type": "routes_to",
+    "when": "정비사업에서 분양신청·철회·제외에 따른 제73조의 조치 또는 제74조 관리처분계획과 종전·종후자산 산정 기준을 확인할 때 읽는다."
+  }
+]

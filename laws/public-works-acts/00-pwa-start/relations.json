@@ -1,0 +1,26 @@
+[
+  {
+    "evidence": {
+      "clause_id": "00-pwa-start — 공익사업 근거법 연결 조항(C층) 입구",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "  - 국토계획법의 연결 조항: [nlp-facility-project](../../national-land-planning-act/nlp-facility-project/SKILL.md)"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/nlp-facility-project",
+    "type": "routes_to",
+    "when": "해당 수용·사용이 국토계획법 제95조의 도시·군계획시설사업에 근거하여 제96조의 준용 범위나 실시계획 고시에 따른 의제·기간 특례를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "00-pwa-start — 공익사업 근거법 연결 조항(C층) 입구",
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "quote": "  - 도시정비법의 연결 조항: [ura-implementation-measures](../../urban-redevelopment-act/ura-implementation-measures/SKILL.md)"
+    },
+    "from": "skill/00-pwa-start",
+    "status": "confirmed",
+    "to": "skill/ura-implementation-measures",
+    "type": "routes_to",
+    "when": "도시정비법 제63조가 허용하는 정비사업의 수용·사용에서 제65조의 토지보상법 준용 범위, 사업시행계획인가 등의 고시에 따른 의제, 재결신청 기간 특례 또는 대통령령상 손실보상 특례를 확인할 때 읽는다."
+  }
+]
