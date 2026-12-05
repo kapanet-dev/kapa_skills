@@ -118,5 +118,65 @@
     "to": "skill/ura-cost-sharing",
     "type": "routes_to",
     "when": "정비사업비 부담이나 정비기반시설의 귀속, 도시정비법 제98조의 국공유재산 처분·임대 및 그 평가 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-general](../ura-general/SKILL.md) | 총칙 — 목적·정의(정비사업·정비기반시설·토지등소유자 등)·도시·주거환경정비 기본방침 | 법 1–3조 · 영 1–4조 · 규칙 1조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-general",
+    "type": "routes_to",
+    "when": "도시정비법의 목적·기본방침, 정비사업과 정비구역·토지등소유자·시설의 정의, 노후·불량건축물의 범위 또는 공공재개발·공공재건축을 정의하는 임대주택 비율·세대수 기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-management-consulting-business](../ura-management-consulting-business/SKILL.md) | 정비사업전문관리업 | 법 102–110조 · 영 81–87조 · 규칙 18–20조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-management-consulting-business",
+    "type": "routes_to",
+    "when": "정비사업전문관리업의 위탁·자문 업무·등록과 결격사유, 업무 제한·위탁자와의 관계, 등록취소·업무정지의 사유와 기준(법 제106조제1항, 시행령 제84조·별표 5), 처분 전에 체결한 계약 업무의 계속 수행(법 제106조제4항), 보고·조사·정보관리 또는 해당 협회의 설립·업무·감독을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-misc](../ura-misc/SKILL.md) | 보칙 — 토지등소유자 설명의무, 관련 자료 공개·보관, 권한 위임, 벌칙 적용 공무원 의제 등 | 법 122–134조 · 영 92–98조 · 규칙 22–23조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-misc",
+    "type": "routes_to",
+    "when": "정비사업에서 거래 설명의무, 시행방식 전환, 자료 공개·열람·보관·인계, 정비기금·노후주거지 개선, 권한 위임·권리의무 승계, 사업시행계획인가 후 관할 경찰서장·소방서장 통보와 주민 안전·범죄 및 화재 예방 조치의 요청(법 제130조), 부정행위 금지·감독, 인가취소 시 채권의 손해액 산입, 공무원 의제, 또는 고유식별정보 처리·규제 재검토(시행령 제97조·제98조)를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-penalties](../ura-penalties/SKILL.md) | 벌칙 — 벌칙·양벌규정·과태료 | 법 135–142조 · 영 99조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-penalties",
+    "type": "routes_to",
+    "when": "도시정비법 위반의 형벌·양벌규정·과태료 또는 금품·향응 수수 등 관련 자수 특례·신고포상금을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-supervision](../ura-supervision/SKILL.md) | 감독 — 자료 제출, 회계감사, 감독, 시정명령, 정비사업 지원기구 | 법 111–121조 · 영 87의2–91조 · 규칙 21–21의2조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-supervision",
+    "type": "routes_to",
+    "when": "도시정비법상 자료 제출·자금차입 신고·회계감사·감독, 시공자 선정 취소·과징금·입찰제한, 지원기구·교육·공공지원, 분쟁조정·협의체, 관리시스템·정보공개 또는 청문을 확인할 때 읽는다."
   }
 ]

@@ -142,5 +142,89 @@
     "to": "skill/nlp-land-transaction-permit",
     "type": "routes_to",
     "when": "국토계획법 구 제10장에 배정된 법·시행령 조문의 삭제 여부만 확인할 때 읽으며, 현행 토지거래허가 요건은 「부동산 거래신고 등에 관한 법률」 등 해당 법령과 적용 판본을 별도로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-basic-plan](../nlp-basic-plan/SKILL.md) | 도시·군기본계획 | 법 18–23조 · 영 14–17의2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-basic-plan",
+    "type": "routes_to",
+    "when": "도시·군기본계획의 수립 권한·대상·내용과 생활권계획 특례, 기초조사·공청회·의회 의견청취, 확정·승인, 확정·승인 후 관계 서류 송부와 공고·일반 열람(법 제22조제3항·제22조의2제4항, 시행령 제16조의4·제17조제3항), 또는 사후 정비를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-costs](../nlp-costs/SKILL.md) | 비용 — 계획·시설사업비 부담, 수익 지자체 분담, 보조·융자와 지구 지원 | 법 101–105의2조 · 영 104–107조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-costs",
+    "type": "routes_to",
+    "when": "광역도시계획·도시군계획 수립과 시설사업의 비용 부담, 시설사업 수익 지자체의 분담·협의와 불성립 시 결정, 기초조사·지형도면 작성비 보조(법 제104조제1항), 시설사업비 보조·융자(같은 조 제2항), 또는 취락지구·방재지구 지원을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-general](../nlp-general/SKILL.md) | 총칙 — 목적·정의·국토 이용 원칙·도시계획의 지위·용도지역 구분 등 | 법 1–9조 · 영 1–6조 · 규칙 1–2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-general",
+    "type": "routes_to",
+    "when": "국토계획법상 계획·시설·용도지역의 정의와 구분, 이용·관리 원칙과 생활인프라 수준 평가, 국가·광역·도시군계획의 위계 또는 타법에 따른 구역 지정과 도시군관리계획 변경 의제의 조정을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-metropolitan-plan](../nlp-metropolitan-plan/SKILL.md) | 광역도시계획 | 법 10–17의2조 · 영 7–13의2조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-metropolitan-plan",
+    "type": "routes_to",
+    "when": "둘 이상의 지방자치단체에 걸친 광역계획권 지정, 광역도시계획의 수립·기초조사·공청회·의견청취·승인, 직접 수립·변경 또는 승인 후 관계 서류 송부와 공고·30일 이상 일반 열람(법 제16조제4항·제6항, 시행령 제13조제3항), 또는 조정·협의회 운영을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-misc](../nlp-misc/SKILL.md) | 보칙 — 시범도시, 보고·검사, 청문, 권한 위임·위탁, 도시계획 정보 | 법 127–139조 · 영 126–133의2조 · 규칙 31–35조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-misc",
+    "type": "routes_to",
+    "when": "국토계획법상 시범도시의 지정·지원 또는 시범도시사업계획의 수립·시행·평가·조정(시행령 제128조·제130조), 국토이용정보 활용과 전문기관 자문, 타인 토지 조사 출입·일시사용과 손실보상, 위반자 처분·행정심판·청문·보고검사, 권리의무 승계와 감독·권한 위임위탁, 또는 개발행위허가 기준과 개발밀도 강화범위 등의 규제 재검토(시행령 제133조의2)를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-penalties](../nlp-penalties/SKILL.md) | 벌칙 — 벌칙·양벌규정·과태료 | 법 140–144조 · 영 134조 · 규칙 36–37조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-penalties",
+    "type": "routes_to",
+    "when": "국토계획법상 무허가 개발·건축제한 위반·조치명령 불이행·기반시설설치비용 면탈 등의 형벌이나 양벌규정, 무허가 공동구 점용·사용이나 타인 토지 무허가·무동의 출입 등 법 제144조의 과태료 대상·부과·징수, 또는 법 제144조제2항제2호에 관한 규칙 제36조의 고발·처분실적 보고를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "quote": "| [nlp-planning-committee](../nlp-planning-committee/SKILL.md) | 도시계획위원회 — 중앙·지방 도시계획위원회, 분과위원회, 전문위원 | 법 106–116조 · 영 108–115조 · 규칙 18–30조 |"
+    },
+    "from": "skill/00-nlp-start",
+    "status": "confirmed",
+    "to": "skill/nlp-planning-committee",
+    "type": "routes_to",
+    "when": "중앙·지방도시계획위원회의 업무·구성·운영, 분과위 심의·의결정족수, 위원의 제척·회피와 회의록 공개, 전문위원과 도시·군계획상임기획단, 또는 위원·전문위원의 벌칙 적용 시 공무원 의제(법 제113조의4)와 위원 등의 수당·여비(법 제115조)를 확인할 때 읽는다."
   }
 ]

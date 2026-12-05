@@ -33,6 +33,11 @@ SEMANTIC = {'routes_to', 'delegates_to', 'applies_by_analogy', 'overrides', 'sam
 RULE = {'article', 'standard'}
 LEGAL = {'law', 'article', 'annex'}
 NAV = {'skill', 'document'}
+# The facets introduction identifies its owning workflow; it is not a return route.
+ROUTE_BACKREFERENCES = {
+    ('document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md',
+     'skill/workflow-appraisal'),
+}
 SIGNATURES = {
     'owned_by': (RULE, {'skill'}), 'cites': ({'skill'}, {'skill'}), 'cited_by': ({'skill'}, {'skill'}),
     'coverage_tier': ({'skill'}, {'tier'}), 'renumbered_to': ({'old_article', 'old_annex'}, {'article', 'annex'}),
@@ -358,7 +363,7 @@ class Registry:
                 section = heading[1]
             for href in links(line):
                 dst = self.paths.get(relative(path, href))
-                if dst and dst != node:
+                if dst and dst != node and (node, dst) not in ROUTE_BACKREFERENCES:
                     yield section, line, dst
 
     def sidecars(self):
