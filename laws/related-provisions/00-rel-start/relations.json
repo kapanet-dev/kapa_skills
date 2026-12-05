@@ -1,0 +1,62 @@
+[
+  {
+    "evidence": {
+      "clause_id": "인용 문맥표",
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "quote": "| 「건축법 시행령」 | 제119조 | 실무기준 [610-2.3] | [rel-building-housing](../rel-building-housing/SKILL.md) |"
+    },
+    "from": "skill/00-rel-start",
+    "status": "confirmed",
+    "to": "skill/rel-building-housing",
+    "type": "routes_to",
+    "when": "건축법 시행령 제119조의 면적 산정 등 인용 문맥표에서 이 스킬로 연결한 건축·주택 관련 조문이 해당 감정평가에 필요한 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "인용 문맥표",
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "quote": "| 「광업법 시행규칙」 | 제19조 | 실무기준 [830-2] | [rel-fishery-mining](../rel-fishery-mining/SKILL.md) |"
+    },
+    "from": "skill/00-rel-start",
+    "status": "confirmed",
+    "to": "skill/rel-fishery-mining",
+    "type": "routes_to",
+    "when": "광업법 시행규칙 제19조의 손실 산정 등 인용 문맥표에서 이 스킬로 연결한 광업·어업 관련 조문·별표를 확인할 때 읽으며 구 번호가 인용되면 수록 판본과 대조한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "인용 문맥표",
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "quote": "| 「농어업경영체 육성 및 지원에 관한 법률」 | 제4조 | 토지보상법 규칙 제48조 | [rel-forest-farm-salt](../rel-forest-farm-salt/SKILL.md) |"
+    },
+    "from": "skill/00-rel-start",
+    "status": "confirmed",
+    "to": "skill/rel-forest-farm-salt",
+    "type": "routes_to",
+    "when": "농어업경영체법 제4조의 경영정보 등록 등 인용 문맥표에서 이 스킬로 연결한 산림·농지·염전 관련 조문이 해당 평가나 보상에 필요한 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "인용 문맥표",
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "quote": "| 「선박법」 | 제1조의2 | 실무기준 [640-3.1] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |"
+    },
+    "from": "skill/00-rel-start",
+    "status": "confirmed",
+    "to": "skill/rel-movables-securities-accounting",
+    "type": "routes_to",
+    "when": "선박법 제1조의2의 선박 정의 등 인용 문맥표에서 이 스킬로 연결한 동산·권리·증권·회계 관련 조문이 해당 평가에 필요한 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "인용 문맥표",
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "quote": "| 「민법」 | 제219조 | 실무기준 [610-1.7.12] | [rel-tax-statistics-misc](../rel-tax-statistics-misc/SKILL.md) |"
+    },
+    "from": "skill/00-rel-start",
+    "status": "confirmed",
+    "to": "skill/rel-tax-statistics-misc",
+    "type": "routes_to",
+    "when": "민법 제219조의 주위토지통행권 등 인용 문맥표에서 이 스킬로 연결한 민법·세무·통계 등 관련 조문이 해당 감정평가나 보상에 필요한 때 읽는다."
+  }
+]

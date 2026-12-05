@@ -44111,9 +44111,10 @@
    "quote": "| 건물 (단독 평가), 증축·미등재·녹색건축물 등 특수한 건물 | [asset-building](../../assets/real-estate/asset-building/SKILL.md) | [610-2] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-building",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "건물을 독립적으로 평가하거나 복합부동산의 건물 부분 또는 공장에 속한 건물에 대한 건물 평가기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44122,9 +44123,10 @@
    "quote": "| 아파트·오피스텔·상가 호실 등 집합건물 구분소유 부동산, 대지권 없는 구분건물 | [asset-condominium](../../assets/real-estate/asset-condominium/SKILL.md) | [610-3.1] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-condominium",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "집합건물의 전유·공유부분 및 대지사용권을 구분소유 부동산으로 평가하거나 대지사용권이 없는 구분건물의 처리 기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44155,9 +44157,10 @@
    "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-factory-foundation",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "공장재단·공장 전체를 평가할 때 구성 물건 가액의 합산 원칙과 계속적 수익이 예상되는 경우 등의 일괄평가 요건을 확인한다."
  },
  {
   "evidence": {
@@ -44189,9 +44192,10 @@
    "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-goodwill",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "초과수익 능력인 영업권 자체를 평가하거나 공장 평가에서 영업권이 무형자산에 포함되어 [650-3]을 준용할 때 읽는다."
  },
  {
   "evidence": {
@@ -44200,9 +44204,10 @@
    "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-intellectual-property",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "특허권·저작권 등 지식재산권 자체를 평가하거나 공장 평가에서 지식재산권을 무형자산으로 평가하여 [650-4]를 준용할 때 읽는다."
  },
  {
   "evidence": {
@@ -44235,9 +44240,10 @@
    "quote": "| 토지+건물 복합부동산 (개별 원칙, 일체 거래 시 일괄) | [asset-land-building-composite](../../assets/real-estate/asset-land-building-composite/SKILL.md) + [asset-land](../../assets/real-estate/asset-land/SKILL.md) + [asset-building](../../assets/real-estate/asset-building/SKILL.md) | [610-3.2] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-land-building-composite",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "토지와 건물이 결합된 복합부동산 평가에서 개별평가 원칙과 일체 거래에 따른 일괄평가의 요건을 구분할 때 읽는다."
  },
  {
   "evidence": {
@@ -44246,9 +44252,10 @@
    "quote": "| 공장재단·공장 (개별 물건 합산 원칙, 계속적 수익 예상 시 일괄) | [asset-factory-foundation](../../assets/industrial/asset-factory-foundation/SKILL.md) + 준용 대상 [asset-land](../../assets/real-estate/asset-land/SKILL.md)·[asset-building](../../assets/real-estate/asset-building/SKILL.md)·[asset-machinery](../../assets/industrial/asset-machinery/SKILL.md)·[asset-goodwill](../../assets/intangibles/asset-goodwill/SKILL.md)·[asset-intellectual-property](../../assets/intangibles/asset-intellectual-property/SKILL.md) | [620-1] ([620-1.3.2]–[620-1.3.6]) |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-machinery",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "기계기구류나 과잉유휴시설을 평가하거나 공장 평가에서 이들 구성 물건의 평가방법을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -44315,9 +44322,10 @@
    "quote": "| 위에 없는 물건·권리 | [asset-other](../../assets/asset-other/SKILL.md) — 비슷한 물건이나 권리 등의 경우에 준하여 평가 | [670-5] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-other",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "관계법규를 먼저 확인한 뒤 실무기준이 규정하지 않은 물건·권리의 감정평가에서 유사 물건·권리의 기준을 찾을 때 읽는다."
  },
  {
   "evidence": {
@@ -44371,9 +44379,10 @@
    "quote": "| 공사중단 건축물등 | [asset-suspended-construction](../../assets/real-estate/asset-suspended-construction/SKILL.md) | [610-7] |"
   },
   "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-suspended-construction",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "착공신고 또는 공사착수 후 공사중단이 확인된 건축물이나 관련 대지·정착물·권리를 감정평가할 때 읽는다."
  },
  {
   "evidence": {
@@ -44636,9 +44645,10 @@
    "quote": "| [apa-rule-report-advisory](../apa-rule-report-advisory/SKILL.md) | 감정평가에 관한 규칙 — 감정평가서 작성·전자문서 발급, 조언·정보 제공, 그 밖의 감정평가 기준, 규제의 재검토 | 평가규칙 13–13의2, 27–29조 |"
   },
   "from": "skill/00-apa-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/apa-rule-report-advisory",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "감정평가에 관한 규칙상 평가서의 필수 기재사항과 전자문서 발급 또는 토지등 이용·개발 조언과 정보 제공의 근거를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45245,9 +45255,10 @@
    "quote": "| [pda-committee-misc](../pda-committee-misc/SKILL.md) | 부동산가격공시위원회와 보칙 — 중앙·시군구 위원회, 공시보고서, 적정가격 반영 계획, 공시가격정보체계, 회의록 공개, 업무위탁, 수수료, 공무원 의제 | 법 24–30조 · 영 71–77조 · 규칙 32조 |"
   },
   "from": "skill/00-pda-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pda-committee-misc",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "중앙 또는 시·군·구 부동산가격공시위원회의 심의 사항, 공시보고서·가격정보 공개나 공시 업무위탁을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45256,9 +45267,10 @@
    "quote": "| [pda-general](../pda-general/SKILL.md) | 총칙 — 목적·정의(주택·공동주택·단독주택·비주거용 부동산·적정가격) | 법 1–2조 · 영 1조 · 규칙 1조 |"
   },
   "from": "skill/00-pda-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/pda-general",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "부동산공시법의 적용에서 주택·공동주택·단독주택·비주거용 부동산이나 적정가격의 법정 정의를 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45523,9 +45535,10 @@
    "quote": "| 「건축법 시행령」 | 제119조 | 실무기준 [610-2.3] | [rel-building-housing](../rel-building-housing/SKILL.md) |"
   },
   "from": "skill/00-rel-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/rel-building-housing",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "건축법 시행령 제119조의 면적 산정 등 인용 문맥표에서 이 스킬로 연결한 건축·주택 관련 조문이 해당 감정평가에 필요한 때 읽는다."
  },
  {
   "evidence": {
@@ -45534,9 +45547,10 @@
    "quote": "| 「광업법 시행규칙」 | 제19조 | 실무기준 [830-2] | [rel-fishery-mining](../rel-fishery-mining/SKILL.md) |"
   },
   "from": "skill/00-rel-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/rel-fishery-mining",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "광업법 시행규칙 제19조의 손실 산정 등 인용 문맥표에서 이 스킬로 연결한 광업·어업 관련 조문·별표를 확인할 때 읽으며 구 번호가 인용되면 수록 판본과 대조한다."
  },
  {
   "evidence": {
@@ -45545,9 +45559,10 @@
    "quote": "| 「농어업경영체 육성 및 지원에 관한 법률」 | 제4조 | 토지보상법 규칙 제48조 | [rel-forest-farm-salt](../rel-forest-farm-salt/SKILL.md) |"
   },
   "from": "skill/00-rel-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/rel-forest-farm-salt",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "농어업경영체법 제4조의 경영정보 등록 등 인용 문맥표에서 이 스킬로 연결한 산림·농지·염전 관련 조문이 해당 평가나 보상에 필요한 때 읽는다."
  },
  {
   "evidence": {
@@ -45556,9 +45571,10 @@
    "quote": "| 「선박법」 | 제1조의2 | 실무기준 [640-3.1] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |"
   },
   "from": "skill/00-rel-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/rel-movables-securities-accounting",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "선박법 제1조의2의 선박 정의 등 인용 문맥표에서 이 스킬로 연결한 동산·권리·증권·회계 관련 조문이 해당 평가에 필요한 때 읽는다."
  },
  {
   "evidence": {
@@ -45567,9 +45583,10 @@
    "quote": "| 「민법」 | 제219조 | 실무기준 [610-1.7.12] | [rel-tax-statistics-misc](../rel-tax-statistics-misc/SKILL.md) |"
   },
   "from": "skill/00-rel-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/rel-tax-statistics-misc",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "민법 제219조의 주위토지통행권 등 인용 문맥표에서 이 스킬로 연결한 민법·세무·통계 등 관련 조문이 해당 감정평가나 보상에 필요한 때 읽는다."
  },
  {
   "evidence": {
@@ -45614,9 +45631,10 @@
    "quote": "| [ura-cost-sharing](../ura-cost-sharing/SKILL.md) | 비용의 부담 등 — 비용부담 원칙, 정비기반시설 관리자 부담, 보조·융자, 국공유재산 처분·임대 | 법 92–101조 · 영 77–80조 · 규칙 16–17조 |"
   },
   "from": "skill/00-ura-start",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/ura-cost-sharing",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "정비사업비 부담이나 정비기반시설의 귀속, 도시정비법 제98조의 국공유재산 처분·임대 및 그 평가 기준을 확인할 때 읽는다."
  },
  {
   "evidence": {
@@ -45807,9 +45825,10 @@
    "quote": "  - 물건: [670-5] — 비슷한 물건·권리에 준하여 평가한다 ([asset-other](../../assets/asset-other/SKILL.md))."
   },
   "from": "skill/workflow-appraisal",
-  "status": "candidate",
+  "status": "confirmed",
   "to": "skill/asset-other",
-  "type": "routes_to"
+  "type": "routes_to",
+  "when": "관계법규·실무기준에 별도 물건 규정이 없는 대상의 감정평가에서 비슷한 물건이나 권리의 기준을 찾아 준하여 평가할 때 읽으며 보상 항목에 별도 절이 없다는 이유로 이 경로를 적용하지 않는다."
  },
  {
   "evidence": {

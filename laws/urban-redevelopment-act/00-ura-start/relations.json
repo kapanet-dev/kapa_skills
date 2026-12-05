@@ -106,5 +106,17 @@
     "to": "skill/ura-public-redevelopment",
     "type": "routes_to",
     "when": "공공재개발 예정구역 및 정비구역의 지정·해제, 공공재개발·공공재건축에 대한 용적률·주택 공급 등의 특례를 확인할 때 읽으며 공공시행자 지정 일반과 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "quote": "| [ura-cost-sharing](../ura-cost-sharing/SKILL.md) | 비용의 부담 등 — 비용부담 원칙, 정비기반시설 관리자 부담, 보조·융자, 국공유재산 처분·임대 | 법 92–101조 · 영 77–80조 · 규칙 16–17조 |"
+    },
+    "from": "skill/00-ura-start",
+    "status": "confirmed",
+    "to": "skill/ura-cost-sharing",
+    "type": "routes_to",
+    "when": "정비사업비 부담이나 정비기반시설의 귀속, 도시정비법 제98조의 국공유재산 처분·임대 및 그 평가 기준을 확인할 때 읽는다."
   }
 ]

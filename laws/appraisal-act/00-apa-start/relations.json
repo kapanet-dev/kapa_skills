@@ -46,5 +46,17 @@
     "to": "skill/apa-rule-methods-by-object",
     "type": "routes_to",
     "when": "감정평가에 관한 규칙에서 대상물건별 주된 평가방법을 결정할 때 읽으며, 토지는 감정평가법 제3조의 본문·단서에 따라 공시지가기준법과 거래사례비교법을 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-rule-report-advisory](../apa-rule-report-advisory/SKILL.md) | 감정평가에 관한 규칙 — 감정평가서 작성·전자문서 발급, 조언·정보 제공, 그 밖의 감정평가 기준, 규제의 재검토 | 평가규칙 13–13의2, 27–29조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-rule-report-advisory",
+    "type": "routes_to",
+    "when": "감정평가에 관한 규칙상 평가서의 필수 기재사항과 전자문서 발급 또는 토지등 이용·개발 조언과 정보 제공의 근거를 확인할 때 읽는다."
   }
 ]
