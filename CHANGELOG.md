@@ -10,6 +10,8 @@
 
 ## [Unreleased]
 
+- 활성 GitHub 링크, 스킬 주소, Pages 및 공용 워크플로 참조를 `kapanet` 조직으로 이전했다.
+
 - 라이선스 GPL-3.0-only → AGPL-3.0-only (2026-12-06)
 
 - MkDocs Material 사이트, 원본을 보존하는 임시 문서 생성기·색인·관련 링크, 전 페이지 면책 공지와 Pages 배포/PR 빌드 및 회귀 테스트를 추가했다.
@@ -279,5 +281,5 @@
   - NOTICE: GPL-3.0-only, 원문은 「저작권법」 제7조 비보호 저작물
   - `docs/ROUTING.md`: 진입 방식 비교, 폴더 구조 근거, 독립 에이전트 검토 결과
 
-[Unreleased]: https://github.com/pacappkor/kapa_skills/compare/v0.0.0...HEAD
+[Unreleased]: https://github.com/kapanet/kapa_skills/compare/v0.0.0...HEAD
 [v0.0.0]: https://github.com/pacappkor/kapa_skills/releases/tag/v0.0.0

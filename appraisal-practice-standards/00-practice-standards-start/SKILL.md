@@ -67,7 +67,7 @@ overlays/      overlay-*       특칙 — 기반 규정 위에 덮어쓰는 목�
 ## 4. 주소
 
 - @skills:
-  - 입구: `@skills:gh:pacappkor/kapa_skills/appraisal-practice-standards/00-practice-standards-start`
+  - 입구: `@skills:gh:kapanet/kapa_skills/appraisal-practice-standards/00-practice-standards-start`
   - 층별 메뉴: `…/workflows`, `…/foundations`, `…/assets/real-estate`, `…/overlays/compensation` 등
 - 상주시킨다면 이 입구 한 줄만 auto-trigger 에 둔다. 나머지는 경로로 그때그때 읽는다.
 - @skills 클라이언트가 없으면 파일을 직접 읽으면 된다. 같은 경로를 그대로 쓴다.

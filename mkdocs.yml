@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 site_name: kapa_skills
 site_description: 감정평가 스킬·관계법령·실무기준 탐색
-site_url: https://pacappkor.github.io/kapa_skills/
-repo_url: https://github.com/pacappkor/kapa_skills
-repo_name: pacappkor/kapa_skills
+site_url: https://kapanet.github.io/kapa_skills/
+repo_url: https://github.com/kapanet/kapa_skills
+repo_name: kapanet/kapa_skills
 edit_uri: edit/main/
 hooks:
   - tools/site_hooks.py

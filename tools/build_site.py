@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from markdown_prose import prose_parts
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = 'https://github.com/pacappkor/kapa_skills'
+REPO = 'https://github.com/kapanet/kapa_skills'
 HEADER = '<!-- SPDX-License-Identifier: AGPL-3.0-only -->\n\n'
 INLINE = re.compile(r'(!?\[[^\]\n]*\]\()(?P<url><[^>]+>|[^\s)]+)(?P<tail>[^\n)]*\))')
 REFERENCE = re.compile(r'(?m)^( {0,3}\[[^\]\n]+\]:\s*)(?P<url><[^>]+>|\S+)')
