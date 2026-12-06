@@ -6,7 +6,7 @@
 
 원본 Markdown은 기존 위치에만 보관한다. `tools/build_site.py`는 Git 추적 Markdown과
 출처 이미지를 `.site-src/`에 준비한다. 메타데이터 검증에는 `requirements-docs.txt`에
-고정된 PyYAML이 필요하다.
+고정된 MkDocs와 PyYAML이 필요하다.
 추적하지 않은 파일은 게시하지 않는다. 비 Markdown 자료·코드 링크는 GitHub의 원본으로
 연결한다. 자격 증명이나 저장소 밖의 파일을 읽지 않는다.
 
