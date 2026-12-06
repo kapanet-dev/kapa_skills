@@ -7,6 +7,8 @@ description: kapa_skills 저장소의 입구. 감정평가 실무기준 컬렉�
 
 감정평가 업무용 스킬 저장소다. 두 갈래로 나뉘고, 어느 쪽에서 출발해도 서로 이어진다.
 
+브라우저에서 업무별 첫 스킬과 원문부터 찾으려면 [실무자 시작 안내](../docs/PRACTITIONER.md)를 참고한다.
+
 | 시작점 | 내용 | 이럴 때 |
 |---|---|---|
 | [00-practice-standards-start](../appraisal-practice-standards/00-practice-standards-start/SKILL.md) | 「감정평가 실무기준」(국토교통부고시) 전 조항. 작업 절차(평가 수행·조항 찾기·평가서 검토·수임 판단) 포함 | 감정평가 의뢰를 처리하거나 평가 기준을 찾을 때. **대부분의 감정평가 업무는 여기서 시작한다** |
