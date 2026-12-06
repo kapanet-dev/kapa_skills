@@ -30,14 +30,14 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(result, text)
                     self.assertEqual(get_data(result), expected)
         for value in ['영: 토지 보상', '[별표 1] 기준']:
-            text = '---\ndescription: ' + value + '\n---\n본문\n'
+            text = '---\nname: demo\ndescription: ' + value + '\n---\n본문\n'
             result = site.normalize_front_matter(text, 'test.md')
-            self.assertEqual(get_data(result), ('본문\n', {'description': value}))
+            self.assertEqual(get_data(result), ('본문\n', {'name': 'demo', 'description': value}))
         text = '---\ndescription: first\n  second\n# comment\nannex: [별표 1] 기준\n---\nBody\n'
         result = site.normalize_front_matter(text, 'test.md')
         self.assertEqual(get_data(result), ('Body\n', {'description': 'first second', 'annex': '[별표 1] 기준'}))
         with self.assertRaisesRegex(ValueError, 'bad.md'):
-            site.normalize_front_matter('---\nother: [invalid\n  more\n---\n본문', 'bad.md')
+            site.normalize_front_matter('---\nname: bad\nother: [invalid\n  more\n---\n본문', 'bad.md')
 
     def test_thematic_break_is_body(self):
         text = '--- \t\n\n# Guide\n'
@@ -46,6 +46,9 @@ class SiteTests(unittest.TestCase):
         # A leading rule followed by a Setext heading is body text for MkDocs, not broken metadata.
         setext = '---\n\nRevision history\n---\n\nFirst edition.\n'
         self.assertEqual(site.normalize_front_matter(setext, 'history.md'), setext)
+        for heading in ['---\n\nAnnex: [1] Valuation criteria\n---\n\nFirst edition.\n',
+                        '---\nAnnex: [1] Valuation criteria\n---\n\nFirst edition.\n']:
+            self.assertEqual(site.normalize_front_matter(heading, 'annex.md'), heading)
 
     def test_repair_quotes_only_invalid_values(self):
         text = '---\ntitle: [Annex 1] Criteria\nedit_uri: null\npdf_flseq: 144249475\n---\nBody\n'
@@ -180,7 +183,7 @@ class SiteTests(unittest.TestCase):
                 p = root / name
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(text, encoding='utf-8')
-            files['NOTICE.md'] = '--- \ndescription: 영: 토지\n...  \n본문\n'
+            files['NOTICE.md'] = '--- \ntitle: 공지\ndescription: 영: 토지\n...  \n본문\n'
             (root / 'NOTICE.md').write_text(files['NOTICE.md'], encoding='utf-8')
             tracked = {Path(p) for p in files}
             with patch.object(site, 'tracked_files', return_value=tracked), contextlib.redirect_stdout(io.StringIO()):
@@ -194,7 +197,7 @@ class SiteTests(unittest.TestCase):
             staged = root / '.site-src'
             self.assertIn('관련 스킬', (staged / '00-kapa-start/SKILL.md').read_text(encoding='utf-8'))
             notice = (staged / 'NOTICE.md').read_text(encoding='utf-8')
-            self.assertEqual(get_data(notice), ('본문\n', {'description': '영: 토지'}))
+            self.assertEqual(get_data(notice), ('본문\n', {'title': '공지', 'description': '영: 토지'}))
             self.assertIn('edit_uri: README.md', (staged / 'overview.md').read_text(encoding='utf-8'))
             index = (staged / 'index.md').read_text(encoding='utf-8')
             self.assertIn('<!-- SPDX-License-Identifier: AGPL-3.0-only -->', index)
