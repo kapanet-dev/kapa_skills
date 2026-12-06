@@ -45,6 +45,8 @@ class RegistryTests(unittest.TestCase):
         route = R.record('routes_to', R.ENTRY, 'skill/workflow-do', self.entry, '입구',
                          '- [절차](../workflows/workflow-do/SKILL.md)', 'confirmed')
         route['when'] = '사례가 해당할 때'
+        route['route_basis'] = dict(path=self.proc, clause_id='절차', quote='이 사례의 처리 순서를 확인한다.')
+        self.write(self.proc, '# 절차\n\n이 사례의 처리 순서를 확인한다.\n- [내용](../../content/goal/SKILL.md)\n')
         self.data('00-kapa-start/relations.json', [route])
         registry = R.Registry(self.root)
         edges, orphans, dead = registry.build()
@@ -115,6 +117,114 @@ class RegistryTests(unittest.TestCase):
             registry.build()
             self.assertTrue(any('under a real heading' in e for e in registry.errors))
 
+    def test_route_basis_required_only_for_confirmed_routes_without_original(self):
+        edge = R.record('routes_to', R.ENTRY, 'skill/workflow-do', self.entry, '입구',
+                        '[절차](../workflows/workflow-do/SKILL.md)', 'confirmed')
+        edge['when'] = '사례가 해당할 때'
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertIn('requires route_basis', registry.errors[0])
+        edge['route_basis'] = dict(path=self.proc, clause_id='절차', quote='사용 범위')
+        self.write('workflows/workflow-do/source.md', '# 원문\n')
+        for inappropriate in (edge, dict(edge, status='candidate'),
+                              dict(self.same_rule(), route_basis=edge['route_basis'])):
+            with self.subTest(inappropriate=inappropriate):
+                registry = R.Registry(self.root)
+                registry.lint(inappropriate)
+                self.assertTrue(any('route_basis allowed only' in error for error in registry.errors))
+        edge.pop('route_basis')
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertEqual(registry.errors, [])
+
+    def test_destination_basis_must_be_owned_unique_and_in_prose(self):
+        edge = R.record('routes_to', R.ENTRY, 'skill/workflow-do', self.entry, '입구',
+                        '[절차](../workflows/workflow-do/SKILL.md)', 'confirmed')
+        quote = '이 사례에서 절차를 확인한다.'
+        edge['when'] = '사례가 해당할 때'
+        edge['route_basis'] = dict(path=self.proc, clause_id='언제 읽나', quote=quote)
+        for body in (f'---\nname: x\n## 언제 읽나\n{quote}\n---\n',
+                     f'## 언제 읽나\n## 다른 절\n{quote}',
+                     f'## 언제 읽나\n### 하위 절\n{quote}',
+                     f'## 언제 읽나\n{quote}\n## 언제 읽나 ##\n다른 설명',
+                     f'## 언제 읽나\n<!-- BEGIN GENERATED:topics -->\n{quote}\n<!-- END GENERATED:topics -->',
+                     f'## 언제 읽나\n<!--\n{quote}\n-->',
+                     f'## 언제 읽나\n```text\n{quote}\n```',
+                     f'## 언제 읽나\n- ~~~text\n  {quote}\n  ~~~',
+                     f'## 언제 읽나\n    {quote}',
+                     f'## 언제 읽나\n예: `{quote}`',
+                     f'## 언제 읽나\n<pre>\n{quote}\n</pre>',
+                     f'## 언제 읽나\n### {quote}'):
+            with self.subTest(body=body):
+                self.write(self.proc, body)
+                registry = R.Registry(self.root)
+                registry.lint(edge)
+                self.assertIn('unique heading', registry.errors[0])
+        self.write(self.proc, f'# 절차\n\n{quote}\n## 다른 절\n다른 설명')
+        edge['route_basis']['clause_id'] = '절차'
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertEqual(registry.errors, [])
+        for reference, allowed in (('workflow-do', True), ('workflows/workflow-appraisal/facets.md', True),
+                                   ('facets.md', False), (' workflow-do ', False), ('grep -rn x', False)):
+            with self.subTest(reference=reference):
+                self.write('workflows/workflow-appraisal/SKILL.md', '# 소유 절차\n')
+                self.write('workflows/workflow-appraisal/facets.md', '# 분류표\n')
+                mixed = f'사용 방법은 `{reference}`를 참조한다.'
+                self.write(self.proc, f'# 절차\n{mixed}\n')
+                registry = R.Registry(self.root)
+                amended = dict(edge, route_basis=dict(edge['route_basis'], quote=mixed))
+                registry.lint(amended)
+                if allowed:
+                    self.assertEqual(registry.errors, [])
+                else:
+                    self.assertIn('exact registered skill name or document path', registry.errors[0])
+        for path in (self.entry, 'https://example.invalid/SKILL.md', 'C:/outside/SKILL.md',
+                     f'../{self.proc}', f'./{self.proc}', 'workflows/workflow-do/source.md'):
+            with self.subTest(path=path):
+                registry = R.Registry(self.root)
+                registry.lint(dict(edge, route_basis=dict(edge['route_basis'], path=path)))
+                self.assertIn('expected registered destination basis path', registry.errors[0])
+
+    def test_lookup_basis_must_be_independent_and_link_its_own_table(self):
+        path = 'workflows/workflow-appraisal/SKILL.md'
+        table = 'workflows/workflow-appraisal/facets.md'
+        dst = f'document/{table}'
+        link = f'[조회](../{table})'
+        self.write(self.entry, f'# 입구\nF1–F3을 찾을 때 {link}\n')
+        self.write(table, '# 분류표\nF1–F3만 검색한다.\n')
+        good = 'F1–F3 값으로 [표](facets.md)를 찾는다.'
+        edge = R.record('routes_to', R.ENTRY, dst, self.entry, '입구', link, 'confirmed')
+        edge['when'] = 'F1–F3 값을 찾을 때'
+        for line, quote, error in (
+            (good, good, None),
+            (good, 'F1–F3 값으로', 'link to the registered lookup table'),
+            ('F1–F3 값으로 [표](terms.md)를 찾는다.', '[표](terms.md)', 'link to the registered lookup table'),
+            ('F1–F3 값으로 `[표](facets.md)`라는 예시를 쓴다.', '[표](facets.md)', 'unique heading'),
+            ('F1–F3에서 \\[표](facets.md)라고 쓴다.', '[표](facets.md)라고 쓴다.', 'link to the registered lookup table'),
+            (r'\[표](facets.md)라고 쓴다. 실제로는 [표](facets.md) 참조.', '[표](facets.md)라고 쓴다.',
+             'link to the registered lookup table'),
+        ):
+            with self.subTest(line=line, quote=quote):
+                self.write(path, f'# 절차\n{line}\n')
+                registry = R.Registry(self.root)
+                edge['route_basis'] = dict(path=path, clause_id='절차', quote=quote)
+                registry.lint(edge)
+                if error:
+                    self.assertIn(error, registry.errors[0])
+                else:
+                    self.assertEqual(registry.errors, [])
+        self.write(path, f'# 절차\n{good}\n')
+        edge.update(R.record('routes_to', 'skill/workflow-appraisal', dst, path, '절차', good, 'confirmed'))
+        edge['route_basis'] = dict(path=path, clause_id='절차', quote=good)
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertIn('different documents', registry.errors[0])
+        edge['route_basis'] = dict(path=table, clause_id='분류표', quote='F1–F3만 검색한다.')
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertIn('expected registered destination basis path', registry.errors[0])
+
     def test_confirmed_route_quote_names_its_destination_not_a_neighbor(self):
         folder = 'workflows/workflow-appraisal'
         source = f'{folder}/facets.md'
@@ -125,6 +235,7 @@ class RegistryTests(unittest.TestCase):
         self.write(source, f'# 조회표\n## 물건\n{row}\n')
         for name in ('asset-vehicle', 'asset-aircraft'):
             self.write(f'content/{name}/SKILL.md', f'# {name}\n')
+        self.write('content/asset-aircraft/source.md', '# 원문\n')
         for quote, valid in [(first, False), ('물건', False), (second, True), (row, True)]:
             with self.subTest(quote=quote):
                 registry = R.Registry(self.root)
@@ -236,6 +347,55 @@ class RegistryTests(unittest.TestCase):
         for tail in ('\n\n현행 별표 10 참고.', '\n(현행 별표 100 참고.)'):
             self.assertEqual(sum(len(list(R.stale_mentions(p, stale))) for p in R.paragraphs(mention + tail)), 1)
         self.assertEqual(list(R.stale_mentions(mention + '\n(현행 별표 10 참고.)', stale)), [])
+
+
+class RouteBoundaryRegressionTests(unittest.TestCase):
+    def test_real_lookup_example_line_cannot_be_destination_basis(self):
+        registry = R.Registry(R.ROOT)
+        dst = 'skill/lookup-clause'
+        path = registry.skills[dst]
+        line = next(line for line in registry.text(path).splitlines()
+                    if line.lstrip().startswith('- 예: `grep -rn'))
+        basis = dict(path=path, clause_id='절차', quote=line)
+        with self.assertRaisesRegex(ValueError, 'body text under a unique heading'):
+            registry.check_route_basis(basis, path, registry.skills[R.ENTRY], dst)
+        basis['quote'] = line.split('예: ', 1)[1]
+        with self.assertRaisesRegex(ValueError, 'body text under a unique heading'):
+            registry.check_route_basis(basis, path, registry.skills[R.ENTRY], dst)
+
+    def test_eight_reference_cases_preserve_reviewed_guards(self):
+        # Guard text is not executable. Pin the reviewed condition/status so that the
+        # listed counterexamples require a deliberate review, not a new lint heuristic.
+        registry = R.Registry(R.ROOT)
+        table = {Path(path).name: node for node, path in registry.navigation.items()
+                 if node.startswith('document/')}
+        edges = {(e['from'], e['to']): e for e in registry.build()[0] if e['type'] == 'routes_to'}
+        cases = (
+            ('00-laws-start', '00-rel-start', '인용하지 않은 타 법령 조항', None),
+            ('00-kapa-start', '00-pwa-start', '도로법상 도로 점용허가 일반',
+             '도로법 등 C층 개별 공익사업 근거법에서 출발해 수용·보상에 관련된 토지보상법 연결 조항을 법률별로 찾을 때'),
+            ('workflow-engagement-check', 'workflow-appraisal', '수임 전, 수임 가능성만 질의',
+             '수임 판단을 마쳐 수임하기로 결정하고 의뢰를 처리하는 평가 수행으로 넘어갈 때'),
+            ('00-practice-standards-start', 'lookup-clause', '평가서 전체 심사, 또는 색인에 없음으로 조회를 배제',
+             '실무기준 조항·개념·평가 방법·근거를 찾는 질의나 시험 문제를 처리할 때(색인 조회, 미등재 시 원문 검색, 필요한 인용 추적 포함)'),
+            ('workflow-report-review', 'facets.md', 'F4만 조회',
+             '작성된 평가서에 적용할 특칙·물건 스킬을 F1 손실보상·F2 목적·F3 대상물건으로 고를 때'),
+            ('lookup-clause', 'terms.md', '색인에 없음을 조항 부재로 간주', None),
+            ('00-pwa-start', 'skill-reading-rules', '판본 확인 없이 주제 색인만 읽음',
+             '공익사업 근거법의 수집 판본과 사건 당시 판본이 다를 수 있어 판본 확인 방법을 볼 때'),
+            ('00-kapa-start', 'skill-update-maintenance', '갱신 지시 없음',
+             '사용자가 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시했을 때'),
+        )
+        for src, dst, negative, guard in cases:
+            with self.subTest(src=src, dst=dst, negative=negative):
+                edge = edges[f'skill/{src}', table.get(dst, f'skill/{dst}')]
+                if guard is None:
+                    self.assertEqual(edge['status'], 'candidate')
+                    self.assertNotIn('route_basis', edge)
+                else:
+                    self.assertEqual(edge['status'], 'confirmed')
+                    self.assertEqual(edge['when'], guard)
+                    self.assertIn('route_basis', edge)
 
 
 class GeneratorRegressionTests(unittest.TestCase):

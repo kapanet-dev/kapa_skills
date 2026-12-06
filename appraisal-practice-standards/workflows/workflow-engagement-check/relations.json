@@ -22,5 +22,22 @@
     "to": "skill/foundation-ethics",
     "type": "routes_to",
     "when": "수임 여부를 판단하면서 이해관계 등 불공정한 감정평가 우려나 보수·청렴·비밀보호 등 윤리상 제한을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "절차",
+      "path": "appraisal-practice-standards/workflows/workflow-engagement-check/SKILL.md",
+      "quote": "   수임하기로 했으면 [workflow-appraisal](../workflow-appraisal/SKILL.md) 로 넘어간다."
+    },
+    "from": "skill/workflow-engagement-check",
+    "status": "confirmed",
+    "to": "skill/workflow-appraisal",
+    "type": "routes_to",
+    "when": "수임 판단을 마쳐 수임하기로 결정하고 의뢰를 처리하는 평가 수행으로 넘어갈 때",
+    "route_basis": {
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "clause_id": "workflow-appraisal — 평가 수행",
+      "quote": "의뢰 하나를 처리할 때 쓴다. 순서는 결정 사실 확정 → 우선순위 스택 결정 → 절차 단계별 읽기 → 기록이다."
+    }
   }
 ]

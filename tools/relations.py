@@ -121,6 +121,60 @@ def markdown_lines(text):
             yield line
 
 
+ROUTE_HEADING = re.compile(r'^ {0,3}#{1,6}[ \t]+(.+?)\s*$')
+ROUTE_FENCE = re.compile(r'^\s*(?:(?:[-+*]|\d+[.)])[ \t]+)?(`{3,}|~{3,})(.*)$')
+
+
+def route_basis_sections(text):
+    """Index direct body lines under unique ATX headings in hand-written Markdown."""
+    # Preserve boundaries: removed blocks must not splice two lines into a new quote.
+    text = GEN.sub('\n\n', text)
+    text = re.sub(r'<(pre|code|script|style|textarea)\b[^>]*>.*?(?:</\1\s*>|\Z)', '\n\n', text,
+                  flags=re.I | re.S)
+    if text.startswith('---\n'):
+        _, end, text = text[4:].partition('\n---\n')
+        if not end:
+            return {}
+    sections = defaultdict(list)
+    body, fence = None, None
+    # Include list-nested fences; the shared link scanner's fence grammar is unchanged.
+    for line in re.sub(r'<!--.*?-->', '\n', text, flags=re.S).splitlines():
+        marker = ROUTE_FENCE.fullmatch(line)
+        if fence:
+            if marker and marker[1].startswith(fence) and not marker[2].strip():
+                fence = None
+            continue
+        if marker and (marker[1][0] != '`' or '`' not in marker[2]):
+            fence = marker[1]
+            continue
+        if heading := ROUTE_HEADING.fullmatch(line):
+            title = re.sub(r'[ \t]+#+$', '', heading[1]).rstrip()
+            body = []
+            sections[title].append(body)
+        elif body is not None and line.strip() and not re.match(r'^(?: {4}| {0,3}\t|\s*[<>])', line):
+            # Indented code, quoted examples and raw HTML are not evidence forms.
+            body.append(line)
+    return {title: spans[0] for title, spans in sections.items() if len(spans) == 1}
+
+
+def prose_excerpt(quote, line):
+    """Find literal spans not drawn solely from inline code."""
+    code = list(INLINE_CODE.finditer(line))
+    return (hit for hit in re.finditer(re.escape(quote), line)
+            if not any(m.start() <= hit.start() and hit.end() <= m.end() for m in code))
+
+
+def excerpt_links(quote, line):
+    """Match real links in the full line, not links created by slicing away an escape."""
+    spans = list(prose_excerpt(quote, line))
+    plain = INLINE_CODE.sub(lambda m: 'x' * len(m[0]), line)
+    for match in LINK.finditer(plain):
+        href = match[1]
+        if not re.match(r'[\w+.-]+:|[/#]', href) and any(
+                span.start() <= match.start() and match.end() <= span.end() for span in spans):
+            yield unquote(href.split('#', 1)[0])
+
+
 def links(line):
     # A backticked label can still be a real link; an entire link inside code cannot.
     plain = INLINE_CODE.sub('code', line)
@@ -157,6 +211,7 @@ class Registry:
         self.skills = {f'skill/{p.parent.name}': p.relative_to(root).as_posix()
                        for p in sorted(root.rglob('SKILL.md')) if not SKIP & set(p.relative_to(root).parts)}
         self.paths = {path: node for node, path in self.skills.items()}
+        self.skill_names = {node.removeprefix('skill/') for node in self.skills}
         self.navigation = {node: path for node, path in self.skills.items()
                            if node.split('/')[1].startswith('00-')
                            or PurePosixPath(path).parent.parent.name == 'workflows'
@@ -252,6 +307,47 @@ class Registry:
         if quote not in text:
             raise ValueError(f'evidence quote missing at {path}#{clause}')
         return clause
+
+    def route_basis_path(self, dst):
+        """Map only registered local destinations; a supplied path never selects a file."""
+        if self.kind(dst) == 'document':
+            return self.skills.get(self.navigation_owners.get(dst))
+        if (path := self.skills.get(dst)) and not (self.root / relative(path, 'source.md')).is_file():
+            return path
+        return None
+
+    def check_route_basis(self, basis, expected, source, dst):
+        path, heading, quote = (basis[k] for k in ('path', 'clause_id', 'quote'))
+        if path != expected:
+            raise ValueError(f'expected registered destination basis path {expected}')
+        if path == source:
+            raise ValueError('source and destination basis must be in different documents')
+        documents = {p for node, p in self.navigation.items() if self.kind(node) == 'document'}
+        allowed_code = self.skill_names | documents
+        lines = []
+        disallowed_code = False
+        for line in route_basis_sections(self.text(path)).get(heading, ()):
+            if re.match(r'^\s*(?:(?:[-+*]|\d+[.)])\s+)?(?:\*\*)?예\s*:', line):
+                continue
+            code = list(INLINE_CODE.finditer(line))
+            for hit in prose_excerpt(quote, line):
+                # Inspect the original line so cutting off delimiters cannot turn code into prose.
+                if '`' in INLINE_CODE.sub('', quote) or any(
+                        not (hit.start() <= m.start() and m.end() <= hit.end()
+                             and m[0][len(m[1]):-len(m[1])] in allowed_code)
+                        for m in code if m.start() < hit.end() and hit.start() < m.end()):
+                    disallowed_code = True
+                    continue
+                lines.append(line)
+                break
+        if not lines and disallowed_code:
+            raise ValueError('inline code must be an exact registered skill name or document path')
+        if not lines:
+            raise ValueError(f'quote must match body text under a unique heading at {path}#{heading}')
+        if self.kind(dst) == 'document' and not any(
+                relative(path, href) == self.navigation[dst]
+                for line in lines for href in excerpt_links(quote, line)):
+            raise ValueError('quote must link to the registered lookup table')
 
     def source_for(self, node):
         if m := LAW.fullmatch(node):
@@ -415,7 +511,19 @@ class Registry:
         if t == 'renumbered_to' and (kinds not in {('old_article', 'article'), ('old_annex', 'annex')}
                                      or src.split('@')[0] != dst.split('@')[0]):
             issues.append(f'{label}: renumbering must preserve law and endpoint kind')
-        if t not in SEMANTIC and edge.keys() - {'type', 'from', 'to', 'evidence', 'status'}:
+        confirmed_route = t == 'routes_to' and edge['status'] == 'confirmed'
+        expected_basis = self.route_basis_path(dst) if confirmed_route else None
+        if 'route_basis' in edge:
+            if expected_basis is None:
+                self.errors.append(f'{label}: route_basis allowed only for confirmed routes to destinations without source.md')
+            else:
+                try:
+                    self.check_route_basis(edge['route_basis'], expected_basis, self.navigation.get(src), dst)
+                except (ValueError, OSError) as exc:
+                    self.errors.append(f'{label}: invalid route_basis: {exc}')
+        elif expected_basis is not None:
+            self.errors.append(f'{label}: confirmed route to a destination without source.md requires route_basis')
+        if t not in SEMANTIC and edge.keys() - {'type', 'from', 'to', 'evidence', 'status', 'route_basis'}:
             issues.append(f'{label}: semantic fields not permitted')
         if 'target_evidence' in edge:
             if t != 'same_rule' or dst not in self.skills:
@@ -429,7 +537,7 @@ class Registry:
         if version and (version not in self.versions or version != ev['clause_id'].split('#')[0]):
             issues.append(f'{label}: invalid source_version {version}')
         path = ev['path']
-        if t == 'routes_to' and edge['status'] == 'confirmed':
+        if confirmed_route:
             if not edge.get('when', '').strip():
                 issues.append(f'{label}: confirmed route requires when')
             quoted_targets = {self.paths.get(relative(path, href)) for href in links(ev['quote'])}

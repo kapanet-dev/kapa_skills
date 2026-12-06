@@ -10,5 +10,73 @@
     "to": "skill/foundation-general-provisions",
     "type": "routes_to",
     "when": "실무기준 고시의 시행일·적용례나 과거 기준시점의 판본을 확인할 때 수록된 부칙을 읽으며, 부칙만으로 확인할 수 없는 과거 본문은 해당 판본을 따로 확인한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 작업 유형 → 작업 절차 스킬",
+      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
+      "quote": "| **조항·개념 질의** | \"…란?\", \"…는 어떻게 평가하나\", \"근거 조항은?\", 시험 문제 | [lookup-clause](../workflows/lookup-clause/SKILL.md) |"
+    },
+    "from": "skill/00-practice-standards-start",
+    "status": "confirmed",
+    "to": "skill/lookup-clause",
+    "type": "routes_to",
+    "when": "실무기준 조항·개념·평가 방법·근거를 찾는 질의나 시험 문제를 처리할 때(색인 조회, 미등재 시 원문 검색, 필요한 인용 추적 포함)",
+    "route_basis": {
+      "path": "appraisal-practice-standards/workflows/lookup-clause/SKILL.md",
+      "clause_id": "lookup-clause — 조항 찾기",
+      "quote": "\"…란?\", \"…는 어떻게 평가하나\", \"근거 조항은?\" 같은 질문에 쓴다. 다른 작업 절차에서 모르는 낱말이 나올 때도 쓴다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "3. 공통 원칙",
+      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
+      "quote": "읽기 규칙은 [skill-reading-rules](../../rules/skill-reading-rules/SKILL.md) 하나에 있다. 다음 사항이 그 스킬에 정리되어 있다."
+    },
+    "from": "skill/00-practice-standards-start",
+    "status": "confirmed",
+    "to": "skill/skill-reading-rules",
+    "type": "routes_to",
+    "when": "실무기준 스킬을 읽고 답하는 중 원문·조항 표기·확인 필요 표시·의무/재량 및 우선순위 규칙을 확인할 때",
+    "route_basis": {
+      "path": "rules/skill-reading-rules/SKILL.md",
+      "clause_id": "skill-reading-rules — 스킬 읽기 규칙",
+      "quote": "감정평가 의뢰 처리, 조문·조항 질의, 감정평가서 검토 등 **스킬을 사용하는 모든 작업**에 적용한다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 작업 유형 → 작업 절차 스킬",
+      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
+      "quote": "| **수임 판단** | \"맡아도 되나\", 이해관계, 조건부 의뢰, 철회 | [workflow-engagement-check](../workflows/workflow-engagement-check/SKILL.md) |"
+    },
+    "from": "skill/00-practice-standards-start",
+    "status": "confirmed",
+    "to": "skill/workflow-engagement-check",
+    "type": "routes_to",
+    "when": "의뢰를 맡을 수 있는지, 이해관계·의뢰 조건이나 보정 사항, 이미 받은 의뢰의 철회 여부를 판단할 때",
+    "route_basis": {
+      "path": "appraisal-practice-standards/workflows/workflow-engagement-check/SKILL.md",
+      "clause_id": "workflow-engagement-check — 수임 판단",
+      "quote": "의뢰를 받을지, 무엇을 보정받아야 하는지, 이미 받은 의뢰를 철회해야 하는지 판단할 때 쓴다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "1. 작업 유형 → 작업 절차 스킬",
+      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
+      "quote": "| **감정평가서 검토·심사** | 작성된 감정평가서, 적정성 심사, \"검토해줘\" | [workflow-report-review](../workflows/workflow-report-review/SKILL.md) |"
+    },
+    "from": "skill/00-practice-standards-start",
+    "status": "confirmed",
+    "to": "skill/workflow-report-review",
+    "type": "routes_to",
+    "when": "이미 작성된 감정평가서의 실무기준 적합성을 일반 검토 또는 적정성 심사로 확인할 때",
+    "route_basis": {
+      "path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md",
+      "clause_id": "workflow-report-review — 감정평가서 검토·심사",
+      "quote": "이미 작성된 감정평가서가 실무기준에 맞는지 볼 때 쓴다."
+    }
   }
 ]
