@@ -211,6 +211,7 @@ class Registry:
         self.skills = {f'skill/{p.parent.name}': p.relative_to(root).as_posix()
                        for p in sorted(root.rglob('SKILL.md')) if not SKIP & set(p.relative_to(root).parts)}
         self.paths = {path: node for node, path in self.skills.items()}
+        self.skill_names = {node.removeprefix('skill/') for node in self.skills}
         self.navigation = {node: path for node, path in self.skills.items()
                            if node.split('/')[1].startswith('00-')
                            or PurePosixPath(path).parent.parent.name == 'workflows'
@@ -321,8 +322,26 @@ class Registry:
             raise ValueError(f'expected registered destination basis path {expected}')
         if path == source:
             raise ValueError('source and destination basis must be in different documents')
-        lines = [line for line in route_basis_sections(self.text(path)).get(heading, ())
-                 if any(prose_excerpt(quote, line))]
+        documents = {p for node, p in self.navigation.items() if self.kind(node) == 'document'}
+        allowed_code = self.skill_names | documents
+        lines = []
+        disallowed_code = False
+        for line in route_basis_sections(self.text(path)).get(heading, ()):
+            if re.match(r'^\s*(?:(?:[-+*]|\d+[.)])\s+)?(?:\*\*)?예\s*:', line):
+                continue
+            code = list(INLINE_CODE.finditer(line))
+            for hit in prose_excerpt(quote, line):
+                # Inspect the original line so cutting off delimiters cannot turn code into prose.
+                if '`' in INLINE_CODE.sub('', quote) or any(
+                        not (hit.start() <= m.start() and m.end() <= hit.end()
+                             and m[0][len(m[1]):-len(m[1])] in allowed_code)
+                        for m in code if m.start() < hit.end() and hit.start() < m.end()):
+                    disallowed_code = True
+                    continue
+                lines.append(line)
+                break
+        if not lines and disallowed_code:
+            raise ValueError('inline code must be an exact registered skill name or document path')
         if not lines:
             raise ValueError(f'quote must match body text under a unique heading at {path}#{heading}')
         if self.kind(dst) == 'document' and not any(

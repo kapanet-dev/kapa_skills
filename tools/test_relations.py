@@ -165,6 +165,20 @@ class RegistryTests(unittest.TestCase):
         registry = R.Registry(self.root)
         registry.lint(edge)
         self.assertEqual(registry.errors, [])
+        for reference, allowed in (('workflow-do', True), ('workflows/workflow-appraisal/facets.md', True),
+                                   ('facets.md', False), (' workflow-do ', False), ('grep -rn x', False)):
+            with self.subTest(reference=reference):
+                self.write('workflows/workflow-appraisal/SKILL.md', '# 소유 절차\n')
+                self.write('workflows/workflow-appraisal/facets.md', '# 분류표\n')
+                mixed = f'사용 방법은 `{reference}`를 참조한다.'
+                self.write(self.proc, f'# 절차\n{mixed}\n')
+                registry = R.Registry(self.root)
+                amended = dict(edge, route_basis=dict(edge['route_basis'], quote=mixed))
+                registry.lint(amended)
+                if allowed:
+                    self.assertEqual(registry.errors, [])
+                else:
+                    self.assertIn('exact registered skill name or document path', registry.errors[0])
         for path in (self.entry, 'https://example.invalid/SKILL.md', 'C:/outside/SKILL.md',
                      f'../{self.proc}', f'./{self.proc}', 'workflows/workflow-do/source.md'):
             with self.subTest(path=path):
@@ -336,6 +350,19 @@ class RegistryTests(unittest.TestCase):
 
 
 class RouteBoundaryRegressionTests(unittest.TestCase):
+    def test_real_lookup_example_line_cannot_be_destination_basis(self):
+        registry = R.Registry(R.ROOT)
+        dst = 'skill/lookup-clause'
+        path = registry.skills[dst]
+        line = next(line for line in registry.text(path).splitlines()
+                    if line.lstrip().startswith('- 예: `grep -rn'))
+        basis = dict(path=path, clause_id='절차', quote=line)
+        with self.assertRaisesRegex(ValueError, 'body text under a unique heading'):
+            registry.check_route_basis(basis, path, registry.skills[R.ENTRY], dst)
+        basis['quote'] = line.split('예: ', 1)[1]
+        with self.assertRaisesRegex(ValueError, 'body text under a unique heading'):
+            registry.check_route_basis(basis, path, registry.skills[R.ENTRY], dst)
+
     def test_eight_reference_cases_preserve_reviewed_guards(self):
         # Guard text is not executable. Pin the reviewed condition/status so that the
         # listed counterexamples require a deliberate review, not a new lint heuristic.
@@ -344,8 +371,7 @@ class RouteBoundaryRegressionTests(unittest.TestCase):
                  if node.startswith('document/')}
         edges = {(e['from'], e['to']): e for e in registry.build()[0] if e['type'] == 'routes_to'}
         cases = (
-            ('00-laws-start', '00-rel-start', '인용하지 않은 타 법령 조항',
-             '실무기준 또는 토지보상법 시행규칙 제5장이 조문 번호로 인용한 타 법령의 해당 조항을 찾을 때'),
+            ('00-laws-start', '00-rel-start', '인용하지 않은 타 법령 조항', None),
             ('00-kapa-start', '00-pwa-start', '도로법상 도로 점용허가 일반',
              '도로법 등 C층 개별 공익사업 근거법에서 출발해 수용·보상에 관련된 토지보상법 연결 조항을 법률별로 찾을 때'),
             ('workflow-engagement-check', 'workflow-appraisal', '수임 전, 수임 가능성만 질의',

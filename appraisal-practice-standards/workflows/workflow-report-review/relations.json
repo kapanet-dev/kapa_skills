@@ -39,22 +39,5 @@
       "clause_id": "1단계 — 결정 사실을 확정한다",
       "quote": "F1–F3 의 값은 [facets.md](facets.md) 로 스킬 이름으로 바꾼다. 조회표에는 다음이 들어 있다."
     }
-  },
-  {
-    "evidence": {
-      "clause_id": "절차",
-      "path": "appraisal-practice-standards/workflows/workflow-report-review/SKILL.md",
-      "quote": "   특칙이 둘 이상이거나 물건이 여럿이면 [workflow-appraisal](../workflow-appraisal/SKILL.md) 2단계·2-1단계를 따른다."
-    },
-    "from": "skill/workflow-report-review",
-    "status": "confirmed",
-    "to": "skill/workflow-appraisal",
-    "type": "routes_to",
-    "when": "이미 작성된 평가서 검토 중 특칙이 둘 이상 걸리거나 대상물건이 여럿이어서 평가 수행 절차의 2·2-1단계를 참조할 때",
-    "route_basis": {
-      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
-      "clause_id": "2단계 — 우선순위 스택을 정한다",
-      "quote": "- **특칙이 둘 이상 걸릴 때**: 두 가지를 구분한다."
-    }
   }
 ]

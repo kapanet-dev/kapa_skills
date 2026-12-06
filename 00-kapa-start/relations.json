@@ -18,23 +18,6 @@
   },
   {
     "evidence": {
-      "clause_id": "00-kapa-start — 저장소 입구",
-      "path": "00-kapa-start/SKILL.md",
-      "quote": "| [00-practice-standards-start](../appraisal-practice-standards/00-practice-standards-start/SKILL.md) | 「감정평가 실무기준」(국토교통부고시) 전 조항. 작업 절차(평가 수행·조항 찾기·평가서 검토·수임 판단) 포함 | 감정평가 의뢰를 처리하거나 평가 기준을 찾을 때. **대부분의 감정평가 업무는 여기서 시작한다** |"
-    },
-    "from": "skill/00-kapa-start",
-    "status": "confirmed",
-    "to": "skill/00-practice-standards-start",
-    "type": "routes_to",
-    "when": "감정평가 의뢰 처리·평가서 검토·수임 판단 또는 실무기준 조회를 위해 작업 절차를 고를 때",
-    "route_basis": {
-      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
-      "clause_id": "00-practice-standards-start — 입구",
-      "quote": "이 파일은 짧게 둔다. 작업 유형을 가린 뒤 해당 **작업 절차 스킬**(`workflows/`)로 넘어간다."
-    }
-  },
-  {
-    "evidence": {
       "clause_id": "출발점별 안내",
       "path": "00-kapa-start/SKILL.md",
       "quote": "| 개별 법률에서 출발: 도로법·도시개발법·택지개발촉진법·하천법 등 공익사업 근거법 | [00-pwa-start](../laws/public-works-acts/00-pwa-start/SKILL.md) 법률별 색인 → workflow-compensation-chain |"
@@ -65,23 +48,6 @@
       "path": "laws/related-provisions/00-rel-start/SKILL.md",
       "clause_id": "00-rel-start — 관련 조항(B층) 입구",
       "quote": "인용 출처는 「감정평가 실무기준」과 토지보상법 시행규칙 제5장(손실보상평가의 기준)이다."
-    }
-  },
-  {
-    "evidence": {
-      "clause_id": "규칙 (서로 분리되어 있다)",
-      "path": "00-kapa-start/SKILL.md",
-      "quote": "| 읽기 규칙 | 스킬을 읽고 답하는 모든 작업. 원문 확인, 인용 형식, 우선순위, 판본 | [skill-reading-rules](../rules/skill-reading-rules/SKILL.md) |"
-    },
-    "from": "skill/00-kapa-start",
-    "status": "confirmed",
-    "to": "skill/skill-reading-rules",
-    "type": "routes_to",
-    "when": "스킬을 읽고 답변하는 업무에서 원문 확인·인용·우선순위·판본 등 읽기 규칙을 확인할 때",
-    "route_basis": {
-      "path": "rules/skill-reading-rules/SKILL.md",
-      "clause_id": "skill-reading-rules — 스킬 읽기 규칙",
-      "quote": "감정평가 의뢰 처리, 조문·조항 질의, 감정평가서 검토 등 **스킬을 사용하는 모든 작업**에 적용한다."
     }
   },
   {

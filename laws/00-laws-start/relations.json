@@ -37,23 +37,6 @@
     "evidence": {
       "clause_id": "컬렉션 고르기",
       "path": "laws/00-laws-start/SKILL.md",
-      "quote": "| A층 · 국토계획법 | [00-nlp-start](../national-land-planning-act/00-nlp-start/SKILL.md) | 용도지역·지구·구역과 건축제한·건폐율·용적률, 도시·군계획시설, 지구단위계획, 개발행위허가 |"
-    },
-    "from": "skill/00-laws-start",
-    "status": "confirmed",
-    "to": "skill/00-nlp-start",
-    "type": "routes_to",
-    "when": "국토계획법령의 용도지역·지구·구역 및 건축제한·건폐율·용적률, 도시·군계획시설, 지구단위계획 또는 개발행위허가를 찾을 때",
-    "route_basis": {
-      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
-      "clause_id": "언제 읽나",
-      "quote": "- 용도지역·용도지구·용도구역의 지정과 그 안의 건축제한·건폐율·용적률을 확인할 때. 감정평가의 공법상 제한(실무기준 [400-2.2] 현황기준, [610-1.7.5] 공법상 제한을 받는 토지, [810-6.1])의 내용을 볼 때"
-    }
-  },
-  {
-    "evidence": {
-      "clause_id": "컬렉션 고르기",
-      "path": "laws/00-laws-start/SKILL.md",
       "quote": "| A층 · 부동산공시법 | [00-pda-start](../price-disclosure-act/00-pda-start/SKILL.md) | 표준지·개별공시지가, 주택가격, 비주거용 부동산가격의 조사·평가·공시·이의신청 |"
     },
     "from": "skill/00-laws-start",
@@ -82,23 +65,6 @@
       "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
       "clause_id": "00-pwa-start — 공익사업 근거법 연결 조항(C층) 입구",
       "quote": "각 법률에서 **토지보상법을 언급하는 조문**만 골라 수록했다. 선택 기준은 기계적이다. 그 법률의 나머지 조문은 이 컬렉션에 없다."
-    }
-  },
-  {
-    "evidence": {
-      "clause_id": "컬렉션 고르기",
-      "path": "laws/00-laws-start/SKILL.md",
-      "quote": "| B층 · 관련 조항 | [00-rel-start](../related-provisions/00-rel-start/SKILL.md) | 실무기준·토지보상법 시행규칙이 조문 번호로 인용한 다른 법령 조항(건축법, 수산업법, 광업법, 통계법 등) |"
-    },
-    "from": "skill/00-laws-start",
-    "status": "confirmed",
-    "to": "skill/00-rel-start",
-    "type": "routes_to",
-    "when": "실무기준 또는 토지보상법 시행규칙 제5장이 조문 번호로 인용한 타 법령의 해당 조항을 찾을 때",
-    "route_basis": {
-      "path": "laws/related-provisions/00-rel-start/SKILL.md",
-      "clause_id": "언제 읽나",
-      "quote": "- 실무기준이나 토지보상법 시행규칙을 읽다가 `「건축법」 제21조`, `「수산업법 시행령」 별표 10` 같은 인용을 만났을 때"
     }
   },
   {
