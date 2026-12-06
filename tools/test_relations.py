@@ -335,6 +335,43 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(list(R.stale_mentions(mention + '\n(현행 별표 10 참고.)', stale)), [])
 
 
+class RouteBoundaryRegressionTests(unittest.TestCase):
+    def test_eight_reference_cases_preserve_reviewed_guards(self):
+        # Guard text is not executable. Pin the reviewed condition/status so that the
+        # listed counterexamples require a deliberate review, not a new lint heuristic.
+        registry = R.Registry(R.ROOT)
+        table = {Path(path).name: node for node, path in registry.navigation.items()
+                 if node.startswith('document/')}
+        edges = {(e['from'], e['to']): e for e in registry.build()[0] if e['type'] == 'routes_to'}
+        cases = (
+            ('00-laws-start', '00-rel-start', '인용하지 않은 타 법령 조항',
+             '실무기준 또는 토지보상법 시행규칙 제5장이 조문 번호로 인용한 타 법령의 해당 조항을 찾을 때'),
+            ('00-kapa-start', '00-pwa-start', '도로법상 도로 점용허가 일반',
+             '도로법 등 C층 개별 공익사업 근거법에서 출발해 수용·보상에 관련된 토지보상법 연결 조항을 법률별로 찾을 때'),
+            ('workflow-engagement-check', 'workflow-appraisal', '수임 전, 수임 가능성만 질의',
+             '수임 판단을 마쳐 수임하기로 결정하고 의뢰를 처리하는 평가 수행으로 넘어갈 때'),
+            ('00-practice-standards-start', 'lookup-clause', '평가서 전체 심사, 또는 색인에 없음으로 조회를 배제',
+             '실무기준 조항·개념·평가 방법·근거를 찾는 질의나 시험 문제를 처리할 때(색인 조회, 미등재 시 원문 검색, 필요한 인용 추적 포함)'),
+            ('workflow-report-review', 'facets.md', 'F4만 조회',
+             '작성된 평가서에 적용할 특칙·물건 스킬을 F1 손실보상·F2 목적·F3 대상물건으로 고를 때'),
+            ('lookup-clause', 'terms.md', '색인에 없음을 조항 부재로 간주', None),
+            ('00-pwa-start', 'skill-reading-rules', '판본 확인 없이 주제 색인만 읽음',
+             '공익사업 근거법의 수집 판본과 사건 당시 판본이 다를 수 있어 판본 확인 방법을 볼 때'),
+            ('00-kapa-start', 'skill-update-maintenance', '갱신 지시 없음',
+             '사용자가 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시했을 때'),
+        )
+        for src, dst, negative, guard in cases:
+            with self.subTest(src=src, dst=dst, negative=negative):
+                edge = edges[f'skill/{src}', table.get(dst, f'skill/{dst}')]
+                if guard is None:
+                    self.assertEqual(edge['status'], 'candidate')
+                    self.assertNotIn('route_basis', edge)
+                else:
+                    self.assertEqual(edge['status'], 'confirmed')
+                    self.assertEqual(edge['when'], guard)
+                    self.assertIn('route_basis', edge)
+
+
 class GeneratorRegressionTests(unittest.TestCase):
     def test_f1_steep_slope_act_and_positive_control(self):
         collection = next(c for c in build_laws.CAT['collections'] if c['tier'] == 'C')

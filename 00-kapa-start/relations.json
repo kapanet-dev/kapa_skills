@@ -1,0 +1,121 @@
+[
+  {
+    "evidence": {
+      "clause_id": "00-kapa-start — 저장소 입구",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| [00-laws-start](../laws/00-laws-start/SKILL.md) | 관계법령: 토지보상법, 감정평가법·감정평가에 관한 규칙, 부동산공시법, 국토계획법, 도시정비법 전문과 실무기준이 인용한 다른 법령 조항 | 법령 조문 자체를 찾거나, 실무기준이 \"관계법규에 따로 정한 것\"으로 넘기는 내용을 확인할 때 |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/00-laws-start",
+    "type": "routes_to",
+    "when": "수록 관계법령의 조문을 찾거나 실무기준에서 따로 정한 관계법규를 확인할 때",
+    "route_basis": {
+      "path": "laws/00-laws-start/SKILL.md",
+      "clause_id": "00-laws-start — 관계법령 입구",
+      "quote": "국가법령정보센터 현행 법령을 주제별 스킬로 나눈 컬렉션들의 입구다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "00-kapa-start — 저장소 입구",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| [00-practice-standards-start](../appraisal-practice-standards/00-practice-standards-start/SKILL.md) | 「감정평가 실무기준」(국토교통부고시) 전 조항. 작업 절차(평가 수행·조항 찾기·평가서 검토·수임 판단) 포함 | 감정평가 의뢰를 처리하거나 평가 기준을 찾을 때. **대부분의 감정평가 업무는 여기서 시작한다** |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/00-practice-standards-start",
+    "type": "routes_to",
+    "when": "감정평가 의뢰 처리·평가서 검토·수임 판단 또는 실무기준 조회를 위해 작업 절차를 고를 때",
+    "route_basis": {
+      "path": "appraisal-practice-standards/00-practice-standards-start/SKILL.md",
+      "clause_id": "00-practice-standards-start — 입구",
+      "quote": "이 파일은 짧게 둔다. 작업 유형을 가린 뒤 해당 **작업 절차 스킬**(`workflows/`)로 넘어간다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "출발점별 안내",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| 개별 법률에서 출발: 도로법·도시개발법·택지개발촉진법·하천법 등 공익사업 근거법 | [00-pwa-start](../laws/public-works-acts/00-pwa-start/SKILL.md) 법률별 색인 → workflow-compensation-chain |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/00-pwa-start",
+    "type": "routes_to",
+    "when": "도로법 등 C층 개별 공익사업 근거법에서 출발해 수용·보상에 관련된 토지보상법 연결 조항을 법률별로 찾을 때",
+    "route_basis": {
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "clause_id": "언제 읽나",
+      "quote": "- 사건이 개별 법률에서 출발할 때. 예: \"도로구역에 편입된 토지\", \"도시개발구역 수용\", \"하천구역 편입\", \"택지개발지구\""
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "출발점별 안내",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| 실무기준·토지보상법이 인용한 다른 법령 조항 (건축법, 수산업법 등) | [00-rel-start](../laws/related-provisions/00-rel-start/SKILL.md) |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/00-rel-start",
+    "type": "routes_to",
+    "when": "실무기준 또는 토지보상법 시행규칙 제5장이 조문 번호로 인용한 타 법령 조항을 찾을 때",
+    "route_basis": {
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "clause_id": "00-rel-start — 관련 조항(B층) 입구",
+      "quote": "인용 출처는 「감정평가 실무기준」과 토지보상법 시행규칙 제5장(손실보상평가의 기준)이다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "규칙 (서로 분리되어 있다)",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| 읽기 규칙 | 스킬을 읽고 답하는 모든 작업. 원문 확인, 인용 형식, 우선순위, 판본 | [skill-reading-rules](../rules/skill-reading-rules/SKILL.md) |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/skill-reading-rules",
+    "type": "routes_to",
+    "when": "스킬을 읽고 답변하는 업무에서 원문 확인·인용·우선순위·판본 등 읽기 규칙을 확인할 때",
+    "route_basis": {
+      "path": "rules/skill-reading-rules/SKILL.md",
+      "clause_id": "skill-reading-rules — 스킬 읽기 규칙",
+      "quote": "감정평가 의뢰 처리, 조문·조항 질의, 감정평가서 검토 등 **스킬을 사용하는 모든 작업**에 적용한다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "규칙 (서로 분리되어 있다)",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| 갱신 절차 | 사용자가 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시했을 때만 | [skill-update-maintenance](../rules/skill-update-maintenance/SKILL.md) |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/skill-update-maintenance",
+    "type": "routes_to",
+    "when": "사용자가 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시했을 때",
+    "route_basis": {
+      "path": "rules/skill-update-maintenance/SKILL.md",
+      "clause_id": "적용 범위",
+      "quote": "- **언제 쓰나**: 사용자가 스킬 갱신을 명시적으로 지시했을 때만 쓴다. 지시는 다음 중 어느 것이든 될 수 있다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "출발점별 안내",
+      "path": "00-kapa-start/SKILL.md",
+      "quote": "| 공익사업 수용·보상 사건 (근거법·토지보상법·실무기준이 함께 걸림) | [workflow-compensation-chain](../laws/workflow-compensation-chain/SKILL.md) |"
+    },
+    "from": "skill/00-kapa-start",
+    "status": "confirmed",
+    "to": "skill/workflow-compensation-chain",
+    "type": "routes_to",
+    "when": "공익사업 수용·보상 사건에서 근거법·토지보상법·실무기준의 연결을 따라갈 때",
+    "route_basis": {
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "clause_id": "workflow-compensation-chain — 법령 사이를 오가는 수용·보상 절차",
+      "quote": "공익사업의 수용·보상은 법령 세 겹이 함께 작동한다."
+    }
+  }
+]

@@ -490,5 +490,39 @@
     "to": "skill/asset-vehicle",
     "type": "routes_to",
     "when": "원동기 또는 견인으로 육상을 이동할 목적으로 제작된 자동차의 감정평가에서 자료와 평가방법을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "A. 목적·평가 체계 → 스킬과 다른 장과의 관계 (F1·F2)",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+      "quote": "관계법령 컬렉션을 읽는다: [00-lca-start](../../../laws/land-compensation-act/00-lca-start/SKILL.md) (물건 lca-objects-compensation, 농업 등 lca-business-farming-loss, 이주 lca-relocation, 사업지구 밖 lca-other-losses)."
+    },
+    "from": "document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+    "status": "confirmed",
+    "to": "skill/00-lca-start",
+    "type": "routes_to",
+    "when": "실무기준 [800]에 별도 절이 없는 지장물·농업손실·이주·사업지구 밖 등의 보상 기준을 토지보상법령에서 찾을 때",
+    "route_basis": {
+      "path": "laws/land-compensation-act/00-lca-start/SKILL.md",
+      "clause_id": "언제 읽나",
+      "quote": "- 실무기준에 절이 없는 보상 항목을 볼 때. 예: 건축물·수목·분묘 등 물건, 농업손실, 이주대책, 주거이전비, 사업지구 밖 보상"
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "3단계 — 절차 단계마다 필요한 조항만 읽는다",
+      "path": "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+      "quote": "목적·보상·대상물건으로 스킬을 고를 때는 [facets.md](facets.md)를 본다. 조항 번호로 찾을 때는 [용어 색인](../lookup-clause/terms.md)에서 번호를 찾고, 없으면 [lookup-clause](../lookup-clause/SKILL.md) 2단계에 따라 각 스킬의 `source.md`에서 해당 조항 제목을 찾는다."
+    },
+    "from": "skill/workflow-appraisal",
+    "status": "confirmed",
+    "to": "skill/lookup-clause",
+    "type": "routes_to",
+    "when": "평가 수행 중 찾는 조항 번호가 색인에 없어서 각 스킬의 원문에서 해당 조항 제목을 검색할 때",
+    "route_basis": {
+      "path": "appraisal-practice-standards/workflows/lookup-clause/SKILL.md",
+      "clause_id": "절차",
+      "quote": "2. **원문 전문 검색**: 색인에 없으면 원문을 검색한다. 활용형·띄어쓰기를 바꿔 가며 검색한다."
+    }
   }
 ]

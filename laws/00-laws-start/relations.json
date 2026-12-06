@@ -1,0 +1,172 @@
+[
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| A층 · 감정평가법·감정평가에 관한 규칙 | [00-apa-start](../appraisal-act/00-apa-start/SKILL.md) | 감정평가의 기준·의뢰·감정평가서·심사·타당성조사, 감정평가사·법인·협회·징계. 평가규칙: 감정평가 원칙·절차·물건별 방법 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-apa-start",
+    "type": "routes_to",
+    "when": "감정평가법령의 평가 제도·전문직 규율 또는 평가규칙의 원칙·절차·물건별 방법을 찾을 때",
+    "route_basis": {
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "clause_id": "00-apa-start — 감정평가법·감정평가에 관한 규칙 입구",
+      "quote": "「감정평가 및 감정평가사에 관한 법률」(감정평가법)과 그 시행령·시행규칙, 그리고 국토교통부령 「감정평가에 관한 규칙」(평가규칙)을 주제별로 나눈 컬렉션이다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| A층 · 토지보상법 | [00-lca-start](../land-compensation-act/00-lca-start/SKILL.md) | 공익사업의 협의취득·수용·사용 절차, 손실보상(토지·물건·권리·영업·농업·이주대책·사업지구 밖 보상), 이의신청·환매권 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-lca-start",
+    "type": "routes_to",
+    "when": "토지보상법령에서 협의취득·수용·사용 절차, 손실보상, 불복 또는 환매권을 찾을 때",
+    "route_basis": {
+      "path": "laws/land-compensation-act/00-lca-start/SKILL.md",
+      "clause_id": "찾는 순서",
+      "quote": "1. 위 표에서 주제를 고른다. 조문 번호를 알면 \"조문\" 열에서 찾는다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| A층 · 국토계획법 | [00-nlp-start](../national-land-planning-act/00-nlp-start/SKILL.md) | 용도지역·지구·구역과 건축제한·건폐율·용적률, 도시·군계획시설, 지구단위계획, 개발행위허가 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-nlp-start",
+    "type": "routes_to",
+    "when": "국토계획법령의 용도지역·지구·구역 및 건축제한·건폐율·용적률, 도시·군계획시설, 지구단위계획 또는 개발행위허가를 찾을 때",
+    "route_basis": {
+      "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
+      "clause_id": "언제 읽나",
+      "quote": "- 용도지역·용도지구·용도구역의 지정과 그 안의 건축제한·건폐율·용적률을 확인할 때. 감정평가의 공법상 제한(실무기준 [400-2.2] 현황기준, [610-1.7.5] 공법상 제한을 받는 토지, [810-6.1])의 내용을 볼 때"
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| A층 · 부동산공시법 | [00-pda-start](../price-disclosure-act/00-pda-start/SKILL.md) | 표준지·개별공시지가, 주택가격, 비주거용 부동산가격의 조사·평가·공시·이의신청 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-pda-start",
+    "type": "routes_to",
+    "when": "부동산공시법령에서 공시지가·주택가격·비주거용 부동산가격의 조사·평가·공시·이의신청을 찾을 때",
+    "route_basis": {
+      "path": "laws/price-disclosure-act/00-pda-start/SKILL.md",
+      "clause_id": "언제 읽나",
+      "quote": "- 표준지공시지가·개별공시지가·주택가격·비주거용 부동산가격의 조사·평가·산정·공시·이의신청·효력이 문제일 때"
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| C층 · 공익사업 근거법 연결 조항 | [00-pwa-start](../public-works-acts/00-pwa-start/SKILL.md) | 토지보상법 별표의 근거법 115개(도로법·도시개발법·택지개발촉진법·하천법 등)가 토지보상법을 언급하는 조항: 수용 권한, 사업인정 의제, 재결신청 기간 특례, 준용 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-pwa-start",
+    "type": "routes_to",
+    "when": "토지보상법 별표의 C층 수록 근거법에서 수용·사용 권한, 사업인정 의제, 재결신청 기간 특례나 준용 등 토지보상법을 언급하는 연결 조문을 찾을 때",
+    "route_basis": {
+      "path": "laws/public-works-acts/00-pwa-start/SKILL.md",
+      "clause_id": "00-pwa-start — 공익사업 근거법 연결 조항(C층) 입구",
+      "quote": "각 법률에서 **토지보상법을 언급하는 조문**만 골라 수록했다. 선택 기준은 기계적이다. 그 법률의 나머지 조문은 이 컬렉션에 없다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| B층 · 관련 조항 | [00-rel-start](../related-provisions/00-rel-start/SKILL.md) | 실무기준·토지보상법 시행규칙이 조문 번호로 인용한 다른 법령 조항(건축법, 수산업법, 광업법, 통계법 등) |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-rel-start",
+    "type": "routes_to",
+    "when": "실무기준 또는 토지보상법 시행규칙 제5장이 조문 번호로 인용한 타 법령의 해당 조항을 찾을 때",
+    "route_basis": {
+      "path": "laws/related-provisions/00-rel-start/SKILL.md",
+      "clause_id": "언제 읽나",
+      "quote": "- 실무기준이나 토지보상법 시행규칙을 읽다가 `「건축법」 제21조`, `「수산업법 시행령」 별표 10` 같은 인용을 만났을 때"
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| A층 · 도시정비법 | [00-ura-start](../urban-redevelopment-act/00-ura-start/SKILL.md) | 재개발·재건축 절차, 조합, 사업시행계획, 관리처분계획(종전·종후자산), 매도청구, 수용, 청산 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/00-ura-start",
+    "type": "routes_to",
+    "when": "도시정비법령의 재개발·재건축, 조합, 사업시행·관리처분계획, 매도청구, 수용 또는 청산 규정을 찾을 때",
+    "route_basis": {
+      "path": "laws/urban-redevelopment-act/00-ura-start/SKILL.md",
+      "clause_id": "00-ura-start — 도시정비법 입구",
+      "quote": "「도시 및 주거환경정비법」(도시정비법)과 그 시행령·시행규칙을 주제별로 나눈 컬렉션이다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "읽는 법",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "원문 확인, 인용 형식(`법 제70조제1항`·`영 제38조의2`·`규칙 제22조`·`평가규칙 제14조`), 규범 우선순위, 판본, 별표 가공본의 의미는 [skill-reading-rules](../../rules/skill-reading-rules/SKILL.md) 를 따른다."
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/skill-reading-rules",
+    "type": "routes_to",
+    "when": "관계법령 스킬을 읽으면서 원문·인용·효력과 우선순위·판본·별표 가공본의 읽기 규칙을 확인할 때",
+    "route_basis": {
+      "path": "rules/skill-reading-rules/SKILL.md",
+      "clause_id": "skill-reading-rules — 스킬 읽기 규칙",
+      "quote": "감정평가 의뢰 처리, 조문·조항 질의, 감정평가서 검토 등 **스킬을 사용하는 모든 작업**에 적용한다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "읽는 법",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "실무기준·관계법령 개정에 따른 스킬 갱신은 갱신 지시를 받았을 때만 [skill-update-maintenance](../../rules/skill-update-maintenance/SKILL.md) 를 따른다."
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/skill-update-maintenance",
+    "type": "routes_to",
+    "when": "사용자가 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시했을 때",
+    "route_basis": {
+      "path": "rules/skill-update-maintenance/SKILL.md",
+      "clause_id": "적용 범위",
+      "quote": "- **언제 쓰나**: 사용자가 스킬 갱신을 명시적으로 지시했을 때만 쓴다. 지시는 다음 중 어느 것이든 될 수 있다."
+    }
+  },
+  {
+    "evidence": {
+      "clause_id": "컬렉션 고르기",
+      "path": "laws/00-laws-start/SKILL.md",
+      "quote": "| 절차 · 법령 간 연결 | [workflow-compensation-chain](../workflow-compensation-chain/SKILL.md) | 근거법 → 토지보상법 → 실무기준(또는 역방향)으로 수용·보상 사건을 따라갈 때 |"
+    },
+    "from": "skill/00-laws-start",
+    "status": "confirmed",
+    "to": "skill/workflow-compensation-chain",
+    "type": "routes_to",
+    "when": "공익사업 수용·보상 사건을 근거법·토지보상법·실무기준 사이에서 순방향 또는 역방향으로 추적할 때",
+    "route_basis": {
+      "path": "laws/workflow-compensation-chain/SKILL.md",
+      "clause_id": "workflow-compensation-chain — 법령 사이를 오가는 수용·보상 절차",
+      "quote": "사건은 어느 층에서든 시작될 수 있다. 시작한 층과 상관없이 세 층을 모두 확인하고, 아래 우선순위로 정리한다."
+    }
+  }
+]
