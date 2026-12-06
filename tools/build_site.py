@@ -106,24 +106,29 @@ def law_index(index):
 
 def normalize_front_matter(text):
     """Repair legacy plain descriptions and reject any remaining invalid YAML."""
-    match = re.match(r'\A---\n(.*?)\n---\n', text, re.S)
+    text = text.replace('\r\n', '\n')
+    match = re.match(r'^-{3}[ \t]*\n(.*?\n)(?:\.{3}|-{3})[ \t]*\n', text, re.S)
     if not match:
-        if text.startswith('---\n'):
+        if re.match(r'^-{3}[ \t]*\n', text):
             raise ValueError('unterminated front matter')
         return text
     meta = match[1]
-    def quote_plain(m):
-        value = m[2]
-        if not value or value[0] in "'\"|>":
-            return m[0]
-        return m[1] + ': ' + json.dumps(value, ensure_ascii=False)
-    meta = re.sub(r'^(description|annex): (.*)$', quote_plain, meta, flags=re.M)
     try:
         data = yaml.safe_load(meta)
-        if not isinstance(data, dict):
-            raise ValueError('front matter must be a mapping')
-    except yaml.YAMLError as exc:
-        raise ValueError(f'invalid front matter: {exc}') from exc
+    except yaml.YAMLError:
+        def quote_plain(m):
+            value = m[2]
+            if not value or value[0] in "'\"|>":
+                return m[0]
+            return m[1] + ': ' + json.dumps(value, ensure_ascii=False)
+        meta = re.sub(r'^(description|annex):[ \t]+(.*?)[ \t]*$',
+                      quote_plain, meta, flags=re.M)
+        try:
+            data = yaml.safe_load(meta)
+        except yaml.YAMLError as exc:
+            raise ValueError(f'invalid front matter: {exc}') from exc
+    if not isinstance(data, dict):
+        raise ValueError('front matter must be a mapping')
     return text[:match.start(1)] + meta + text[match.end(1):]
 
 
@@ -179,7 +184,7 @@ def build(root=ROOT, output=None, strict=False):
                 f'- [{name}]({relative(skills[name], p)})' for name in sorted(related[p.parent.name])) + '\n'
     for p, text in list(documents.items()):
         # Generated views have no editable source; overview aliases edit the canonical README.
-        if not text.startswith('---\n'):
+        if not re.match(r'^---[ \t]*\r?\n', text):
             documents[p] = f'---\nedit_uri: {p.as_posix()}\n---\n\n' + text
     documents.update({p: '---\nedit_uri: ""\n---\n\n' + text for p, text in generated.items()})
     broken = []

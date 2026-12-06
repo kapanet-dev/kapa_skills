@@ -18,19 +18,33 @@ import yaml
 
 class SiteTests(unittest.TestCase):
     def test_front_matter_yaml(self):
-        values = ['영: 토지 보상', '[별표 1] 기준', '# 제목', '큰 "따옴표"와 작은 \'따옴표\'', '한글']
+        values = ['영: 토지 보상', '[별표 1] 기준', '큰 "따옴표": 작은 \'따옴표\'']
         for value in values:
             with self.subTest(value=value):
                 text = '---\ndescription: ' + value + '\n---\n본문\n'
                 staged = site.normalize_front_matter(text)
                 self.assertEqual(yaml.safe_load(staged.split('---\n')[1])['description'], value)
                 self.assertTrue(staged.endswith('---\n본문\n'))
-        for value in ['"이미 인용: 값"', "'이미 인용: 값'", '|\n  첫 줄\n  둘째 줄']:
+        for value in ['"이미 인용: 값"', "'이미 인용: 값'", '|\n  첫 줄\n  둘째 줄', '한글']:
             text = '---\ndescription: ' + value + '\n---\n본문\n'
             self.assertEqual(site.normalize_front_matter(text), text)
             self.assertIsInstance(yaml.safe_load(text.split('---\n')[1])['description'], str)
         with self.assertRaises(ValueError):
             site.normalize_front_matter('---\nother: [invalid\n---\n본문')
+
+    def test_front_matter_delimiters_and_line_endings(self):
+        for opener in ['---', '--- \t']:
+            for closer in ['---', '---  ', '...\t']:
+                text = f'{opener}\ndescription: alpha\n{closer}\nBody\n'
+                self.assertEqual(site.normalize_front_matter(text), text)
+                self.assertEqual(site.normalize_front_matter(text.replace('\n', '\r\n')), text)
+        text = '---\ndescription:\t[별표 1] 기준  \t\n... \nBody\n'
+        result = site.normalize_front_matter(text)
+        self.assertEqual(yaml.safe_load(result.split('\n...')[0][4:])['description'], '[별표 1] 기준')
+        block = '---\ndescription:   |\n  첫 줄\n  둘째 줄\n---\nBody\n'
+        self.assertEqual(site.normalize_front_matter(block), block)
+        comment = '---\ndescription: # comment\n---\nBody\n'
+        self.assertEqual(site.normalize_front_matter(comment), comment)
 
     def test_links(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -107,6 +121,8 @@ class SiteTests(unittest.TestCase):
                 p = root / name
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(text, encoding='utf-8')
+            files['NOTICE.md'] = '--- \ndescription: 영: 토지\n...  \n본문\n'
+            (root / 'NOTICE.md').write_text(files['NOTICE.md'], encoding='utf-8')
             tracked = {Path(p) for p in files}
             with patch.object(site, 'tracked_files', return_value=tracked), contextlib.redirect_stdout(io.StringIO()):
                 with self.assertRaisesRegex(ValueError, 'broken local links'):
@@ -118,6 +134,9 @@ class SiteTests(unittest.TestCase):
             self.assertGreater(count, 4)
             staged = root / '.site-src'
             self.assertIn('관련 스킬', (staged / '00-kapa-start/SKILL.md').read_text(encoding='utf-8'))
+            notice = (staged / 'NOTICE.md').read_text(encoding='utf-8')
+            self.assertTrue(notice.startswith('--- \n'))
+            self.assertEqual(yaml.safe_load(notice.split('\n...')[0][5:])['description'], '영: 토지')
             self.assertIn('edit_uri: README.md', (staged / 'overview.md').read_text(encoding='utf-8'))
             index = (staged / 'index.md').read_text(encoding='utf-8')
             self.assertIn('<!-- SPDX-License-Identifier: AGPL-3.0-only -->', index)
