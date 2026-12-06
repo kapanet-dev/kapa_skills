@@ -116,24 +116,28 @@ def normalize_front_matter(text, source):
             return text
     except yaml.YAMLError:
         pass
-    if match:
-        def quote_invalid(m):
-            value = m[2].strip()
-            if not value or value[0] in "'\"|>" or value.startswith('#'):
-                return m[0]
-            try:
-                parsed = yaml.load('k: ' + value, Loader=SafeLoader)['k']
-                if isinstance(parsed, str) or value[0] in '[{' or isinstance(parsed, (int, float)):
-                    return m[0]
-            except yaml.YAMLError:
-                pass
+    repaired_lines = 0
+
+    def quote_invalid(m):
+        # Quote only a value that is itself invalid YAML; valid values of any type stay byte-identical.
+        nonlocal repaired_lines
+        value = m[2].strip()
+        if not value or value[0] in "'\"|>" or value.startswith('#'):
+            return m[0]
+        try:
+            yaml.load('k: ' + value, Loader=SafeLoader)
+            return m[0]
+        except yaml.YAMLError:
+            repaired_lines += 1
             return m[1] + ' ' + json.dumps(value, ensure_ascii=False)
-        repaired = re.sub(r'^([A-Za-z0-9_-]+:)[ \t]+(.*)$', quote_invalid,
-                          match[1], flags=re.M)
-        text = text[:match.start(1)] + repaired + text[match.end(1):]
-        body, meta = get_data(text)
-        if not meta:
-            raise ValueError(f'{source}: invalid front matter')
+    repaired = re.sub(r'^([A-Za-z0-9_-]+:)[ \t]+(.*)$', quote_invalid, match[1], flags=re.M)
+    if not repaired_lines:
+        # Not repairable metadata (e.g. a leading rule plus a Setext heading): MkDocs keeps it as body.
+        return text
+    text = text[:match.start(1)] + repaired + text[match.end(1):]
+    body, meta = get_data(text)
+    if not meta:
+        raise ValueError(f'{source}: invalid front matter')
     return text
 
 

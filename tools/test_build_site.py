@@ -43,6 +43,14 @@ class SiteTests(unittest.TestCase):
         text = '--- \t\n\n# Guide\n'
         result = site.normalize_front_matter(text, 'guide.md')
         self.assertEqual(result, text)
+        # A leading rule followed by a Setext heading is body text for MkDocs, not broken metadata.
+        setext = '---\n\nRevision history\n---\n\nFirst edition.\n'
+        self.assertEqual(site.normalize_front_matter(setext, 'history.md'), setext)
+
+    def test_repair_quotes_only_invalid_values(self):
+        text = '---\ntitle: [Annex 1] Criteria\nedit_uri: null\npdf_flseq: 144249475\n---\nBody\n'
+        _, meta = get_data(site.normalize_front_matter(text, 'annex.md'))
+        self.assertEqual(meta, {'title': '[Annex 1] Criteria', 'edit_uri': None, 'pdf_flseq': 144249475})
 
     def test_valid_yaml_preserved(self):
         for text in ['---\n{}\n---\nBody\n',
