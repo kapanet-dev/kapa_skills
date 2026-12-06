@@ -13,6 +13,8 @@ import subprocess
 import sys
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from markdown_prose import prose_parts
 
@@ -102,6 +104,29 @@ def law_index(index):
     return '\n'.join(lines) + '\n'
 
 
+def normalize_front_matter(text):
+    """Repair legacy plain descriptions and reject any remaining invalid YAML."""
+    match = re.match(r'\A---\n(.*?)\n---\n', text, re.S)
+    if not match:
+        if text.startswith('---\n'):
+            raise ValueError('unterminated front matter')
+        return text
+    meta = match[1]
+    def quote_plain(m):
+        value = m[2]
+        if not value or value[0] in "'\"|>":
+            return m[0]
+        return m[1] + ': ' + json.dumps(value, ensure_ascii=False)
+    meta = re.sub(r'^(description|annex): (.*)$', quote_plain, meta, flags=re.M)
+    try:
+        data = yaml.safe_load(meta)
+        if not isinstance(data, dict):
+            raise ValueError('front matter must be a mapping')
+    except yaml.YAMLError as exc:
+        raise ValueError(f'invalid front matter: {exc}') from exc
+    return text[:match.start(1)] + meta + text[match.end(1):]
+
+
 def build(root=ROOT, output=None, strict=False):
     root = root.resolve()
     output = (output or root / '.site-src').resolve()
@@ -158,7 +183,8 @@ def build(root=ROOT, output=None, strict=False):
             documents[p] = f'---\nedit_uri: {p.as_posix()}\n---\n\n' + text
     documents.update({p: '---\nedit_uri: ""\n---\n\n' + text for p, text in generated.items()})
     broken = []
-    rendered = {pages[p]: rewrite_links(text, p, root, pages, tracked, broken) for p, text in documents.items()}
+    rendered = {pages[p]: normalize_front_matter(rewrite_links(text, p, root, pages, tracked, broken))
+                for p, text in documents.items()}
     for issue in broken:
         print(issue)
     if strict and broken:

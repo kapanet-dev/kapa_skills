@@ -13,8 +13,25 @@ from tools import build_site as site
 from tools import graph, site_hooks, validate
 from types import SimpleNamespace
 
+import yaml
+
 
 class SiteTests(unittest.TestCase):
+    def test_front_matter_yaml(self):
+        values = ['영: 토지 보상', '[별표 1] 기준', '# 제목', '큰 "따옴표"와 작은 \'따옴표\'', '한글']
+        for value in values:
+            with self.subTest(value=value):
+                text = '---\ndescription: ' + value + '\n---\n본문\n'
+                staged = site.normalize_front_matter(text)
+                self.assertEqual(yaml.safe_load(staged.split('---\n')[1])['description'], value)
+                self.assertTrue(staged.endswith('---\n본문\n'))
+        for value in ['"이미 인용: 값"', "'이미 인용: 값'", '|\n  첫 줄\n  둘째 줄']:
+            text = '---\ndescription: ' + value + '\n---\n본문\n'
+            self.assertEqual(site.normalize_front_matter(text), text)
+            self.assertIsInstance(yaml.safe_load(text.split('---\n')[1])['description'], str)
+        with self.assertRaises(ValueError):
+            site.normalize_front_matter('---\nother: [invalid\n---\n본문')
+
     def test_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
