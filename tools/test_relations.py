@@ -45,6 +45,8 @@ class RegistryTests(unittest.TestCase):
         route = R.record('routes_to', R.ENTRY, 'skill/workflow-do', self.entry, '입구',
                          '- [절차](../workflows/workflow-do/SKILL.md)', 'confirmed')
         route['when'] = '사례가 해당할 때'
+        route['route_basis'] = dict(path=self.proc, clause_id='절차', quote='이 사례의 처리 순서를 확인한다.')
+        self.write(self.proc, '# 절차\n\n이 사례의 처리 순서를 확인한다.\n- [내용](../../content/goal/SKILL.md)\n')
         self.data('00-kapa-start/relations.json', [route])
         registry = R.Registry(self.root)
         edges, orphans, dead = registry.build()
@@ -115,6 +117,100 @@ class RegistryTests(unittest.TestCase):
             registry.build()
             self.assertTrue(any('under a real heading' in e for e in registry.errors))
 
+    def test_route_basis_required_only_for_confirmed_routes_without_original(self):
+        edge = R.record('routes_to', R.ENTRY, 'skill/workflow-do', self.entry, '입구',
+                        '[절차](../workflows/workflow-do/SKILL.md)', 'confirmed')
+        edge['when'] = '사례가 해당할 때'
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertIn('requires route_basis', registry.errors[0])
+        edge['route_basis'] = dict(path=self.proc, clause_id='절차', quote='사용 범위')
+        self.write('workflows/workflow-do/source.md', '# 원문\n')
+        for inappropriate in (edge, dict(edge, status='candidate'),
+                              dict(self.same_rule(), route_basis=edge['route_basis'])):
+            with self.subTest(inappropriate=inappropriate):
+                registry = R.Registry(self.root)
+                registry.lint(inappropriate)
+                self.assertTrue(any('route_basis allowed only' in error for error in registry.errors))
+        edge.pop('route_basis')
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertEqual(registry.errors, [])
+
+    def test_destination_basis_must_be_owned_unique_and_in_prose(self):
+        edge = R.record('routes_to', R.ENTRY, 'skill/workflow-do', self.entry, '입구',
+                        '[절차](../workflows/workflow-do/SKILL.md)', 'confirmed')
+        quote = '이 사례에서 절차를 확인한다.'
+        edge['when'] = '사례가 해당할 때'
+        edge['route_basis'] = dict(path=self.proc, clause_id='언제 읽나', quote=quote)
+        for body in (f'---\nname: x\n## 언제 읽나\n{quote}\n---\n',
+                     f'## 언제 읽나\n## 다른 절\n{quote}',
+                     f'## 언제 읽나\n### 하위 절\n{quote}',
+                     f'## 언제 읽나\n{quote}\n## 언제 읽나 ##\n다른 설명',
+                     f'## 언제 읽나\n<!-- BEGIN GENERATED:topics -->\n{quote}\n<!-- END GENERATED:topics -->',
+                     f'## 언제 읽나\n<!--\n{quote}\n-->',
+                     f'## 언제 읽나\n```text\n{quote}\n```',
+                     f'## 언제 읽나\n- ~~~text\n  {quote}\n  ~~~',
+                     f'## 언제 읽나\n    {quote}',
+                     f'## 언제 읽나\n예: `{quote}`',
+                     f'## 언제 읽나\n<pre>\n{quote}\n</pre>',
+                     f'## 언제 읽나\n### {quote}'):
+            with self.subTest(body=body):
+                self.write(self.proc, body)
+                registry = R.Registry(self.root)
+                registry.lint(edge)
+                self.assertIn('unique heading', registry.errors[0])
+        self.write(self.proc, f'# 절차\n\n{quote}\n## 다른 절\n다른 설명')
+        edge['route_basis']['clause_id'] = '절차'
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertEqual(registry.errors, [])
+        for path in (self.entry, 'https://example.invalid/SKILL.md', 'C:/outside/SKILL.md',
+                     f'../{self.proc}', f'./{self.proc}', 'workflows/workflow-do/source.md'):
+            with self.subTest(path=path):
+                registry = R.Registry(self.root)
+                registry.lint(dict(edge, route_basis=dict(edge['route_basis'], path=path)))
+                self.assertIn('expected registered destination basis path', registry.errors[0])
+
+    def test_lookup_basis_must_be_independent_and_link_its_own_table(self):
+        path = 'workflows/workflow-appraisal/SKILL.md'
+        table = 'workflows/workflow-appraisal/facets.md'
+        dst = f'document/{table}'
+        link = f'[조회](../{table})'
+        self.write(self.entry, f'# 입구\nF1–F3을 찾을 때 {link}\n')
+        self.write(table, '# 분류표\nF1–F3만 검색한다.\n')
+        good = 'F1–F3 값으로 [표](facets.md)를 찾는다.'
+        edge = R.record('routes_to', R.ENTRY, dst, self.entry, '입구', link, 'confirmed')
+        edge['when'] = 'F1–F3 값을 찾을 때'
+        for line, quote, error in (
+            (good, good, None),
+            (good, 'F1–F3 값으로', 'link to the registered lookup table'),
+            ('F1–F3 값으로 [표](terms.md)를 찾는다.', '[표](terms.md)', 'link to the registered lookup table'),
+            ('F1–F3 값으로 `[표](facets.md)`라는 예시를 쓴다.', '[표](facets.md)', 'unique heading'),
+            ('F1–F3에서 \\[표](facets.md)라고 쓴다.', '[표](facets.md)라고 쓴다.', 'link to the registered lookup table'),
+            (r'\[표](facets.md)라고 쓴다. 실제로는 [표](facets.md) 참조.', '[표](facets.md)라고 쓴다.',
+             'link to the registered lookup table'),
+        ):
+            with self.subTest(line=line, quote=quote):
+                self.write(path, f'# 절차\n{line}\n')
+                registry = R.Registry(self.root)
+                edge['route_basis'] = dict(path=path, clause_id='절차', quote=quote)
+                registry.lint(edge)
+                if error:
+                    self.assertIn(error, registry.errors[0])
+                else:
+                    self.assertEqual(registry.errors, [])
+        self.write(path, f'# 절차\n{good}\n')
+        edge.update(R.record('routes_to', 'skill/workflow-appraisal', dst, path, '절차', good, 'confirmed'))
+        edge['route_basis'] = dict(path=path, clause_id='절차', quote=good)
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertIn('different documents', registry.errors[0])
+        edge['route_basis'] = dict(path=table, clause_id='분류표', quote='F1–F3만 검색한다.')
+        registry = R.Registry(self.root)
+        registry.lint(edge)
+        self.assertIn('expected registered destination basis path', registry.errors[0])
+
     def test_confirmed_route_quote_names_its_destination_not_a_neighbor(self):
         folder = 'workflows/workflow-appraisal'
         source = f'{folder}/facets.md'
@@ -125,6 +221,7 @@ class RegistryTests(unittest.TestCase):
         self.write(source, f'# 조회표\n## 물건\n{row}\n')
         for name in ('asset-vehicle', 'asset-aircraft'):
             self.write(f'content/{name}/SKILL.md', f'# {name}\n')
+        self.write('content/asset-aircraft/source.md', '# 원문\n')
         for quote, valid in [(first, False), ('물건', False), (second, True), (row, True)]:
             with self.subTest(quote=quote):
                 registry = R.Registry(self.root)
