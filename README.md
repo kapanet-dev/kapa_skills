@@ -12,6 +12,18 @@
 | [appraisal-practice-standards](appraisal-practice-standards/README.md) | 「감정평가 실무기준」(국토교통부고시 제2023-522호) [100]–[900] 전 조항. 입구 1 + 작업 절차 4 + 내용 스킬 41 | [00-practice-standards-start](appraisal-practice-standards/00-practice-standards-start/SKILL.md) |
 | [laws](laws/README.md) | 관계법령. A층(전문): 토지보상법, 감정평가법·감정평가에 관한 규칙, 부동산공시법, 국토계획법, 도시정비법. B층: 실무기준·토지보상법 시행규칙이 인용한 다른 법령 조항. 주제 스킬 80 + 입구 | [00-laws-start](laws/00-laws-start/SKILL.md) |
 
+## 내 업무 → 첫 스킬 → 확인할 원문
+
+설치 없이 [GitHub](https://github.com/kapanet/kapa_skills)나 [GitHub Pages](https://kapanet.github.io/kapa_skills/)에서 읽을 수 있다. 아래는 **일반 관행(검증 필요)**에 따른 출발점이다. [실무자 시작 안내](docs/PRACTITIONER.md)에서 원문 확인 경로와 시장자료의 범위를 함께 볼 수 있다.
+
+| 내 업무 | 첫 스킬 | 확인할 원문 |
+|---|---|---|
+| 감정평가 | [workflow-appraisal](appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md) | [실무기준 원문](appraisal-practice-standards/foundations/foundation-engagement/source.md) [300-3]·[300-4], 해당 물건의 실무기준 |
+| 보상평가 | [workflow-compensation-chain](laws/workflow-compensation-chain/SKILL.md) | 사업별 근거법, [토지보상법 제67조·제68조](laws/land-compensation-act/lca-compensation-principles/source.md), 보상 유형별 실무기준 |
+| 담보평가 | [overlay-collateral](appraisal-practice-standards/overlays/purpose/overlay-collateral/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-collateral/source.md) [710], 의뢰서 |
+| 경매평가 | [overlay-auction](appraisal-practice-standards/overlays/purpose/overlay-auction/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-auction/source.md) [720], 법원 의뢰서·기록 |
+| 평가서 검토 | [workflow-report-review](appraisal-practice-standards/workflows/workflow-report-review/SKILL.md) | [실무기준 원문](appraisal-practice-standards/foundations/foundation-appraisal-report/source.md) [500-3]·[500-4], 목적·물건별 적용 규정 |
+
 ## 에이전트가 이 저장소를 쓰는 방법
 
 규칙은 두 갈래로 분리되어 있고 섞지 않는다(`tools/validate.py` 가 검사).
