@@ -20,6 +20,8 @@
 
 ## 시장자료: 무엇을 보여 주는가
 
+서울 아파트 실거래를 조회해 채택·배제 사유를 남기려면 [거래사례 비교표 안내](PRACTITIONER-COMPARABLES.md)를 참고한다.
+
 | 공개 데이터 | 범위·단위 | 제공기관·출처 |
 |---|---|---|
 | [kapa-market-data](https://huggingface.co/datasets/pacappkor/kapa-market-data) | 서울 아파트 개별 실거래 | 국토교통부 / 공공데이터포털 |

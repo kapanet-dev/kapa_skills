@@ -19,6 +19,7 @@
 | 내 업무 | 첫 스킬 | 확인할 원문 |
 |---|---|---|
 | 감정평가 | [workflow-appraisal](appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md) | [실무기준 원문](appraisal-practice-standards/foundations/foundation-engagement/source.md) [300-3]·[300-4], 해당 물건의 실무기준 |
+| 서울 아파트 거래사례 정리 | [거래사례 비교표 안내](docs/PRACTITIONER-COMPARABLES.md) | [구분소유 부동산 실무기준 원문](appraisal-practice-standards/assets/real-estate/asset-condominium/source.md) [610-3.1] |
 | 보상평가 | [workflow-compensation-chain](laws/workflow-compensation-chain/SKILL.md) | 사업별 근거법, [토지보상법 제67조·제68조](laws/land-compensation-act/lca-compensation-principles/source.md), 보상 유형별 실무기준 |
 | 담보평가 | [overlay-collateral](appraisal-practice-standards/overlays/purpose/overlay-collateral/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-collateral/source.md) [710], 의뢰서 |
 | 경매평가 | [overlay-auction](appraisal-practice-standards/overlays/purpose/overlay-auction/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-auction/source.md) [720], 법원 의뢰서·기록 |
