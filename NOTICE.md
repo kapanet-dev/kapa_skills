@@ -1,9 +1,9 @@
 # 라이선스와 출처
 
-## 이 저장소의 라이선스: GNU GPL v3.0
+## 이 저장소의 라이선스: GNU Affero General Public License v3.0
 
-이 저장소는 [GNU General Public License v3.0](LICENSE)(GPL-3.0-only)으로 배포한다.
-다음 자료는 편집·창작물로서 저작권 보호를 받을 수 있으므로 GPL 의 적용을 받는다.
+이 저장소는 [GNU Affero General Public License v3.0](LICENSE)(AGPL-3.0-only)으로 배포한다.
+다음 자료는 편집·창작물로서 저작권 보호를 받을 수 있으므로 AGPL 의 적용을 받는다.
 
 - 스킬 묶음의 구성: 분류 체계, 폴더·스킬 이름, 조항 배정
 - `SKILL.md` 의 요약·확인사항·함께 읽을 스킬
@@ -12,17 +12,17 @@
 - 문서(README·AGENTS 등)
 - `tools/` 의 코드
 
-이 저장소를 복제·수정해 배포하려면 GPL v3.0 조건을 따른다. 수정본에도 같은 라이선스를 적용하고, 소스를 공개하며, 이 고지를 유지해야 한다.
+이 저장소를 복제·수정해 배포하려면 AGPL-3.0-only 조건을 따른다. 수정본에도 같은 라이선스를 적용하고, 소스를 공개하며, 이 고지를 유지해야 한다.
 
 ```text
 kapa_skills — 감정평가 업무용 에이전트 스킬
 Copyright (C) 2026 pacappkor
 
 This program is free software: you can redistribute it and/or modify it under the terms of the
-GNU General Public License as published by the Free Software Foundation, version 3.
+GNU Affero General Public License as published by the Free Software Foundation, version 3.
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
-the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public
-License for more details. You should have received a copy of the GNU General Public License along with
+the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero General Public
+License for more details. You should have received a copy of the GNU Affero General Public License along with
 this program. If not, see <https://www.gnu.org/licenses/>.
 ```
 
@@ -40,7 +40,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 - 위치: `sources/appraisal-practice-standards/`, 각 스킬의 `source.md`
 
 국가·지방자치단체의 고시·훈령은 「저작권법」 제7조제1호에 따라 이 법에 의한 보호를 받지 못한다.
-따라서 원문 텍스트 자체는 GPL 과 관계없이 누구나 이용할 수 있다. GPL 은 이 저장소가 더한 구성과 창작 부분에 적용된다.
+따라서 원문 텍스트 자체는 AGPL 과 관계없이 누구나 이용할 수 있다. AGPL 은 이 저장소가 더한 구성과 창작 부분에 적용된다.
 
 원문 처리 내역:
 - 내용은 바꾸지 않았다.

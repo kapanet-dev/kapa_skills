@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """저장소 전체 인용 그래프: 모든 스킬의 '나가는 인용'(생성 블록 refs)을 모아 뒤집어,
 각 스킬의 `<!-- BEGIN GENERATED:incoming -->` 블록에 '들어오는 연결'을 쓴다.
 어느 스킬에서 출발해도 양방향으로 이동할 수 있게 하는 것이 목적이다

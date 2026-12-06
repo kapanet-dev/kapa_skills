@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """법령 구조 분석 공용 함수: 조문 키 정렬, 상위 법령 조문 연결(위임 추적), 인용 추출."""
 import re
 

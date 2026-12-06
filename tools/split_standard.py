@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """「감정평가 실무기준」 원문 텍스트를 스킬 단위로 나눠 각 스킬 폴더에 source.md 를 쓰고,
 SKILL.md 의 자동 생성 블록(조항 목차·참조 관계)을 갱신한다.
 

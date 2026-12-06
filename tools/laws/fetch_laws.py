@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """카탈로그(tools/laws/catalog.json)의 법령을 국가법령정보센터에서 받아 sources/laws/ 에 저장하거나, 최신 여부를 확인한다.
 
 usage:

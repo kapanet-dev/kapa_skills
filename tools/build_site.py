@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Stage tracked Markdown for MkDocs without modifying canonical documents."""
 import argparse
 from collections import defaultdict
@@ -18,7 +18,7 @@ from markdown_prose import prose_parts
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'https://github.com/pacappkor/kapa_skills'
-HEADER = '<!-- SPDX-License-Identifier: GPL-3.0-only -->\n\n'
+HEADER = '<!-- SPDX-License-Identifier: AGPL-3.0-only -->\n\n'
 INLINE = re.compile(r'(!?\[[^\]\n]*\]\()(?P<url><[^>]+>|[^\s)]+)(?P<tail>[^\n)]*\))')
 REFERENCE = re.compile(r'(?m)^( {0,3}\[[^\]\n]+\]:\s*)(?P<url><[^>]+>|\S+)')
 HTML_URL = re.compile(r'(?P<prefix>\b(?:href|src)=[\"\x27])(?P<url>[^\"\x27]+)', re.I)

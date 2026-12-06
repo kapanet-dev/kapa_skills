@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """공익사업 근거법(C층) 연결 조항 스캔.
 
 토지보상법 별표(제4조제8호 관련)에 열거된 법률 가운데 A층에 없는 법률을 받아,

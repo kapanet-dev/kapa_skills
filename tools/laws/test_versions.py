@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Offline regression tests for histories, date selection, and Markdown prose."""
 import datetime, io, json, pathlib, sys, tempfile, unittest
 from unittest.mock import patch

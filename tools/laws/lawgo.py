@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """국가법령정보센터(law.go.kr) 현행 법령 수집·파싱 공용 모듈.
 
 - resolve(name): 법령명(띄어쓰기 무관) → 현행 lsiSeq·시행일(efYd)·공포정보
