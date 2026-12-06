@@ -107,17 +107,23 @@ def law_index(index):
 
 def normalize_front_matter(text, source):
     """Use MkDocs metadata parsing, repairing invalid legacy scalar values."""
-    text = text.removeprefix('﻿').replace('\r\n', '\n')
-    body, meta = get_data(text)
+    text = text.removeprefix('﻿')
     match = YAML_RE.match(text)
-    if not meta and match:
+    if not match:
+        return text
+    try:
+        if isinstance(yaml.load(match[1], Loader=SafeLoader), dict):
+            return text
+    except yaml.YAMLError:
+        pass
+    if match:
         def quote_invalid(m):
             value = m[2].strip()
             if not value or value[0] in "'\"|>" or value.startswith('#'):
                 return m[0]
             try:
                 parsed = yaml.load('k: ' + value, Loader=SafeLoader)['k']
-                if isinstance(parsed, str) or value[0] in '[{':
+                if isinstance(parsed, str) or value[0] in '[{' or isinstance(parsed, (int, float)):
                     return m[0]
             except yaml.YAMLError:
                 pass
@@ -128,12 +134,7 @@ def normalize_front_matter(text, source):
         body, meta = get_data(text)
         if not meta:
             raise ValueError(f'{source}: invalid front matter')
-    if not meta:
-        return f'---\nedit_uri: {source}\n---\n\n' + text
-    result = '---\n' + yaml.safe_dump(meta, allow_unicode=True, sort_keys=False) + '---\n' + body
-    if get_data(result) != (body, meta):
-        raise ValueError(f'{source}: front matter does not round-trip')
-    return result
+    return text
 
 
 def build(root=ROOT, output=None, strict=False):
@@ -188,6 +189,9 @@ def build(root=ROOT, output=None, strict=False):
                 f'- [{name}]({relative(skills[name], p)})' for name in sorted(related[p.parent.name])) + '\n'
     # Generated views have no editable source; overview aliases edit the canonical README.
     documents = {p: normalize_front_matter(text, p.as_posix()) for p, text in documents.items()}
+    for p, text in list(documents.items()):
+        if not YAML_RE.match(text):
+            documents[p] = f'---\nedit_uri: {p.as_posix()}\n---\n\n' + text
     documents.update({p: '---\nedit_uri: ""\n---\n\n' + text for p, text in generated.items()})
     broken = []
     rendered = {pages[p]: rewrite_links(text, p, root, pages, tracked, broken)
