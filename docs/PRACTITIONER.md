@@ -19,6 +19,8 @@
 
 법령에서 바로 시작할 때는 [관계법령 입구](../laws/00-laws-start/SKILL.md)를 이용한다. 근거를 남길 때는 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)과 [조항 찾기의 인용 상자 예시](../appraisal-practice-standards/workflows/lookup-clause/SKILL.md)를 참고한다.
 
+검토 결과를 회신할 때는 [평가서 검토·회신 양식](../appraisal-practice-standards/workflows/workflow-report-review/reply-template.md)에 평가서 쪽, 근거, 증빙과 미해결 사항을 남긴다. 보상·담보·경매는 해당 특칙의 항목만 연결하며, 이 양식은 법정 적정성 심사를 대신하지 않는다.
+
 ## 시장자료: 무엇을 보여 주는가
 
 서울 아파트 실거래를 조회해 채택·배제 사유를 남기려면 [거래사례 비교표 안내](PRACTITIONER-COMPARABLES.md)를 참고한다.
