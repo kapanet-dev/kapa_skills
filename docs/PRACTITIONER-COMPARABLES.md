@@ -8,8 +8,8 @@
 
 1. **조회.** 대상 부동산과 기준시점을 확인한다. `search_transactions`에 서울 자치구, 거래 유형, 계약일 범위 등을 지정한다. 조회 조건을 기록하고 응답 전체를 JSON으로 저장한다. 여러 페이지라면 같은 조건에서 `next_cursor`를 따라가고 판본이 바뀌면 처음부터 조회한다.
 2. **후보.** 반환된 행은 검토 후보일 뿐이다. 각 행의 계약일·전용면적·층, 취소 표시와 주소 공개 범위를 확인한다. 조회 자료에서 확인할 수 없는 동·호나 거래 조건은 추정해서 채우지 않는다.
-3. **사유 기록.** 응답에서 `record_version_id`를 그대로 옮긴다. 감정평가사가 `채택`·`배제`·`보류` 중 하나를 고르고, 판단의 근거 또는 확인하지 못한 점을 사유에 적는다. `보류`에는 무엇을 확인할지 메모할 수 있다. 판단을 적지 않은 후보는 `미결정`으로 표시된다.
-4. **표.** `kapa-runtime compare-transactions`로 Markdown 또는 CSV를 만든다. 원본 응답·조회 조건·판단 파일·표를 함께 보관한다. 표는 입력 페이지 순서를 유지하고, 출처·판본·관측 시각 및 확인 가능한 수집 정보를 표시한다. [입력 파일과 명령 사용법](https://github.com/kapanet/kapa_runtime/blob/main/docs/COMPARABLES.md)을 참고한다.
+3. **사유 기록.** 응답에서 전체 `record_version_id`를 옮긴다. 같은 ID가 여러 행에 있으면 해당 행의 전체 `source_payload_ref`도 적어 구별한다. 감정평가사가 `채택`·`배제`·`보류` 중 하나를 고르고 근거 또는 확인하지 못한 점을 적는다. 판단을 적지 않은 후보는 `미결정`으로 표시된다.
+4. **표.** `kapa-runtime compare-transactions`로 Markdown 또는 CSV를 만든다. Markdown 기본 표에서 순번과 짧은 키로 표 아래의 자세한 출처를 찾는다. 넓은 표는 `--detail full`을 쓰고, CSV는 항상 전체 열을 담는다. 원본 응답·조회 조건·판단 파일·표를 함께 보관한다. [입력 파일과 명령 사용법](https://github.com/kapanet/kapa_runtime/blob/main/docs/COMPARABLES.md)을 참고한다.
 
 ## 작업 예시 — 합성 자료
 
@@ -26,6 +26,6 @@
 
 ## 수록 범위와 근거 확인
 
-- 최신 수록 월은 잠정치다. 서울 시장자료의 **2025년 10월은 일부 자치구(19개 구)만 수록**됐다. **0행은 거래가 없었다는 뜻이 아니다.** `get_data_coverage`로 해당 지역·월의 미수집 여부를 확인하고, 취소 제외·조회 조건·오류와 구분한다.
+- 최신 수록 월은 잠정치다. 2025-10 일부 자치구 누락 사례가 있었음(판본별로 다름). **0행은 거래가 없었다는 뜻이 아니다.** `get_data_coverage`는 현재 ACTIVE 스냅샷을 읽는다. 반환된 `provenance.manifest_sha256`이 저장한 조회 응답과 같은지 먼저 확인한다. 다르면 그 수록 범위를 표에 적용하지 않는다.
 - 관측 시각과 수집 시각을 공표 시각으로 보지 않는다. 출처·리비전·수집 범위와 확인하지 못한 사항을 함께 기록한다. 표만으로 법적 적용이나 거래사례의 적정성이 검증되지는 않는다.
 - 근거는 [asset-condominium](../appraisal-practice-standards/assets/real-estate/asset-condominium/SKILL.md)이 안내하는 [실무기준 원문](../appraisal-practice-standards/assets/real-estate/asset-condominium/source.md) [610-3.1] 중 [610-3.1.2]·[610-3.1.3]을 대조한다. 대상·목적에 따른 다른 적용 규정은 [평가 수행 절차](../appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md), 적용 판본과 인용은 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)을 참고한다.
