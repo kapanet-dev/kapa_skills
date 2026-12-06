@@ -37,7 +37,10 @@ class SiteTests(unittest.TestCase):
         result = site.normalize_front_matter(text, 'test.md')
         self.assertEqual(get_data(result), ('Body\n', {'description': 'first second', 'annex': '[별표 1] 기준'}))
         with self.assertRaisesRegex(ValueError, 'bad.md'):
-            site.normalize_front_matter('---\nname: bad\nother: [invalid\n  more\n---\n본문', 'bad.md')
+            site.normalize_front_matter('---\nname: bad\ndescription: [invalid\n  more: x\n---\n본문', 'bad.md')
+        # An invalid value outside the legacy plain-text fields is not ours to repair.
+        foreign = '---\nname: x\ntitle: [Annex 1] Criteria\n---\nBody\n'
+        self.assertEqual(site.normalize_front_matter(foreign, 'x.md'), foreign)
 
     def test_thematic_break_is_body(self):
         text = '--- \t\n\n# Guide\n'
@@ -47,13 +50,15 @@ class SiteTests(unittest.TestCase):
         setext = '---\n\nRevision history\n---\n\nFirst edition.\n'
         self.assertEqual(site.normalize_front_matter(setext, 'history.md'), setext)
         for heading in ['---\n\nAnnex: [1] Valuation criteria\n---\n\nFirst edition.\n',
+                        '---\nScope: Land compensation\n\nAnnex: [1] Valuation criteria\n---\n\nFirst edition.\n',
+                        '---\nScope: Land compensation\nAnnex: [1] Valuation criteria\n---\n\nFirst edition.\n',
                         '---\nAnnex: [1] Valuation criteria\n---\n\nFirst edition.\n']:
             self.assertEqual(site.normalize_front_matter(heading, 'annex.md'), heading)
 
     def test_repair_quotes_only_invalid_values(self):
-        text = '---\ntitle: [Annex 1] Criteria\nedit_uri: null\npdf_flseq: 144249475\n---\nBody\n'
+        text = '---\nannex: [Annex 1] Criteria\nedit_uri: null\npdf_flseq: 144249475\n---\nBody\n'
         _, meta = get_data(site.normalize_front_matter(text, 'annex.md'))
-        self.assertEqual(meta, {'title': '[Annex 1] Criteria', 'edit_uri': None, 'pdf_flseq': 144249475})
+        self.assertEqual(meta, {'annex': '[Annex 1] Criteria', 'edit_uri': None, 'pdf_flseq': 144249475})
 
     def test_valid_yaml_preserved(self):
         for text in ['---\n{}\n---\nBody\n',

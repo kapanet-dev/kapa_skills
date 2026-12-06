@@ -105,6 +105,9 @@ def law_index(index):
     return '\n'.join(lines) + '\n'
 
 
+LEGACY_PLAIN_FIELDS = {'description:', 'annex:'}
+
+
 def normalize_front_matter(text, source):
     """Use MkDocs metadata parsing, repairing invalid legacy scalar values."""
     text = text.removeprefix('﻿')
@@ -116,20 +119,21 @@ def normalize_front_matter(text, source):
             return text
     except yaml.YAMLError:
         pass
-    # Repair only blocks that clearly are metadata: no leading blank line, at least two top-level
-    # keys, and every line is a key or an indented continuation. Anything else (e.g. a leading
-    # rule followed by a Setext heading) stays as body, exactly as MkDocs treats it.
+    # Default-deny: repair only the known legacy shape. The block has no blank lines, at least two
+    # top-level keys, every non-indented line is a key or a comment, and every invalid value belongs
+    # to a legacy plain-text field (description, annex). Anything else stays as body, as in MkDocs.
     block_lines = match[1].split('\n')[:-1]
     keys = [line for line in block_lines if re.match(r'[A-Za-z0-9_-]+:([ \t]|$)', line)]
-    if (not block_lines or not block_lines[0].strip() or len(keys) < 2
-            or any(line and not line[0].isspace() and not line.startswith('#') and line not in keys
+    if (not block_lines or any(not line.strip() for line in block_lines) or len(keys) < 2
+            or any(not line[0].isspace() and not line.startswith('#') and line not in keys
                    for line in block_lines)):
         return text
     repaired_lines = 0
+    foreign_invalid = False
 
     def quote_invalid(m):
         # Quote only a value that is itself invalid YAML; valid values of any type stay byte-identical.
-        nonlocal repaired_lines
+        nonlocal repaired_lines, foreign_invalid
         value = m[2].strip()
         if not value or value[0] in "'\"|>" or value.startswith('#'):
             return m[0]
@@ -137,10 +141,13 @@ def normalize_front_matter(text, source):
             yaml.load('k: ' + value, Loader=SafeLoader)
             return m[0]
         except yaml.YAMLError:
+            if m[1] not in LEGACY_PLAIN_FIELDS:
+                foreign_invalid = True
+                return m[0]
             repaired_lines += 1
             return m[1] + ' ' + json.dumps(value, ensure_ascii=False)
     repaired = re.sub(r'^([A-Za-z0-9_-]+:)[ \t]+(.*)$', quote_invalid, match[1], flags=re.M)
-    if not repaired_lines:
+    if not repaired_lines or foreign_invalid:
         # Not repairable metadata (e.g. a leading rule plus a Setext heading): MkDocs keeps it as body.
         return text
     text = text[:match.start(1)] + repaired + text[match.end(1):]
