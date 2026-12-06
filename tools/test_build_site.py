@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Small offline fixtures for the site staging contract."""
 import contextlib
 import io
@@ -102,7 +102,9 @@ class SiteTests(unittest.TestCase):
             staged = root / '.site-src'
             self.assertIn('관련 스킬', (staged / '00-kapa-start/SKILL.md').read_text(encoding='utf-8'))
             self.assertIn('edit_uri: README.md', (staged / 'overview.md').read_text(encoding='utf-8'))
-            self.assertIn('[저장소 안내](overview.md)', (staged / 'index.md').read_text(encoding='utf-8'))
+            index = (staged / 'index.md').read_text(encoding='utf-8')
+            self.assertIn('<!-- SPDX-License-Identifier: AGPL-3.0-only -->', index)
+            self.assertIn('[저장소 안내](overview.md)', index)
             self.assertEqual((root / 'README.md').read_text(encoding='utf-8'), '# Home\n')
             with self.assertRaises(ValueError):
                 site.build(root, root / 'canonical', strict=True)

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Test the selector extracted from the workflow, without running event handling."""
 import ast
 import os

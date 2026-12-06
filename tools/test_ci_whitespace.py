@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Normal and empty-tree diffs exclude verbatim artifacts, not authored files."""
 from pathlib import Path
 import os

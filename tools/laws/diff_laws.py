@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """법령 갱신 후 조문 단위 변경 목록: git 의 기준 커밋(기본 HEAD)에 있는 sources/laws/<컬렉션>/<level>.json 과
 작업 트리의 같은 파일을 비교해, 신설·삭제·내용 변경·제목 변경 조문과 별표 변경을 주제 스킬과 함께 보여 준다.
 

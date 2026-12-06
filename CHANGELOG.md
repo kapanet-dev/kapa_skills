@@ -10,6 +10,8 @@
 
 ## [Unreleased]
 
+- 라이선스 GPL-3.0-only → AGPL-3.0-only (2026-12-06)
+
 - MkDocs Material 사이트, 원본을 보존하는 임시 문서 생성기·색인·관련 링크, 전 페이지 면책 공지와 Pages 배포/PR 빌드 및 회귀 테스트를 추가했다.
 
 - `.github/CODEOWNERS` 에 기본 검토 소유자를 지정하고 CI 외부 액션을 동일 주 버전의 릴리스 커밋 SHA 로 고정했다.

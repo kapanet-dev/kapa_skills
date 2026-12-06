@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """법령 조문 → 법령 스킬 색인. 다른 생성기(실무기준 split_standard.py 등)가 본문의 법령 인용을 스킬 링크로 바꿀 때 쓴다.
 
 find_law_refs(text, aliases) → [(인용 표기, 'laws/<컬렉션>/<스킬>')]

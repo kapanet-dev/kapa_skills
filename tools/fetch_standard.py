@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """국가법령정보센터(law.go.kr)에서 「감정평가 실무기준」 본문을 받아 텍스트로 저장한다.
 
 usage: python -I tools/fetch_standard.py [admRulSeq] [admRulId]

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """Locate Markdown prose, leaving fenced blocks and backtick code spans intact."""
 import re
 

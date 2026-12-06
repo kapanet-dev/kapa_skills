@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """별표 가공 준비: 스킬에 수록되는 별표마다 원본 PDF 를 받아 페이지 이미지로 렌더링하고 작업 목록을 만든다.
 가공(표·목록 마크다운화)은 사람이나 에이전트가 페이지 이미지를 보고 한다. 결과물 위치와 형식은 아래 TARGET 참고.
 

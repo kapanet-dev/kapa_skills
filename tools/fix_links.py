@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """스킬 간 링크를 스킬 이름 기준으로 다시 계산한다 (폴더를 옮긴 뒤 실행).
 
 usage: python -I tools/fix_links.py

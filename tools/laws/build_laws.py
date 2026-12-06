@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """법령 컬렉션 생성기: sources/laws/ 의 원문과 tools/laws/topics/<컬렉션>.json 배정표로
 laws/<컬렉션>/<prefix>-<slug>/{SKILL.md,source.md} 와 입구 스킬의 생성 블록을 만든다.
 

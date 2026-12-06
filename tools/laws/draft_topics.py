@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# SPDX-License-Identifier: GPL-3.0-only
+# SPDX-License-Identifier: AGPL-3.0-only
 """배정표 초안 생성: 법의 장(章)(조문이 많으면 절)을 주제로 삼고, 시행령·시행규칙 조문을
 '법 제N조' 인용 → 같은 이름의 장 → 바로 앞 조문의 주제 순으로 붙인다. 결과는 사람이 검토해 slug·제목·범위를 고친다.
 

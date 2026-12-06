@@ -76,7 +76,7 @@ python -I tools/validate.py                 # 구조·링크·입구/workflows �
 
 ## 라이선스
 
-저장소는 GPL-3.0-only 다([LICENSE](LICENSE), [NOTICE.md](NOTICE.md)).
-- 새 코드 파일에는 `SPDX-License-Identifier: GPL-3.0-only` 를 단다.
-- GPL 과 호환되지 않는 조건의 외부 자료(교재, 유료 해설 등)는 넣지 않는다.
+저장소는 AGPL-3.0-only 다([LICENSE](LICENSE), [NOTICE.md](NOTICE.md)).
+- 새 코드 파일에는 `SPDX-License-Identifier: AGPL-3.0-only` 를 단다.
+- AGPL 과 호환되지 않는 조건의 외부 자료(교재, 유료 해설 등)는 넣지 않는다.
 - 원문 고시는 저작권 보호 대상이 아니다. 다만 출처(고시 번호·국가법령정보센터 URL)는 항상 밝힌다.
