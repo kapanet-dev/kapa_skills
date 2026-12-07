@@ -9,7 +9,7 @@
 1. **조회.** 대상 부동산과 기준시점을 확인한다. `search_transactions`에 서울 자치구, 거래 유형, 계약일 범위 등을 지정한다. 조회 조건을 기록하고 응답 전체를 JSON으로 저장한다. 여러 페이지라면 같은 조건에서 `next_cursor`를 따라가고 판본이 바뀌면 처음부터 조회한다.
 2. **후보.** 반환된 행은 검토 후보일 뿐이다. 각 행의 계약일·전용면적·층, 취소 표시와 주소 공개 범위를 확인한다. 조회 자료에서 확인할 수 없는 동·호나 거래 조건은 추정해서 채우지 않는다.
 3. **사유 기록.** 응답에서 전체 `record_version_id`를 옮긴다. 같은 ID가 여러 행에 있으면 해당 행의 전체 `source_payload_ref`도 적어 구별한다. 감정평가사가 `채택`·`배제`·`보류` 중 하나를 고르고 근거 또는 확인하지 못한 점을 적는다. 판단을 적지 않은 후보는 `미결정`으로 표시된다.
-4. **표.** `kapa-runtime compare-transactions`로 Markdown 또는 CSV를 만든다. Markdown 기본 표에서 순번과 짧은 키로 표 아래의 자세한 출처를 찾는다. 넓은 표는 `--detail full`을 쓰고, CSV는 항상 전체 열을 담는다. 원본 응답·조회 조건·판단 파일·표를 함께 보관한다. [입력 파일과 명령 사용법](https://github.com/kapanet/kapa_runtime/blob/main/docs/COMPARABLES.md)을 참고한다.
+4. **표.** `kapa-runtime compare-transactions`로 Markdown 또는 CSV를 만든다. Markdown 기본 표에서 순번과 짧은 키로 표 아래의 자세한 출처를 찾는다. 넓은 표는 `--detail full`을 쓰고, CSV는 항상 전체 열을 담는다. 원본 응답·조회 조건·판단 파일·표를 함께 보관한다. [입력 파일과 명령 사용법](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/COMPARABLES.md)을 참고한다.
 
 ## 작업 예시 — 합성 자료
 
