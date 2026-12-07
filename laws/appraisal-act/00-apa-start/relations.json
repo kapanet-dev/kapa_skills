@@ -1,0 +1,146 @@
+[
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-appraisal-basics](../apa-appraisal-basics/SKILL.md) | 감정평가의 기준·직무·의뢰 — 토지 감정평가 기준(공시지가), 기준제정기관, 평가의뢰기관, 감정평가법인등 추천 | 법 3–5조 · 영 3–5조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-appraisal-basics",
+    "type": "routes_to",
+    "when": "감정평가법인등이 개별 토지를 감정평가할 때 적용하는 표준지공시지가 기준과 적정 실거래가 등의 예외 또는 감정평가 의뢰·추천의 법적 요건을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-appraisal-report-review](../apa-appraisal-report-review/SKILL.md) | 감정평가서·심사·적정성 검토·타당성조사·표본조사·정보체계 | 법 6–9조 · 영 6–8의2조 · 규칙 2–6조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-appraisal-report-review",
+    "type": "routes_to",
+    "when": "감정평가서의 법적 발급·보존 요건, 발급 전 법인 내부 심사, 발급 후 외부 적정성 검토 또는 장관의 타당성조사를 구분하여 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-rule-principles-procedure](../apa-rule-principles-procedure/SKILL.md) | 감정평가에 관한 규칙 — 총칙·의무·적용범위, 시장가치·현황·개별물건 기준 원칙, 절차, 기본적 사항, 대상물건 확인, 감정평가방식과 시산가액 조정 | 평가규칙 1–12조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-rule-principles-procedure",
+    "type": "routes_to",
+    "when": "다른 법령의 특칙을 먼저 확인한 뒤 감정평가에 관한 규칙에 따른 시장가치·현황·개별물건 원칙과 예외, 기준시점, 실지조사 또는 평가 절차를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-rule-methods-by-object](../apa-rule-methods-by-object/SKILL.md) | 감정평가에 관한 규칙 — 물건별 감정평가방법(토지·건물·일괄·산림·과수원·공장재단·광업재단·자동차 등·동산·임대료·무형자산·유가증권·가치하락분·그 밖의 물건) | 평가규칙 14–26조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-rule-methods-by-object",
+    "type": "routes_to",
+    "when": "감정평가에 관한 규칙에서 대상물건별 주된 평가방법을 결정할 때 읽으며, 토지는 감정평가법 제3조의 본문·단서에 따라 공시지가기준법과 거래사례비교법을 구분한다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-rule-report-advisory](../apa-rule-report-advisory/SKILL.md) | 감정평가에 관한 규칙 — 감정평가서 작성·전자문서 발급, 조언·정보 제공, 그 밖의 감정평가 기준, 규제의 재검토 | 평가규칙 13–13의2, 27–29조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-rule-report-advisory",
+    "type": "routes_to",
+    "when": "감정평가에 관한 규칙상 평가서의 필수 기재사항과 전자문서 발급 또는 토지등 이용·개발 조언과 정보 제공의 근거를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-appraisal-corporation](../apa-appraisal-corporation/SKILL.md) | 감정평가법인 — 설립·해산·자본금·인가취소, 합병·정관변경 | 법 29–32조 · 영 24–29조 · 규칙 20–23조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-appraisal-corporation",
+    "type": "routes_to",
+    "when": "감정평가법인의 설립·인가·등기 통보, 인원·자본금, 합병·정관 변경·해산을 확인하거나, 제29조에 따른 감정평가법인의 설립인가 취소 또는 감정평가법인등의 업무정지 요건·기준을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-appraiser-qualification](../apa-appraiser-qualification/SKILL.md) | 감정평가법인등의 업무, 감정평가사 자격·결격·자격취소, 시험·일부면제·부정행위, 실무수습·교육연수 | 법 10–16조 · 영 9–16의2조 · 규칙 7–12의2조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-appraiser-qualification",
+    "type": "routes_to",
+    "when": "감정평가법인등의 업무 범위, 감정평가사 자격·결격·취소, 시험·면제·부정행위 제재·자격증 발급 또는 실무수습·교육연수의 요건을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-association](../apa-association/SKILL.md) | 한국감정평가사협회 — 설립·회칙·회원가입·윤리규정·자문·교육연수, 공제사업 | 법 33–38조 · 영 30–33조 · 규칙 24조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-association",
+    "type": "routes_to",
+    "when": "한국감정평가사협회의 설립인가·회칙·회원가입·윤리규정, 자문·추천, 교육연수·경력관리 또는 공제사업과 부설기관을 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-discipline-penalty](../apa-discipline-penalty/SKILL.md) | 징계·감정평가관리ㆍ징계위원회, 과징금, 보칙(청문·위탁·지도감독), 벌칙·과태료 | 법 39–52조 · 영 34–51조 · 규칙 25–27조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-discipline-penalty",
+    "type": "routes_to",
+    "when": "감정평가법상 징계·공고·정보열람이나 위원회, 과징금의 부과·이의·납부·징수와 체납, 청문·위탁·지도감독, 민감정보·고유식별정보 처리(시행령 제48조), 법인 사무소의 최소 감정평가사 수 기준 재검토(시행령 제51조), 또는 형벌·몰수·양벌·과태료를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-duties-liability](../apa-duties-liability/SKILL.md) | 감정평가법인등의 의무와 책임 — 성실의무, 비밀엄수, 명의대여 금지, 손해배상책임(보험), 감정평가 유도·요구 금지 | 법 25–28의2조 · 영 23조 · 규칙 19–19의3조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-duties-liability",
+    "type": "routes_to",
+    "when": "감정평가법인등의 성실·비밀 의무, 명의대여·감정평가 유도 및 요구 금지 또는 배상책임·보험 등 보장조치를 확인할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-general](../apa-general/SKILL.md) | 총칙 — 목적·정의(토지등·감정평가·감정평가업·감정평가법인등) | 법 1–2조 · 영 1–2조 · 규칙 1조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-general",
+    "type": "routes_to",
+    "when": "감정평가법의 목적과 법정 용어를 확인하거나 토지등의 재산·권리 범위에서 감정평가·감정평가업·감정평가법인등을 구분할 때 읽는다."
+  },
+  {
+    "evidence": {
+      "clause_id": "주제 지도",
+      "path": "laws/appraisal-act/00-apa-start/SKILL.md",
+      "quote": "| [apa-registration-office](../apa-registration-office/SKILL.md) | 등록·갱신등록·등록취소, 외국감정평가사, 사무소 개설·고용인·명칭, 수수료, 사무직원 | 법 17–24조 · 영 17–22조 · 규칙 13–18의2조 |"
+    },
+    "from": "skill/00-apa-start",
+    "status": "confirmed",
+    "to": "skill/apa-registration-office",
+    "type": "routes_to",
+    "when": "감정평가사의 등록·갱신 및 거부·취소, 외국감정평가사의 인가, 사무소 개설·명칭, 고용인 신고·사무직원 또는 수수료·실비를 확인할 때 읽는다."
+  }
+]
