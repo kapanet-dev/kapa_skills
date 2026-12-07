@@ -20027,11 +20027,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/001747@290737#a2",
+   "clause_id": "law/001747@280137#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-movables-securities-accounting/SKILL.md\""
   },
-  "from": "law/001747@290737#a2",
+  "from": "law/001747@280137#a2",
   "status": "derived",
   "to": "skill/rel-movables-securities-accounting",
   "type": "owned_by"
@@ -20115,11 +20115,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/001771@284397#a2",
+   "clause_id": "law/001771@279797#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-tax-statistics-misc/SKILL.md\""
   },
-  "from": "law/001771@284397#a2",
+  "from": "law/001771@279797#a2",
   "status": "derived",
   "to": "skill/rel-tax-statistics-misc",
   "type": "owned_by"
@@ -20313,22 +20313,22 @@
  },
  {
   "evidence": {
-   "clause_id": "law/001823@273437#a21",
+   "clause_id": "law/001823@288701#a21",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-building-housing/SKILL.md\""
   },
-  "from": "law/001823@273437#a21",
+  "from": "law/001823@288701#a21",
   "status": "derived",
   "to": "skill/rel-building-housing",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001823@273437#a45",
+   "clause_id": "law/001823@288701#a45",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-building-housing/SKILL.md\""
   },
-  "from": "law/001823@273437#a45",
+  "from": "law/001823@288701#a45",
   "status": "derived",
   "to": "skill/rel-building-housing",
   "type": "owned_by"
@@ -21171,11 +21171,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/002118@290833#a119",
+   "clause_id": "law/002118@291715#a119",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-building-housing/SKILL.md\""
   },
-  "from": "law/002118@290833#a119",
+  "from": "law/002118@291715#a119",
   "status": "derived",
   "to": "skill/rel-building-housing",
   "type": "owned_by"
@@ -21237,11 +21237,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/004175@288007#a3",
+   "clause_id": "law/004175@292075#a3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-tax-statistics-misc/SKILL.md\""
   },
-  "from": "law/004175@288007#a3",
+  "from": "law/004175@292075#a3",
   "status": "derived",
   "to": "skill/rel-tax-statistics-misc",
   "type": "owned_by"
@@ -22447,11 +22447,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/006511@278699#a19",
+   "clause_id": "law/006511@292381#a19",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-fishery-mining/SKILL.md\""
   },
-  "from": "law/006511@278699#a19",
+  "from": "law/006511@292381#a19",
   "status": "derived",
   "to": "skill/rel-fishery-mining",
   "type": "owned_by"
@@ -34448,11 +34448,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/010513@288615#a373-2",
+   "clause_id": "law/010513@285957#a373-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-movables-securities-accounting/SKILL.md\""
   },
-  "from": "law/010513@288615#a373-2",
+  "from": "law/010513@285957#a373-2",
   "status": "derived",
   "to": "skill/rel-movables-securities-accounting",
   "type": "owned_by"
@@ -35086,22 +35086,22 @@
  },
  {
   "evidence": {
-   "clause_id": "law/012270@277179#a42",
+   "clause_id": "law/012270@285921#a42",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/012270@277179#a42",
+  "from": "law/012270@285921#a42",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/012270@277179#a43",
+   "clause_id": "law/012270@285921#a43",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/012270@277179#a43",
+  "from": "law/012270@285921#a43",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
@@ -35812,11 +35812,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/012524@286927#a2",
+   "clause_id": "law/012524@285967#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-movables-securities-accounting/SKILL.md\""
   },
-  "from": "law/012524@286927#a2",
+  "from": "law/012524@285967#a2",
   "status": "derived",
   "to": "skill/rel-movables-securities-accounting",
   "type": "owned_by"

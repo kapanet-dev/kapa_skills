@@ -405,7 +405,7 @@
    "skill": "laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md",
    "title": "이주대책"
   },
-  "law/001747@290737#a2": {
+  "law/001747@280137#a2": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-movables-securities-accounting/SKILL.md",
    "title": "정의"
@@ -445,7 +445,7 @@
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "수용 및 사용"
   },
-  "law/001771@284397#a2": {
+  "law/001771@279797#a2": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-tax-statistics-misc/SKILL.md",
    "title": "정의"
@@ -535,12 +535,12 @@
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "공용부담으로 인한 손실보상"
   },
-  "law/001823@273437#a21": {
+  "law/001823@288701#a21": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-building-housing/SKILL.md",
    "title": "착공신고 등"
   },
-  "law/001823@273437#a45": {
+  "law/001823@288701#a45": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-building-housing/SKILL.md",
    "title": "도로의 지정ㆍ폐지 또는 변경"
@@ -925,7 +925,7 @@
    "skill": "laws/public-works-acts/pwa-defense-public-special/SKILL.md",
    "title": "지역 주민의 고용 및 지원"
   },
-  "law/002118@290833#a119": {
+  "law/002118@291715#a119": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-building-housing/SKILL.md",
    "title": "면적 등의 산정방법"
@@ -955,7 +955,7 @@
    "skill": "laws/related-provisions/rel-fishery-mining/SKILL.md",
    "title": "과징금 부과기준 등"
   },
-  "law/004175@288007#a3": {
+  "law/004175@292075#a3": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-tax-statistics-misc/SKILL.md",
    "title": "여객자동차운송사업의 종류"
@@ -1505,7 +1505,7 @@
    "skill": "laws/appraisal-act/apa-rule-principles-procedure/SKILL.md",
    "title": "기본적 사항의 확정"
   },
-  "law/006511@278699#a19": {
+  "law/006511@292381#a19": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-fishery-mining/SKILL.md",
    "title": "손실의 산정"
@@ -6960,7 +6960,7 @@
    "skill": "laws/public-works-acts/pwa-environment-disaster/SKILL.md",
    "title": "토지매수업무 등의 위탁"
   },
-  "law/010513@288615#a373-2": {
+  "law/010513@285957#a373-2": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-movables-securities-accounting/SKILL.md",
    "title": "거래소의 허가"
@@ -7250,12 +7250,12 @@
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "수용 및 사용"
   },
-  "law/012270@277179#a42": {
+  "law/012270@285921#a42": {
    "deleted": false,
    "skill": "laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md",
    "title": "토지등의 수용 등"
   },
-  "law/012270@277179#a43": {
+  "law/012270@285921#a43": {
    "deleted": false,
    "skill": "laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md",
    "title": "이주대책"
@@ -7580,7 +7580,7 @@
    "skill": "laws/public-works-acts/pwa-transport/SKILL.md",
    "title": "협의매수 등"
   },
-  "law/012524@286927#a2": {
+  "law/012524@285967#a2": {
    "deleted": false,
    "skill": "laws/related-provisions/rel-movables-securities-accounting/SKILL.md",
    "title": "정의"
@@ -8612,10 +8612,10 @@
   "001747": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "21857",
-    "ancYd": "20260804",
-    "efYd": "20261002",
-    "lsiSeq": "290737"
+    "ancNo": "21182",
+    "ancYd": "20251202",
+    "efYd": "20261203",
+    "lsiSeq": "280137"
    },
    "level": "motor-vehicle-act",
    "name": "자동차관리법",
@@ -8660,10 +8660,10 @@
   "001771": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "21467",
-    "ancYd": "20260317",
-    "efYd": "20260918",
-    "lsiSeq": "284397"
+    "ancNo": "21129",
+    "ancYd": "20251111",
+    "efYd": "20261112",
+    "lsiSeq": "279797"
    },
    "level": "waste-act",
    "name": "폐기물관리법",
@@ -8744,10 +8744,10 @@
   "001823": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "21035",
-    "ancYd": "20250826",
-    "efYd": "20260227",
-    "lsiSeq": "273437"
+    "ancNo": "21880",
+    "ancYd": "20260811",
+    "efYd": "20261112",
+    "lsiSeq": "288701"
    },
    "level": "building-act",
    "name": "건축법",
@@ -8960,10 +8960,10 @@
   "002118": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "36746",
-    "ancYd": "20261006",
-    "efYd": "20261006",
-    "lsiSeq": "290833"
+    "ancNo": "36817",
+    "ancYd": "20261110",
+    "efYd": "20261112",
+    "lsiSeq": "291715"
    },
    "level": "building-decree",
    "name": "건축법 시행령",
@@ -9020,10 +9020,10 @@
   "004175": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "36499",
-    "ancYd": "20260707",
-    "efYd": "20260707",
-    "lsiSeq": "288007"
+    "ancNo": "36866",
+    "ancYd": "20261127",
+    "efYd": "20261203",
+    "lsiSeq": "292075"
    },
    "level": "passenger-transport-decree",
    "name": "여객자동차 운수사업법 시행령",
@@ -9056,10 +9056,10 @@
   "006511": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "00001",
-    "ancYd": "20251001",
-    "efYd": "20251001",
-    "lsiSeq": "278699"
+    "ancNo": "00030",
+    "ancYd": "20261201",
+    "efYd": "20261201",
+    "lsiSeq": "292381"
    },
    "level": "mining-rule",
    "name": "광업법 시행규칙",
@@ -9524,10 +9524,10 @@
   "010513": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "21857",
-    "ancYd": "20260804",
-    "efYd": "20261002",
-    "lsiSeq": "288615"
+    "ancNo": "21647",
+    "ancYd": "20260512",
+    "efYd": "20261113",
+    "lsiSeq": "285957"
    },
    "level": "capital-market-act",
    "name": "자본시장과 금융투자업에 관한 법률",
@@ -9896,10 +9896,10 @@
   "012270": {
    "collection": "public-works-acts",
    "current": {
-    "ancNo": "21065",
-    "ancYd": "20251001",
-    "efYd": "20251001",
-    "lsiSeq": "277179"
+    "ancNo": "21620",
+    "ancYd": "20260512",
+    "efYd": "20261113",
+    "lsiSeq": "285921"
    },
    "level": "pw059",
    "name": "산림복지 진흥에 관한 법률",
@@ -9956,10 +9956,10 @@
   "012524": {
    "collection": "related-provisions",
    "current": {
-    "ancNo": "21822",
-    "ancYd": "20260616",
-    "efYd": "20260917",
-    "lsiSeq": "286927"
+    "ancNo": "21636",
+    "ancYd": "20260512",
+    "efYd": "20261113",
+    "lsiSeq": "285967"
    },
    "level": "aviation-safety-act",
    "name": "항공안전법",
