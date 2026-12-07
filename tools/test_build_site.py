@@ -13,6 +13,7 @@ from tools import build_site as site
 from tools import graph, site_hooks, validate
 from types import SimpleNamespace
 
+import markdown
 import yaml
 from mkdocs.utils.meta import get_data
 
@@ -158,27 +159,68 @@ class SiteTests(unittest.TestCase):
         self.assertIn('missing target', errors[0])
         self.assertIn('outside repository', errors[1])
 
-    def test_indexes(self):
-        skills = site.skill_index([Path('laws/example/topic/SKILL.md'),
-                                   Path('rules/read/SKILL.md')])
-        self.assertIn('## laws/example', skills)
-        self.assertIn('[topic](laws/example/topic/SKILL.md)', skills)
+    def test_skill_display_names_and_legacy_category_anchor(self):
+        topic = Path('laws/example/topic/SKILL.md')
+        rules = Path('rules/read/SKILL.md')
+        standard = Path('appraisal-practice-standards/assets/land/SKILL.md')
+        documents = {
+            topic: '# topic\n\n> 손실보상의 원칙 — 세부 설명\n',
+            rules: '# read — 읽기 규칙\n',
+            standard: '# land\n',
+            Path('appraisal-practice-standards/README.md'):
+                '| [610-1] | 토지의 감정평가 | [land](assets/land/SKILL.md) |\n',
+        }
+        skills = site.skill_index([topic, rules, standard], documents, {'example': '예시법'})
+        self.assertIn('[손실보상의 원칙](laws/example/topic/SKILL.md) · `topic`', skills)
+        self.assertIn('[읽기 규칙](rules/read/SKILL.md) · `read`', skills)
+        self.assertIn('[토지의 감정평가](appraisal-practice-standards/assets/land/SKILL.md) · `land`', skills)
+        rendered = markdown.markdown(skills, extensions=['toc', 'attr_list'])
+        self.assertIn('<h2 id="lawsexample">관계법령 · 예시법</h2>', rendered)
+
+    def test_law_index_collapses_groups_and_sorts_naturally(self):
+        def article(title, deleted=False):
+            return {'title': title, 'deleted': deleted, 'skill': 'laws/example/topic/SKILL.md'}
+
         index = site.law_index({
-            'laws': {'1': {'name': '법', 'collection': 'example',
-                           'current': {'lsiSeq': '99', 'efYd': '20260101'}}},
-            'articles': {'law/1@99#a1': {'title': '목적', 'deleted': False,
-                                        'skill': 'laws/example/topic/SKILL.md'}},
+            'laws': {'1': {'name': '가법', 'collection': 'example',
+                           'current': {'lsiSeq': '99', 'efYd': '20260101'}},
+                     '2': {'name': '나법', 'collection': 'example',
+                           'current': {'lsiSeq': '98', 'efYd': '20260102'}}},
+            'articles': {'law/1@99#a10': article('절차'), 'law/1@99#a2-10': article('신청'),
+                         'law/1@99#a2': article('정의'), 'law/1@99#a2-2': article('예외', True),
+                         'law/1@99#a1': article('목적'), 'law/2@98#a3': article('별도 규정'),
+                         'law/1@90#a100': article('이전 판본')},
             'standards': {'apps@9#100': {'title': '총칙', 'skill': 'standard/SKILL.md'}}})
         self.assertIn('lsiSeq=99', index)
         self.assertIn('시행일: 20260101', index)
-        self.assertIn('[a1 목적](laws/example/topic/SKILL.md)', index)
-        self.assertIn('[100 총칙](standard/SKILL.md)', index)
+        self.assertNotIn('이전 판본', index)
+        self.assertEqual(re.findall(r'- \[(제[^\]]+)\]', index), [
+            '제1조 목적', '제2조 정의', '제2조의2 예외 (삭제)', '제2조의10 신청', '제10조 절차', '제3조 별도 규정',
+        ])
+        rendered = markdown.markdown(index, extensions=['toc', 'md_in_html'])
+        self.assertIn('<h2 id="_2">가법</h2>', rendered)
+        first_law, second_law, standards = rendered.split('<details>')[-3:]
+        self.assertIn('<summary>수록 조문 5개 보기</summary>', first_law)
+        self.assertIn('<a href="laws/example/topic/SKILL.md">제2조 정의</a>', first_law)
+        self.assertNotIn('별도 규정', first_law)
+        self.assertIn('제3조 별도 규정', second_law)
+        self.assertIn('<a href="standard/SKILL.md">100 총칙</a>', standards)
+
+    def test_top_nav_has_practitioner_guide(self):
+        config = yaml.safe_load((site.ROOT / 'mkdocs.yml').read_text(encoding='utf-8'))
+        self.assertIn({'실무자 안내': 'docs/PRACTITIONER.md'}, config['nav'])
 
     def test_staging_strict_and_related(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            files = {'README.md': '# Home\n[bad](missing.md)\n',
+            readme = ('# Home\n\n[사이트](https://kapanet-dev.github.io/kapa_skills/) · '
+                      '[로컬 빌드](NOTICE.md)\n')
+            files = {'README.md': readme + '[bad](missing.md)\n',
                      '00-kapa-start/SKILL.md': '# Start\n',
+                     'docs/PRACTITIONER.md': '# 실무자 안내\n',
+                     'docs/PRACTITIONER-COMPARABLES.md': '# 거래사례 비교표\n',
+                     'docs/PRACTITIONER-TIME-ADJUSTMENT.md': '# 시점수정\n',
+                     'tools/laws/catalog.json': '{"collections": []}',
                      'rules/skill-reading-rules/SKILL.md': '# Rules\n',
                      'NOTICE.md': '# Notice\n',
                      'docs/graph.json': json.dumps([{'src': '00-kapa-start',
@@ -195,7 +237,7 @@ class SiteTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'broken local links'):
                     site.build(root, strict=True)
                 self.assertFalse((root / '.site-src').exists())
-                (root / 'README.md').write_text('# Home\n', encoding='utf-8')
+                (root / 'README.md').write_text(readme, encoding='utf-8')
                 count, errors = site.build(root, strict=True)
             self.assertFalse(errors)
             self.assertGreater(count, 4)
@@ -207,7 +249,13 @@ class SiteTests(unittest.TestCase):
             index = (staged / 'index.md').read_text(encoding='utf-8')
             self.assertIn('<!-- SPDX-License-Identifier: AGPL-3.0-only -->', index)
             self.assertIn('[저장소 안내](overview.md)', index)
-            self.assertEqual((root / 'README.md').read_text(encoding='utf-8'), '# Home\n')
+            self.assertEqual(re.findall(r'\[([^\]\n]+)\]\(([^)]+)\)', index)[:3], [
+                ('실무자 안내', 'docs/PRACTITIONER.md'),
+                ('거래사례 비교표 만들기', 'docs/PRACTITIONER-COMPARABLES.md'),
+                ('시점수정 계산표 확인하기', 'docs/PRACTITIONER-TIME-ADJUSTMENT.md'),
+            ])
+            self.assertNotIn('https://kapanet-dev.github.io/kapa_skills/', index)
+            self.assertEqual((root / 'README.md').read_text(encoding='utf-8'), readme)
             with self.assertRaises(ValueError):
                 site.build(root, root / 'canonical', strict=True)
 
