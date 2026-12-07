@@ -1,0 +1,36 @@
+[
+  {
+    "type": "overrides",
+    "from": "law/009295@289333#a70-p5",
+    "to": "law/009295@289333#a70-p3",
+    "evidence": {
+      "path": "laws/land-compensation-act/lca-land-compensation/source.md",
+      "clause_id": "law/009295@289333#a70-p5",
+      "quote": "제3항 및 제4항에도 불구하고 공익사업의 계획 또는 시행이 공고되거나 고시됨으로 인하여 취득하여야 할 토지의 가격이 변동되었다고 인정되는 경우"
+    },
+    "status": "confirmed",
+    "decision": "취득 토지의 적용공시지가 선택",
+    "actor": "보상평가 주체",
+    "object": "협의 또는 재결로 취득하는 토지",
+    "when": "토지보상법 시행령 제38조의2 및 공고·고시 관련 요건에 따라 취득 토지의 가격이 변동되었다고 인정되는 경우",
+    "modality": "must",
+    "source_version": "law/009295@289333"
+  },
+  {
+    "type": "overrides",
+    "from": "law/009295@289333#a70-p5",
+    "to": "law/009295@289333#a70-p4",
+    "evidence": {
+      "path": "laws/land-compensation-act/lca-land-compensation/source.md",
+      "clause_id": "law/009295@289333#a70-p5",
+      "quote": "제3항 및 제4항에도 불구하고 공익사업의 계획 또는 시행이 공고되거나 고시됨으로 인하여 취득하여야 할 토지의 가격이 변동되었다고 인정되는 경우"
+    },
+    "status": "confirmed",
+    "decision": "취득 토지의 적용공시지가 선택",
+    "actor": "보상평가 주체",
+    "object": "협의 또는 재결로 취득하는 토지",
+    "when": "토지보상법 시행령 제38조의2 및 공고·고시 관련 요건에 따라 취득 토지의 가격이 변동되었다고 인정되는 경우",
+    "modality": "must",
+    "source_version": "law/009295@289333"
+  }
+]
