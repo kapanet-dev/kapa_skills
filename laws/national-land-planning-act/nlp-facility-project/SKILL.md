@@ -119,6 +119,10 @@ description: 「국토계획법」 법 제85–100조·영·규칙: 도시·군�
 - `법 제65조` → [nlp-development-permit](../nlp-development-permit/SKILL.md)
 - `법 제88조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `법 제92조: 「사방사업법」 제20조` → [pwa-environment-disaster](../../public-works-acts/pwa-environment-disaster/SKILL.md)
+- `법 제96조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제20조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `법 제96조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제22조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `법 제96조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `법 제96조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `영 제25조` → [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md)
 - `영 제59조` → [nlp-development-permit](../nlp-development-permit/SKILL.md)
 

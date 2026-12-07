@@ -147,6 +147,9 @@ jobs:
             echo "$STATUS"
             exit 1
           fi
+      - name: Check skill relationship registry
+        if: steps.changes.outputs.validation == 'true'
+        run: python -I -B tools/relations.py --check
       - name: Validate repository
         if: steps.changes.outputs.validation == 'true'
         run: python -I -B tools/validate.py
@@ -160,7 +163,7 @@ jobs:
       - name: Check generated blobs and whole working tree
         shell: bash
         run: |
-          generated=(docs/graph.json)
+          generated=(docs/graph.json docs/relations.json)
           if [ -f docs/law-index.json ]; then
             generated+=(docs/law-index.json)
           fi

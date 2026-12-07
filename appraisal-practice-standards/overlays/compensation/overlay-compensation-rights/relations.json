@@ -1,0 +1,13 @@
+[
+  {
+    "type": "renumbered_to",
+    "from": "law/004019@historical#annex4",
+    "to": "law/004019@291369#annex10",
+    "evidence": {
+      "path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-rights/source.md",
+      "clause_id": "apps@2100000229230#830-5.2",
+      "quote": "어업권의 보상평가는 「수산업법 시행령」 별표 4 에 따른다."
+    },
+    "status": "confirmed"
+  }
+]

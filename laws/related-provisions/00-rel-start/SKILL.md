@@ -63,13 +63,13 @@ description: 「감정평가 실무기준」과 토지보상법 시행규칙 보
 | 「수산업법」 | 제47조 (개정 전 번호 → 현행 제48조) | 실무기준 [830-3] | [rel-fishery-mining](../rel-fishery-mining/SKILL.md) |
 | 「수산업법」 | 제8조 (개정 전 번호 → 현행 제7조) | 실무기준 [830-3] | [rel-fishery-mining](../rel-fishery-mining/SKILL.md) |
 | 「여객자동차 운수사업법 시행령」 | 제3조 | 토지보상법 규칙 제42조 | [rel-tax-statistics-misc](../rel-tax-statistics-misc/SKILL.md) |
-| 「외감법」 → 현행 「주식회사 등의 외부감사에 관한 법률」 | 제13조 (개정 전 번호 → 현행 제5조) | 실무기준 [740-1] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |
 | 「입목에 관한 법률」 | 제8조 | 토지보상법 규칙 제39조 | [rel-forest-farm-salt](../rel-forest-farm-salt/SKILL.md) |
 | 「자동차관리법」 | 제2조 | 실무기준 [640-1.1] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |
 | 「자본시장과 금융투자업에 관한 법률」 | 제373조의2 | 실무기준 [660-1.1.3] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |
 | 「장사 등에 관한 법률」 | 제2조 | 토지보상법 규칙 제42조 | [rel-tax-statistics-misc](../rel-tax-statistics-misc/SKILL.md) |
 | 「저작권법」 | 제4조 | 실무기준 [650-4.1] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |
 | 「주민등록법」 | 제2조 | 토지보상법 규칙 제15조 | [rel-tax-statistics-misc](../rel-tax-statistics-misc/SKILL.md) |
+| 「주식회사의 외부감사에 관한 법률」 → 현행 「주식회사 등의 외부감사에 관한 법률」 | 제13조 (개정 전 번호 → 현행 제5조) | 실무기준 [740-1] | [rel-movables-securities-accounting](../rel-movables-securities-accounting/SKILL.md) |
 | 「주택법」 | 제16조 | 실무기준 [610-7.1] | [rel-building-housing](../rel-building-housing/SKILL.md) |
 | 「축산법」 | 제22조 | 토지보상법 규칙 제49조 | [rel-forest-farm-salt](../rel-forest-farm-salt/SKILL.md) |
 | 「택지개발촉진법」 | 제11조 | 실무기준 [610-1.7.14] | [rel-tax-statistics-misc](../rel-tax-statistics-misc/SKILL.md) |

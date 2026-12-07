@@ -83,7 +83,7 @@ description: 건축법·주택법 등의 착공신고, 도로 지정, 면적 산
 
 **appraisal-practice-standards**
 - [asset-building](../../../appraisal-practice-standards/assets/real-estate/asset-building/SKILL.md) — `「건축법 시행령」 제119조`, `「녹색건축물 조성 지원법」 제2조`
-- [asset-suspended-construction](../../../appraisal-practice-standards/assets/real-estate/asset-suspended-construction/SKILL.md) — `「건축법」 제21조`, `「주택법」 제16조`
+- [asset-suspended-construction](../../../appraisal-practice-standards/assets/real-estate/asset-suspended-construction/SKILL.md) — `「건축법」 제21조`, `「공사중단 장기방치 건축물의 정비 등에 관한 특별조치법 시행령」 제9조의2`, `「주택법」 제16조`
 - [overlay-compensation-land-acquisition](../../../appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md) — `「건축법」 제45조`
 
 **laws/land-compensation-act**

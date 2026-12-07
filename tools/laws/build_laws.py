@@ -16,7 +16,42 @@ usage:
 """
 import json, pathlib, re, sys, collections
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from lawstruct import keynum, cites, other_law_cites
+from lawstruct import ALIAS_CAPTURE, ALIAS_DEFINITION, keynum, cites, other_law_cites
+
+LCA_NAME = r'공익사업을\s*위한\s*토지\s*등의\s*취득\s*및\s*보상에\s*관한\s*법률'
+LCA_NAMES = (LCA_NAME, '토지보상법')
+PART = r'제\s*\d+\s*[조항호](?:\s*의\s*\d+)?'
+REFS_TAIL = rf'\s*(?:(?:{PART}\s*(?:까지\s*)?(?:부터|내지|및|또는|과|와|[ㆍ·,])?\s*)*{PART}\s*(?:까지\s*)?)?'
+ANALOGY_OBJECT = r'(?:의\s*규정\s*)?[을를]\s*'
+# Do not accept a positive-looking stem inside a negative or subordinate predicate.
+ANALOGY_VERB = (r'준용\s*(?:한다|하여|하고|하며|하되|할\s*수\s*있다|된다|되[며고어])'
+                r'(?![가-힣]|\s*(?:서는|아니|않|안\s*된))')
+
+
+def act_target(names):
+    joined = '(?:' + '|'.join(names) + ')'
+    return (rf'(?:「\s*{joined}\s*」|(?<![가-힣])(?<!이 )(?<!같은 )(?<!다른 ){joined}(?=[을를의]|\s|\(|$))'
+            r'(?!\s*시행\s*(?:령|규칙))')
+
+
+def lca_analogy(lines):
+    """같은 항에서 토지보상법이 목적어인 긍정 준용 문구 후보를 찾는다."""
+    article = '\n'.join(lines)
+    aliases = re.findall(act_target(LCA_NAMES) + r'\s*' + ALIAS_CAPTURE, ' '.join(article.split()))
+    target = act_target([*LCA_NAMES, *(re.escape(name.strip()) for name in sorted(set(aliases), key=lambda s: (-len(s), s)))])
+    target += r'\s*' + ALIAS_DEFINITION
+    # 나열한 법령이나 조항은 같은 목적어로 인정하지만 보상·이 법 등 다른 목적어로 넘어가지는 않는다.
+    direct = re.compile(target + r'(?:\s*(?:,|ㆍ|및|또는|과|와)\s*「[^」]+」)*' + REFS_TAIL + ANALOGY_OBJECT + ANALOGY_VERB)
+    anaphora = re.compile(target + r'\s*제\s*\d+\s*조[^「.!?。]*\.\s*이 경우'
+        + r'(?:(?![「.!?。]|이\s*법).)*?같은\s*(?:법\s*제\s*\d+\s*조|조\s*제\s*\d+\s*항)'
+        + REFS_TAIL + ANALOGY_OBJECT + ANALOGY_VERB)
+    for paragraph in re.split(r'(?m)(?=^\s*[①-⑳㉑-㉟㊱-㊿])', article):
+        text = ' '.join(paragraph.split())
+        if match := (direct.search(text) or anaphora.search(text)):
+            return match.group(0)
+    return None
+
+
 OLD_NAMES_B = {'항공법': '항공안전법', '주식회사의 외부감사에 관한 법률': '주식회사 등의 외부감사에 관한 법률'}
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -296,17 +331,19 @@ def build(c, check):
                         (', '.join(cite_str('', a['key']).strip() + (f"({a['title']})" if a['title'] else '') for a in arts) or '없음 — 별표의 해당 사업 근거 조항을 원문으로 확인') +
                         ' | ' + (', '.join(f'[{skill_dir(c, s)}](../{skill_dir(c, s)}/SKILL.md)' for s in sk) or '-') + ' |')
         gen_start['index'] = rows
-        sp = ['| 법률 | 조문 | 사업인정 의제 | 재결신청 기간 특례 | 토지보상법 준용 | 해당 문구(발췌) |', '|---|---|---|---|---|---|']
+        sp = ['자동 추출한 후보(미확정)다. 토지보상법 준용 표지는 같은 항에서 대상 법률과 준용 동사가 직접 결합하거나 ‘같은 법/조’로 이어질 때 붙인다. 원문으로 대상과 적용 범위를 확인한다.', '',
+              '| 법률 | 조문 | 사업인정 의제(미확정) | 재결신청 기간 특례(미확정) | 토지보상법 준용 문구 있음(미확정) | 해당 문구(발췌) |', '|---|---|---|---|---|---|']
         for d0 in c['docs']:
             for a in docs[d0['level']]['articles']:
                 txt = re.sub(r'\s+', ' ', ' '.join(a['lines']))
                 deem = re.search(r'사업인정[^.。]{0,80}?(?:으로|로)\s*(?:본다|보며|보고|보아|봄)', txt)
                 period = re.search(r'제\s*23\s*조[^.]{0,60}제\s*28\s*조[^.]{0,40}불구하고[^.]{0,160}', txt) or                          re.search(r'제\s*28\s*조[^.]{0,40}불구하고[^.]{0,160}', txt)
-                apply_ = '준용' in txt
+                apply_ = lca_analogy(a['lines'])
                 if not (deem or period or apply_):
                     continue
                 ex = (period or deem)
-                excerpt = (ex.group(0)[:150] + ('…' if len(ex.group(0)) > 150 else '')) if ex else ''
+                phrase = ex.group(0) if ex else apply_
+                excerpt = phrase[:150] + ('…' if len(phrase) > 150 else '')
                 sp.append(f"| {d0['label']} | {cite_str('', a['key']).strip()} | {'○' if deem else ''} | {'○' if period else ''} | {'○' if apply_ else ''} | {excerpt.replace('|', '/')} |")
         gen_start['special'] = sp
     files[f'{start}/SKILL.md'] = gen_start
@@ -327,7 +364,8 @@ def cited_rows(c, docs, owner, annex_owner):
              if a['path'] and a['path'][0].startswith('제5장')]
     byname = {re.sub(r'\s+', '', d['name']): lv for lv, d in docs.items()}
     rows = collections.defaultdict(set)
-    pat = re.compile(r'(?:「([^」]+)」|(외감법))(?:"이라 한다\))?\s*(?:제(\d+)조(?:의(\d+))?|<?\s*별표\s*(\d+)\s*>?)')
+    pat = re.compile(r'(?:「([^」]+)」|(?<![가-힣])(외감법))\s*' + ALIAS_DEFINITION
+                     + r'(?:제(\d+)조(?:의(\d+))?|<?\s*별표\s*(\d+)\s*>?)')
     for who, text in srcs:
         text = re.sub(r'\s+', ' ', text)
         for m in pat.finditer(text):

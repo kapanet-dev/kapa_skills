@@ -98,6 +98,8 @@ description: 「도시정비법」 법 제61–71조·영·규칙: 임시거주,
 - `법 제55조` → [ura-implementation-plan](../ura-implementation-plan/SKILL.md)
 - `법 제62조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제49조` → [lca-expropriation-committee](../../land-compensation-act/lca-expropriation-committee/SKILL.md)
 - `법 제63조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제3조` → [lca-general](../../land-compensation-act/lca-general/SKILL.md)
+- `법 제65조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제20조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `법 제65조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제22조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `법 제65조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `법 제65조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `법 제65조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제42조` → [lca-expropriation-effects](../../land-compensation-act/lca-expropriation-effects/SKILL.md)

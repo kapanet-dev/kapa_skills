@@ -95,7 +95,6 @@ description: 「토지보상법」 법 제1–8조·영·규칙: 적용 대상, 
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
 - `규칙 제48조` → [lca-business-farming-loss](../lca-business-farming-loss/SKILL.md)
-- `규칙 제4조` → [lca-project-preparation](../lca-project-preparation/SKILL.md)
 - `법 제12조` → [lca-project-preparation](../lca-project-preparation/SKILL.md)
 - `법 제14조` → [lca-acquisition-by-agreement](../lca-acquisition-by-agreement/SKILL.md)
 - `법 제15조` → [lca-acquisition-by-agreement](../lca-acquisition-by-agreement/SKILL.md)
@@ -118,8 +117,8 @@ description: 「토지보상법」 법 제1–8조·영·규칙: 적용 대상, 
 - `법 제81조` → [lca-other-losses](../lca-other-losses/SKILL.md)
 - `법 제91조` → [lca-repurchase-right](../lca-repurchase-right/SKILL.md)
 - `영 제17조` → [lca-expropriation-procedure](../lca-expropriation-procedure/SKILL.md)
+- `영 제2조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제49조` → [lca-expropriation-committee](../lca-expropriation-committee/SKILL.md)
 - `영 제30조` → [lca-compensation-principles](../lca-compensation-principles/SKILL.md)
-- `영 제49조` → [lca-repurchase-right](../lca-repurchase-right/SKILL.md)
 - `영 제50조의3` → [lca-penalties](../lca-penalties/SKILL.md)
 
 > 원문의 조문 인용을 자동 추출한 목록이다. "대통령령으로 정하는" 같은 위임 문구와 컬렉션에 없는 법령 인용은 포함하지 않는다.

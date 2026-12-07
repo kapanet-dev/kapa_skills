@@ -111,5 +111,5 @@ description: 「부동산 가격공시법」 법 제10조–제15조·영·규�
 - [pda-committee-misc](../pda-committee-misc/SKILL.md) — `법 제10조`, `법 제11조`, `법 제15조`
 - [pda-housing-price](../pda-housing-price/SKILL.md) — `규칙 제5조`, `법 제10조`, `법 제11조`, `법 제12조`, `법 제13조`, `영 제19조`, `영 제24조`
 - [pda-non-residential-price](../pda-non-residential-price/SKILL.md) — `규칙 제5조`, `법 제10조`, `법 제11조`, `법 제13조`, `영 제19조`, `영 제20조`
-- [pda-standard-land-price](../pda-standard-land-price/SKILL.md) — `규칙 제5조`, `법 제10조`
+- [pda-standard-land-price](../pda-standard-land-price/SKILL.md) — `법 제10조`
 <!-- END GENERATED:incoming -->
