@@ -11,6 +11,7 @@
 | 내 업무 | 첫 스킬 | 확인할 원문 |
 |---|---|---|
 | 감정평가: 의뢰 목적·물건에 맞는 기준 찾기 | [workflow-appraisal](../appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md) | [실무기준 원문](../appraisal-practice-standards/foundations/foundation-engagement/source.md) [300-3]·[300-4]의 수임계약 기본사항·기준시점, 그리고 해당 물건의 원문 |
+| 시점수정: 선택한 지수로 비율 확인 | [시점수정 계산표 안내](PRACTITIONER-TIME-ADJUSTMENT.md) | [실무기준 원문](../appraisal-practice-standards/foundations/foundation-procedure-and-approaches/source.md) [400-3.3.1.4], [토지 실무기준 원문](../appraisal-practice-standards/assets/real-estate/asset-land/source.md) [610-1.5.2.3] |
 | 보상평가: 공익사업의 근거법과 보상 기준 확인 | [workflow-compensation-chain](../laws/workflow-compensation-chain/SKILL.md) | 사업별 근거법, [토지보상법 제67조·제68조](../laws/land-compensation-act/lca-compensation-principles/source.md), 해당 보상 유형의 실무기준(예: 취득 토지 [810]의 [원문](../appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/source.md)) |
 | 담보평가: 기관의 의뢰조건과 기준상 요건 구분 | [overlay-collateral](../appraisal-practice-standards/overlays/purpose/overlay-collateral/SKILL.md) | [실무기준 원문](../appraisal-practice-standards/overlays/purpose/overlay-collateral/source.md) [710], 의뢰서 |
 | 경매평가: 의뢰 범위와 확인하지 못한 사항 구분 | [overlay-auction](../appraisal-practice-standards/overlays/purpose/overlay-auction/SKILL.md) | [실무기준 원문](../appraisal-practice-standards/overlays/purpose/overlay-auction/source.md) [720], 사건별 법원 의뢰서·기록 |
