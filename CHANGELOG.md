@@ -5,7 +5,7 @@
 - 버전: [유의적 버전](https://semver.org/lang/ko/)
 - 버전 규칙과 릴리스 절차: [docs/RELEASING.md](docs/RELEASING.md)
 
-새 변경은 먼저 `[Unreleased]` 에 쌓는다. 릴리스할 때 버전 제목으로 옮긴다.
+PR은 [변경 기록 조각](changes/README.md)을 추가한다. 릴리스할 때 조각을 `[Unreleased]` 목록 끝에 모은 뒤 버전 제목으로 옮긴다.
 개정을 반영할 때는 `docs/RELEASING.md` 의 템플릿을 복사해 쓴다. 실무기준은 "개정 반영 항목 템플릿", 관계법령은 "관계법령 갱신 항목 템플릿"이다.
 
 ## [Unreleased]

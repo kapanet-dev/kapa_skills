@@ -138,7 +138,7 @@ python -I tools/validate.py                    # 저장소 전체 errors 0 (읽�
 
 ## 6. 기록과 반영
 
-1. `CHANGELOG.md` 의 `[Unreleased]` 에 기록한다.
+1. `changes/<slug>.md`에 변경 요약을 목록 항목으로 쓰고, 상세 개정 근거는 PR 본문에 적는다.
    - 실무기준 개정: `docs/RELEASING.md` 의 "개정 반영 항목 템플릿"을 쓴다. 근거 고시와 조항별 처리표를 적는다.
    - 관계법령 개정: `docs/RELEASING.md` 의 "관계법령 갱신 항목 템플릿"으로 `### 관계법령 갱신` 절을 만든다.
      - 법령별 판본 변화(시행일 이전 → 현행)를 적는다.
