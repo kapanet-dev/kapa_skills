@@ -264,7 +264,7 @@
 
 ## 영 — 「국토의 계획 및 이용에 관한 법률 시행령」
 
-공포 2026. 8. 18. 제36587호 · 시행 2026. 9. 18. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288857&efYd=20260918>
+공포 2026. 12. 1. 제36878호 · 시행 2026. 12. 3. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292103&efYd=20261203>
 
 <!-- 제5장 개발행위의 허가 등 > 제1절 개발행위의 허가 -->
 
@@ -634,7 +634,7 @@
 
 ### [별표 1의2] 개발행위허가기준(제56조관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442145.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871251&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871249&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621417.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171804163&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171804161&bylClsCd=110201)
 
 개발행위허가기준(제56조관련)
 
@@ -711,7 +711,7 @@
 
 ## 규칙 — 「국토의 계획 및 이용에 관한 법률 시행규칙」
 
-공포 2026. 8. 31. 제00056호 · 시행 2026. 9. 18. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289249&efYd=20260918>
+공포 2026. 11. 16. 제01638호 · 시행 2026. 11. 16. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291965&efYd=20261116>
 
 ### 제9조(개발행위허가신청서)
 

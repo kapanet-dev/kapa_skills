@@ -46,9 +46,17 @@ def parse_history(page, name, seq, today=None, anchor_ef=None, title_resolver=No
         if not call:
             continue
         vals = re.findall(r"'([^']*)'", html.unescape(call.group(1)))
-        if len(vals) != 7:
+        if len(vals) == 7:
+            s, anc, no, ef, _, _, kind = vals
+        elif len(vals) == 6:
+            s, anc, no, ef, _, _ = vals
+            label = re.search(r'<div class="subtit1_1">(.*?)</div>', item, re.S)
+            kind_match = re.search(r',\s*([가-힣]+)\s*\]$', lawgo._text(label.group(1))) if label else None
+            if not kind_match:
+                raise ValueError('연혁 개정 유형 누락')
+            kind = kind_match.group(1)
+        else:
             raise ValueError('연혁 인자 형식 변경')
-        s, anc, no, ef, _, _, kind = vals
         title = re.search(r'<b>(.*?)</b>', item, re.S)
         if not title or not all(re.fullmatch(r'\d+', x) for x in (s, anc, no, ef)):
             raise ValueError('연혁 필수 필드 누락')

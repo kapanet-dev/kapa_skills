@@ -97,12 +97,16 @@ def resolve(name):
     nm = re.sub(r'\s+', '', name)
     t = _get(f"{BASE}/{urllib.parse.quote('법령')}/{urllib.parse.quote(nm)}").decode('utf-8', 'replace')
     m = re.search(r'lsiSeq=(\d+)&amp;chrClsCd=\d+&amp;urlMode=lsInfoP&amp;efYd=(\d+)', t)
-    if not m:
-        raise LookupError(f'법령을 찾지 못함: {name}')
-    seq, ef = m.group(1), m.group(2)
-    p = _get(f'{BASE}/LSW/lsInfoP.do?lsiSeq={seq}&efYd={ef}').decode('utf-8', 'replace')
-    val = lambda i: (re.search(rf'id="{i}" value="([^"]*)"', p) or [None, ''])[1]
-    return dict(lsiSeq=seq, efYd=ef, ancYd=val('ancYd'), ancNo=val('ancNo'), lsNm=val('lsNm'), lsClsCd=val('lsClsCd'))
+    if m:
+        seq, ef = m.groups()
+        t = _get(f'{BASE}/LSW/lsInfoP.do?lsiSeq={seq}&efYd={ef}').decode('utf-8', 'replace')
+    else:
+        seq, ef = hidden(t, 'lsiSeq'), hidden(t, 'frm_efYd')
+    meta = {key: hidden(t, key) for key in ('ancYd', 'ancNo', 'lsNm', 'lsClsCd')}
+    if (not re.fullmatch(r'\d+', seq) or not re.fullmatch(r'\d{8}', ef)
+            or re.sub(r'\s+', '', meta['lsNm']) != nm):
+        raise LookupError(f'현행 법령 식별 실패: {name}')
+    return dict(lsiSeq=seq, efYd=ef, **meta)
 
 def fetch_body(seq, ef):
     data = urllib.parse.urlencode(dict(lsiSeq=seq, efYd=ef, chrClsCd='010202', ancYnChk='0',
@@ -198,8 +202,8 @@ def parse(page):
     annexes = []
     if i_byl > 0:
         for m in re.finditer(r"bylInfoDiv\('(\d+)'\);\" href=\"#AJAX\">\s*(\[[^<]*?)</a>(.*?)</span>", page[i_byl:i_add if i_add > i_byl else len(page)], re.S):
-            pdf = re.search(r'flSeq=(\d+)&amp;bylClsCd=\d+" target="_blank">\s*<img alt="PDF', m.group(3))
-            hwp = re.search(r'flSeq=(\d+)&amp;bylClsCd=\d+" target="_blank">\s*<img alt="HWP', m.group(3))
+            pdf = re.search(r'flSeq=(\d+)&amp;bylClsCd=\d+"[^>]*>\s*<img alt="PDF', m.group(3))
+            hwp = re.search(r'flSeq=(\d+)&amp;bylClsCd=\d+"[^>]*>\s*<img alt="HWP', m.group(3))
             annexes.append(dict(id=m.group(1), title=_text(m.group(2)),
                                 pdf=pdf.group(1) if pdf else None, hwp=hwp.group(1) if hwp else None))
     addenda = _addenda(page[i_add:]) if i_add < len(page) else ''
