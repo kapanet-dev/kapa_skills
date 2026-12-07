@@ -41,6 +41,155 @@
 3. 판단하거나 인용하기 전에 같은 폴더의 `source.md` 에서 원문을 확인한다. 근거는 실무기준 표기(예: `[610-1.5.2.1-①]`) 또는 조문 표기(예: `토지보상법 시행규칙 제22조`)로 단다.
 4. 실무기준이 "감정평가관계법규에 따로 정한 것"으로 넘기는 내용은 `laws/` 의 법령 스킬로 확인한다. 실무기준 스킬의 "참조 관계"에 인용 조문 링크가 있다.
 
+### 도구 준비
+
+Windows PowerShell (설치했다면 새 터미널을 여세요):
+
+```powershell
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { winget install --exact --id Git.Git --source winget --accept-package-agreements --accept-source-agreements }
+```
+
+macOS (Homebrew가 없으면 [공식 설치 안내](https://brew.sh/)를 먼저 따르세요):
+
+```bash
+brew install git
+```
+
+Ubuntu·Debian (sudo가 물으면 로그인 암호 입력):
+
+```bash
+sudo apt-get update && sudo apt-get install -y git
+```
+
+### 전용 복제본 열기
+
+아래부터 같은 터미널을 사용하세요. 이미 복제했다면 기존 파일을 그대로 사용합니다. 다른 저장소이면 중단하세요.
+
+Windows PowerShell:
+
+```powershell
+$repo = Join-Path $env:USERPROFILE 'KAPA-local/kapa_skills'
+$url = 'https://github.com/kapanet-dev/kapa_skills.git'
+if (-not (Test-Path -LiteralPath $repo)) { git clone --depth 1 $url $repo }
+if ((git -C $repo remote get-url origin) -ne $url) { throw 'Unexpected checkout' }
+Set-Location -LiteralPath $repo
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+repo="$HOME/KAPA-local/kapa_skills"
+url='https://github.com/kapanet-dev/kapa_skills.git'
+mkdir -p "$HOME/KAPA-local" && { test -d "$repo" || git clone --depth 1 "$url" "$repo"; } && test "$(git -C "$repo" remote get-url origin)" = "$url" && cd "$repo"
+```
+
+### 로컬에서 읽기
+
+Windows PowerShell:
+
+```powershell
+Get-Content -Encoding utf8 00-kapa-start/SKILL.md -TotalCount 12
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+head -n 12 00-kapa-start/SKILL.md
+```
+
+입구 이름 `00-kapa-start`이 보이면 준비된 것입니다. 자료 간 상대 링크가 있으므로 개별 파일만 복사하지 마세요. 이 방식은 계정 전체에 스킬을 등록하지 않습니다.
+
+이미 설치하고 로그인한 [Claude Code](https://code.claude.com/docs/en/quickstart) 또는 [Codex CLI](https://developers.openai.com/codex/cli/) 중 하나를 고릅니다. 같은 복제본에서 실행하세요. 첫 실행 시 이 저장소를 신뢰하는 경우에만 신뢰 확인을 선택하세요.
+
+Claude Code:
+
+Windows PowerShell:
+
+```powershell
+claude '00-kapa-start/SKILL.md와 rules/skill-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+claude '00-kapa-start/SKILL.md와 rules/skill-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+Codex:
+
+Windows PowerShell:
+
+```powershell
+codex '00-kapa-start/SKILL.md와 rules/skill-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+codex '00-kapa-start/SKILL.md와 rules/skill-reading-rules/SKILL.md를 먼저 읽고, 원문을 찾는 경로 하나를 파일명과 함께 알려줘. 파일을 바꾸지 마.'
+```
+
+### 프로젝트 스킬로 설치 (선택)
+
+매번 입구 파일명을 말하지 않으려면 클라이언트를 닫고 같은 복제본에 **입구 하나만** 등록하세요. Claude Code는 `.claude/skills`, Codex는 `.agents/skills`를 탐색합니다. 원본 자료는 옮기지 않습니다. 아래는 두 클라이언트에 동일한 프로젝트 스킬을 등록하며 기존 파일은 덮어쓰지 않습니다.
+
+Windows PowerShell:
+
+```powershell
+$body = @'
+---
+name: kapa-local-reader
+description: 감정평가 실무기준과 법령을 이 저장소에서 읽기 전용으로 찾아볼 때 사용합니다.
+---
+저장소 루트의 00-kapa-start/SKILL.md와 rules/skill-reading-rules/SKILL.md를 먼저 읽고 원문 링크를 따르세요. 파일을 변경하지 마세요.
+'@
+foreach ($base in '.claude/skills','.agents/skills') {
+  $dir = Join-Path $repo "$base/kapa-local-reader"
+  [void](New-Item -ItemType Directory -Force $dir)
+  $file = Join-Path $dir 'SKILL.md'
+  if (-not (Test-Path -LiteralPath $file)) { [IO.File]::WriteAllText($file,$body) }
+  Get-Item $file
+}
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+for base in .claude/skills .agents/skills; do
+  dir="$repo/$base/kapa-local-reader"
+  mkdir -p "$dir" && if [ ! -e "$dir/SKILL.md" ]; then (set -C; cat > "$dir/SKILL.md" <<'SKILL'
+---
+name: kapa-local-reader
+description: 감정평가 실무기준과 법령을 이 저장소에서 읽기 전용으로 찾아볼 때 사용합니다.
+---
+저장소 루트의 00-kapa-start/SKILL.md와 rules/skill-reading-rules/SKILL.md를 먼저 읽고 원문 링크를 따르세요. 파일을 변경하지 마세요.
+SKILL
+  ); fi
+  ls "$dir/SKILL.md"
+done
+```
+
+두 `SKILL.md` 경로가 나오면 복제본에서 클라이언트를 다시 시작하세요. Claude Code에서 `/kapa-local-reader`, Codex에서 `$kapa-local-reader`를 선택합니다. 아래 사용 중지 단계는 이 두 프로젝트 등록도 함께 옮깁니다.
+
+### 사용 중지
+
+도구를 닫고 아래를 실행하면 이 안내 전용 복제본이 `.saved`로 이동합니다. 원고·생성물은 보존합니다. 백업 이름이 이미 있으면 덮어쓰지 않습니다. 완전히 제거하려면 보존할 변경이 없는지 확인한 뒤 파일 관리자에서 이 `.saved` 폴더만 휴지통으로 옮기세요. 공유 도구는 제거하지 않습니다.
+
+Windows PowerShell:
+
+```powershell
+Set-Location $env:USERPROFILE
+$repo = Join-Path $env:USERPROFILE 'KAPA-local/kapa_skills'
+if ((Test-Path -LiteralPath $repo) -and -not (Test-Path -LiteralPath "$repo.saved")) { Move-Item -LiteralPath $repo -Destination "$repo.saved" }
+```
+
+macOS·Linux (bash/zsh):
+
+```bash
+cd "$HOME" && repo="$HOME/KAPA-local/kapa_skills"
+if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
+```
+
 ## 구조
 
 ```text
