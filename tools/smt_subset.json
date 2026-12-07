@@ -53,7 +53,7 @@
     ],
     "overlay-compensation-land-acquisition": [{"id": "standard-objective","evidence": {"path": "appraisal-practice-standards/overlays/compensation/overlay-compensation-land-acquisition/SKILL.md","clause_id": "apps@2100000229230#810-5.1","quote": "주관적 가치나 특별 용도는 고려하지 않는다"},"applies_when": {"mode": "read","topic": "acquired-land"},"forbids": ["include-subjective-value"]}],
     "pda-standard-land-price": [{"id": "owner-opinion","evidence": {"path": "laws/price-disclosure-act/pda-standard-land-price/SKILL.md","clause_id": "law/001827@219361#a3-p2","quote": "장관은 조사·평가 시 소유자의 의견을 들어야 하며"},"applies_when": {"mode": "read","topic": "annual-standard-parcel"},"requires": ["minister-hear-landowner"]}],
-    "nlp-coverage-floor-area-ratio": [{"id": "ordinance","evidence": {"path": "laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md","clause_id": "law/009419@288857#a84-p1","quote": "실제 적용에는 해당 조례를 확인한다"},"applies_when": {"mode": "read","topic": "zoning-ratio"},"requires": ["consult-local-ordinance"]}]
+    "nlp-coverage-floor-area-ratio": [{"id": "ordinance","evidence": {"path": "laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md","clause_id": "law/009419@292103#a84-p1","quote": "실제 적용에는 해당 조례를 확인한다"},"applies_when": {"mode": "read","topic": "zoning-ratio"},"requires": ["consult-local-ordinance"]}]
   },
   "timelines": {
     "land-compensation-act/act": {
