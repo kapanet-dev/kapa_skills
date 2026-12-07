@@ -26,6 +26,7 @@
         "to": {"$ref": "#/$defs/text"},
         "evidence": {"$ref": "#/$defs/evidence"},
         "target_evidence": {"$ref": "#/$defs/evidence"},
+        "route_basis": {"$ref": "#/$defs/evidence"},
         "status": {"enum": ["confirmed"]},
         "decision": {"$ref": "#/$defs/text"},
         "actor": {"$ref": "#/$defs/text"},
