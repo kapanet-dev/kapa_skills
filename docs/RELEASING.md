@@ -12,6 +12,12 @@
 - 근거 고시와 법령 판본은 MINOR 단위로 기록한다. 같은 고시·판본을 쓰는 동안은 PATCH 만 올라간다.
 - 버전 태그는 해당 PR 이 `main` 에 병합된 커밋에 단다. 형식은 `v0.1.0` 처럼 `v` 접두어를 붙인다.
 
+## 변경 기록 수집
+
+PR 작성자는 `CHANGELOG.md`를 직접 고치지 않고 [변경 기록 조각](../changes/README.md)을 추가한다.
+릴리스 담당자는 `python tools/changelog_fragments.py --collect`를 실행한다. 조각의 항목은 `## [Unreleased]` 목록 끝에 추가되고 수집된 파일은 삭제된다.
+수집 결과를 확인한 뒤 항목을 날짜가 있는 버전 절로 옮기고, 개정 사항은 아래 템플릿에 맞춰 정리한다.
+
 ## 개정 반영 (실무기준·관계법령)
 
 - 절차는 [rules/skill-update-maintenance](../rules/skill-update-maintenance/SKILL.md) 하나에 있다. 여기에는 버전·기록 규칙만 둔다.

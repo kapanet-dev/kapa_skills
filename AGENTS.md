@@ -10,7 +10,7 @@
 - 읽기 규칙(원문 확인, 인용 형식, 우선순위, 판본)은 `skill-reading-rules` 에만 둔다. 입구 스킬은 그곳을 가리킨다.
 - 갱신 명령·절차는 `skill-update-maintenance` 에만 둔다. 다른 스킬 폴더의 파일에는 도구 명령을 쓰지 않는다.
 - `tools/validate.py` 가 이 분리를 검사한다.
-- `rules/` 에는 두 스킬만 둔다. 규칙을 바꿀 때는 해당 스킬 하나만 고치고 CHANGELOG 에 기록한다.
+- `rules/` 에는 두 스킬만 둔다. 규칙을 바꿀 때는 해당 스킬 하나만 고치고 변경 기록 조각을 추가한다.
 
 ## 스킬을 고칠 때
 
@@ -58,7 +58,7 @@ python -I tools/validate.py                 # 구조·링크·입구/workflows �
 
 - 기본 검토 소유자는 `.github/CODEOWNERS` 에 지정한다.
 
-- 변경은 `CHANGELOG.md` 의 `[Unreleased]` 에 기록한다. 버전·기록 규칙은 `docs/RELEASING.md`, 개정 반영 절차는 `rules/skill-update-maintenance` 에 있다.
+- PR마다 [변경 기록 조각](changes/README.md)을 추가한다. 버전·기록 규칙은 `docs/RELEASING.md`, 개정 반영 절차는 `rules/skill-update-maintenance` 에 있다.
   - MINOR: 실무기준 개정, 관계법령 내용 변경
   - PATCH: 정정, 법령 개정 표시만 변경
   - 호환성 깨짐: 스킬 경로·이름 변경

@@ -107,6 +107,12 @@ python -I tools/validate.py                # 검증 (오류 0 이어야 함)
 
 상단 배지는 GitHub 저장소 traffic views와 clone 수를 나타내며 외부 방문 추적 픽셀은 사용하지 않는다. `uniques`는 일별 합계로, 평생 중복 제거한 사용자 수가 아니다. 일일 집계는 [traffic 워크플로](.github/workflows/traffic.yml)가 main을 동기화한 `traffic` 브랜치에 보존한다. 첫 성공 실행 전에는 배지가 없거나 오류로 보일 수 있다. 운영자는 중앙 `kapanet-dev/.github` 공개, 제한된 `TRAFFIC_TOKEN` Actions secret(Administration 읽기 전용), `contents: write` 허용 및 traffic 브랜치의 정상 push 허용을 확인해야 한다. 집계 데이터는 main에서 편집하거나 역병합하지 않는다.
 
+## Codespaces
+
+GitHub의 **Code → Codespaces**에서 작업 공간을 만들면 문서 빌드 의존성이 CI와 같은 해시로 자동 설치된다.
+터미널에서 `python -I -B tools/validate.py`와 `python -I -B -m unittest discover -s tools -t . -p "test_*.py"`를 실행한다.
+`LAW_OC` 등 외부 API 인증정보는 제공되지 않으며, 위 오프라인 검사에는 필요하지 않다.
+
 ## CI
 
 - [GitHub Actions CI](.github/workflows/ci.yml)는 모든 PR, `main` 푸시, 수동 실행에서 Python 3.12로 오프라인 검증을 수행한다.
