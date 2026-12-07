@@ -1,9 +1,9 @@
 # kapa_skills
 
-[스킬·법령·실무기준 사이트](https://kapanet.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md)
+[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md)
 
-[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet/kapa_skills)
-[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet/kapa_skills)
+[![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
+[![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_skills)
 
 감정평가 업무용 에이전트 스킬 저장소. 저장소 입구는 [00-kapa-start](00-kapa-start/SKILL.md) 이다. 두 갈래가 있다.
 
@@ -14,7 +14,7 @@
 
 ## 내 업무 → 첫 스킬 → 확인할 원문
 
-설치 없이 [GitHub](https://github.com/kapanet/kapa_skills)나 [GitHub Pages](https://kapanet.github.io/kapa_skills/)에서 읽을 수 있다. 아래는 **일반 관행(검증 필요)**에 따른 출발점이다. [실무자 시작 안내](docs/PRACTITIONER.md)에서 원문 확인 경로와 시장자료의 범위를 함께 볼 수 있다.
+설치 없이 [GitHub](https://github.com/kapanet-dev/kapa_skills)나 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 읽을 수 있다. 아래는 **일반 관행(검증 필요)**에 따른 출발점이다. [실무자 시작 안내](docs/PRACTITIONER.md)에서 원문 확인 경로와 시장자료의 범위를 함께 볼 수 있다.
 
 | 내 업무 | 첫 스킬 | 확인할 원문 |
 |---|---|---|
@@ -67,7 +67,7 @@ appraisal-practice-standards/
 - 디렉터리는 메뉴다. 예: `…/assets/real-estate` 를 읽으면 부동산 스킬 목록이 나온다.
 - leaf rule 을 지킨다(스킬 안에 스킬 없음).
 - description 은 사실만 담은 한 줄로 쓴다.
-- 상주시킨다면 입구 한 줄만 둔다: `.atskills/.autotrigger` 에 `gh:kapanet/kapa_skills/00-kapa-start`. 실무기준과 관계법령 양쪽으로 갈라진다(실무기준만 쓰면 `…/appraisal-practice-standards/00-practice-standards-start`).
+- 상주시킨다면 입구 한 줄만 둔다: `.atskills/.autotrigger` 에 `gh:kapanet-dev/kapa_skills/00-kapa-start`. 실무기준과 관계법령 양쪽으로 갈라진다(실무기준만 쓰면 `…/appraisal-practice-standards/00-practice-standards-start`).
 
 @skills 클라이언트가 없는 에이전트는 파일을 직접 읽으면 된다.
 스킬을 설치하는 도구(Claude Code·Codex 등)라면 스킬 폴더를 복사해도 된다. 이름이 유일하므로 충돌하지 않는다.
@@ -105,7 +105,7 @@ python -I tools/validate.py                # 검증 (오류 0 이어야 함)
 
 공개는 법적 정확성·최신성 또는 공식답안 지위를 보증하지 않는다. 적용 시점의 원문과 관계법규를 직접 확인한다. 보안 취약점은 [보안 정책](SECURITY.md)에 따라 비공개로 신고한다.
 
-상단 배지는 GitHub 저장소 traffic views와 clone 수를 나타내며 외부 방문 추적 픽셀은 사용하지 않는다. `uniques`는 일별 합계로, 평생 중복 제거한 사용자 수가 아니다. 일일 집계는 [traffic 워크플로](.github/workflows/traffic.yml)가 main을 동기화한 `traffic` 브랜치에 보존한다. 첫 성공 실행 전에는 배지가 없거나 오류로 보일 수 있다. 운영자는 중앙 `kapanet/.github` 공개, 제한된 `TRAFFIC_TOKEN` Actions secret(Administration 읽기 전용), `contents: write` 허용 및 traffic 브랜치의 정상 push 허용을 확인해야 한다. 집계 데이터는 main에서 편집하거나 역병합하지 않는다.
+상단 배지는 GitHub 저장소 traffic views와 clone 수를 나타내며 외부 방문 추적 픽셀은 사용하지 않는다. `uniques`는 일별 합계로, 평생 중복 제거한 사용자 수가 아니다. 일일 집계는 [traffic 워크플로](.github/workflows/traffic.yml)가 main을 동기화한 `traffic` 브랜치에 보존한다. 첫 성공 실행 전에는 배지가 없거나 오류로 보일 수 있다. 운영자는 중앙 `kapanet-dev/.github` 공개, 제한된 `TRAFFIC_TOKEN` Actions secret(Administration 읽기 전용), `contents: write` 허용 및 traffic 브랜치의 정상 push 허용을 확인해야 한다. 집계 데이터는 main에서 편집하거나 역병합하지 않는다.
 
 ## CI
 
