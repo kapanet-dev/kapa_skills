@@ -1,22 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Test the selector extracted from the workflow, without running event handling."""
-import ast
 import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
-import textwrap
 import unittest
+from unittest.mock import patch
 
+from tools import ci_changes
 
-workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/ci.yml').read_text(encoding='utf-8')
-inline = textwrap.dedent(workflow.split("python -I -B - <<'PY'\n", 1)[1].split('\n          PY', 1)[0])
-selector = next(node for node in ast.parse(inline).body
-                if isinstance(node, ast.FunctionDef) and node.name == 'select_checks')
-namespace = {}
-exec(compile(ast.Module(body=[selector], type_ignores=[]), '<CI selector>', 'exec'), namespace)
-select_checks = namespace['select_checks']
+select_checks = ci_changes.select_checks
 
 
 class ChangeSelectionTests(unittest.TestCase):
@@ -52,11 +46,13 @@ class ChangeSelectionTests(unittest.TestCase):
             (root / 'tools').mkdir()
             (root / 'tools/ci_base.sh').write_text(
                 (Path(__file__).parent / 'ci_base.sh').read_text())
+            selector = root / 'tools/ci_changes.py'
+            selector.write_bytes(Path(ci_changes.__file__).read_bytes())
             subprocess.run(['git', 'init', '-q', str(root)], check=True)
             for event in ('push', 'pull_request'):
                 with self.subTest(event=event):
                     output = root / f'{event}-output'
-                    result = subprocess.run([sys.executable, '-I', '-B', '-c', inline], cwd=root,
+                    result = subprocess.run([sys.executable, '-I', '-B', str(selector)], cwd=root,
                         env={**os.environ, 'CI_EVENT': event, 'CI_BASE': 'f' * 40, 'CI_BEFORE': 'f' * 40,
                              'GITHUB_OUTPUT': str(output),
                              'GITHUB_STEP_SUMMARY': str(root / 'summary')},
@@ -66,3 +62,29 @@ class ChangeSelectionTests(unittest.TestCase):
                     flags.pop('whitespace_base')
                     self.assertEqual(flags, dict.fromkeys(
                         ('standards', 'laws', 'validation', 'tests'), 'true'))
+
+    def test_site_selection_tracks_sources_and_potential_link_targets(self):
+        edit = ':100644 100644 aaaaaaa bbbbbbb M'
+        delete = ':100644 000000 aaaaaaa 0000000 D'
+        self.assertEqual(ci_changes.docs_build(None), 'full')
+        self.assertEqual(ci_changes.docs_build([]), 'skip')
+        self.assertEqual(ci_changes.docs_build([(edit, 'tools/test_ci_changes.py'),
+                                                (edit, 'sources/laws/sample/version.json')]), 'skip')
+        for path in ('sources/laws/source.md', 'sources/laws/figure.png', 'docs/graph.json',
+                     'docs/law-index.json', 'mkdocs.yml', 'site-overrides/main.html',
+                     'requirements-docs.txt', 'tools/build_site.py', 'tools/markdown_prose.py',
+                     'tools/site_hooks.py', 'README.md', 'LICENSE', '.github/workflows/ci.yml'):
+            with self.subTest(path=path):
+                self.assertEqual(ci_changes.docs_build([(edit, path)]), 'full')
+        self.assertEqual(ci_changes.docs_build([(delete, 'tools/test_ci_changes.py')]), 'full')
+
+    def test_pr_impact_emits_full_checks_when_diff_is_uncertain(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'output'
+            with patch.object(ci_changes, 'pr_diff', return_value=None), patch.dict(os.environ, {
+                'GITHUB_OUTPUT': str(output), 'GITHUB_STEP_SUMMARY': str(output.with_suffix('.summary')),
+            }):
+                ci_changes.pr_impact()
+            flags = dict(line.split('=') for line in output.read_text().splitlines())
+            self.assertEqual(flags, dict.fromkeys(ci_changes.GROUPS, 'true') |
+                             {'whitespace_base': '', 'docs_build': 'full'})

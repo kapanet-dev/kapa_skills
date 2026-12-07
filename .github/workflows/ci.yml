@@ -11,11 +11,44 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Only PRs share a group; GitHub can also replace pending runs in a group.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || format('{0}-{1}-{2}', github.ref, github.run_id, github.run_attempt) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      docs_build: ${{ steps.select.outcome == 'success' && steps.select.outputs.docs_build || '' }}
+      whitespace_base: ${{ steps.select.outcome == 'success' && steps.select.outputs.whitespace_base || '' }}
+      standards: ${{ steps.select.outcome == 'success' && steps.select.outputs.standards || '' }}
+      laws: ${{ steps.select.outcome == 'success' && steps.select.outputs.laws || '' }}
+      validation: ${{ steps.select.outcome == 'success' && steps.select.outputs.validation || '' }}
+      tests: ${{ steps.select.outcome == 'success' && steps.select.outputs.tests || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        continue-on-error: true
+        with:
+          fetch-depth: 2
+          sparse-checkout: /tools/ci_changes.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Select checks for the PR merge tree
+        id: select
+        if: steps.checkout.outcome == 'success'
+        continue-on-error: true
+        env:
+          CI_EVENT: ${{ github.event_name }}
+          CI_BASE: ${{ github.event.pull_request.base.sha }}
+          CI_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python -I -B tools/ci_changes.py --pr-impact
+
   offline-checks:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -23,122 +56,47 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: ${{ needs.changes.result == 'success' && needs.changes.outputs.whitespace_base != '' && '2' || '0' }}
           persist-credentials: false
       - name: Reject tracked symlinks
         run: python -I -B tools/ci_integrity.py --symlinks-only
       - name: Select checks from changed paths
         id: changes
+        if: needs.changes.result != 'success' || needs.changes.outputs.whitespace_base == ''
         shell: bash
         env:
           CI_EVENT: ${{ github.event_name }}
           CI_BASE: ${{ github.event.pull_request.base.sha }}
           CI_BEFORE: ${{ github.event.before }}
-        run: |
-          python -I -B - <<'PY'
-          import os
-          import subprocess
-
-          def select_checks(paths, force_reason=None):
-              flags = dict.fromkeys(('standards', 'laws', 'validation', 'tests'), False)
-              reasons = set()
-              if force_reason:
-                  return dict.fromkeys(flags, True), {force_reason}
-              for path in paths:
-                  # Any path can be a Markdown link target (for example LICENSE).
-                  flags['validation'] = True
-                  reasons.add('changed path may be a link target')
-                  name = path.rsplit('/', 1)[-1]
-                  # Shared helpers/configuration can affect both generators.
-                  known_tools = {
-                      'tools/split_standard.py', 'tools/graph.py',
-                      'tools/validate.py', 'tools/markdown_prose.py',
-                      'tools/laws/build_laws.py', 'tools/laws/build_index.py',
-                  }
-                  shared_tool = (path.startswith('tools/') and
-                                 path not in known_tools and
-                                 not (name.startswith('test_') and name.endswith('.py')))
-                  if (path.startswith('.github/workflows/') or
-                      'manifest' in name.lower() or shared_tool):
-                      return dict.fromkeys(flags, True), {'workflow, manifest, or shared tool changed'}
-                  if path.startswith('appraisal-practice-standards/') or path == 'tools/split_standard.py':
-                      flags['standards'] = flags['validation'] = True
-                      reasons.add('standard generation inputs')
-                  # Law B-layer generation parses the standard source and imports its parser.
-                  if path.startswith('sources/appraisal-practice-standards/') or path == 'tools/split_standard.py':
-                      flags['standards'] = flags['laws'] = flags['validation'] = True
-                      reasons.add('standard source/parser also feeds law citations')
-                  if path.startswith(('laws/', 'sources/laws/', 'tools/laws/')) or path == 'docs/law-index.json':
-                      flags['laws'] = flags['validation'] = True
-                      reasons.add('law generation inputs')
-                  # Standard references use lawindex, which reads law JSON and topic assignments.
-                  if path.startswith(('sources/laws/', 'tools/laws/')):
-                      flags['standards'] = True
-                      reasons.add('law data/tools also feed standard references')
-                  if (path.endswith('.md') or path.startswith(('rules/', '00-')) or
-                      path in {'docs/law-index.json', 'tools/graph.py',
-                               'tools/validate.py', 'tools/markdown_prose.py'}):
-                      flags['validation'] = True
-                      reasons.add('Markdown, routing, or validation inputs')
-                  if path.startswith(('tools/', 'sources/laws/')):
-                      flags['tests'] = True
-                      reasons.add('tool changes')
-              return flags, reasons or {'no check-specific inputs changed'}
-
-          event = os.environ.get('CI_EVENT', '')
-          resolved = dict(line.split('=', 1) for line in subprocess.check_output(
-              ['bash', 'tools/ci_base.sh'], text=True).splitlines())
-          base = resolved['base']
-          force_reason = 'no usable base, manual run, or rewritten history' if resolved['all'] == 'true' else None
-          paths = []
-          if not force_reason:
-              try:
-                  result = subprocess.run(
-                      ['git', 'diff', '--no-renames', '--name-only', '-z',
-                       f'{base}{"..." if event == "pull_request" else ".."}HEAD'],
-                      check=True, stdout=subprocess.PIPE)
-                  paths = result.stdout.decode('utf-8', errors='surrogateescape').split('\0')
-                  paths = [path for path in paths if path]
-              except (OSError, subprocess.CalledProcessError):
-                  force_reason = 'git diff failed; conservative fallback'
-          flags, reasons = select_checks(paths, force_reason)
-          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
-              print(f"whitespace_base={resolved['whitespace_base']}", file=output)
-              for group, enabled in flags.items():
-                  print(f'{group}={str(enabled).lower()}', file=output)
-          summary = '## CI check selection\n\n' + '\n'.join(
-              f'- {group}: {"run" if enabled else "skip"}' for group, enabled in flags.items())
-          summary += '\n- whitespace: selected unless no new commits (see resolver note)\n\nReason: ' + '; '.join(sorted(reasons)) + '\n'
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
-              output.write(summary)
-          print(summary)
-          PY
+        run: python -I -B tools/ci_changes.py
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+          cache: ${{ (steps.changes.outputs.tests || needs.changes.outputs.tests) != 'false' && 'pip' || '' }}
+          cache-dependency-path: requirements-docs.txt
       - name: Check changelog fragments
         run: python tools/changelog_fragments.py --check
       - name: Check practice standard generation
-        if: steps.changes.outputs.standards == 'true'
+        if: (steps.changes.outputs.standards || needs.changes.outputs.standards) != 'false'
         run: python -I -B tools/split_standard.py --check
       - name: Check law generation
-        if: steps.changes.outputs.laws == 'true'
+        if: (steps.changes.outputs.laws || needs.changes.outputs.laws) != 'false'
         run: python -I -B tools/laws/build_laws.py --check
       - name: Report law topic coverage
-        if: steps.changes.outputs.laws == 'true'
+        if: (steps.changes.outputs.laws || needs.changes.outputs.laws) != 'false'
         run: python -I -B tools/laws/build_laws.py --status
       - name: Check law index when available
-        if: steps.changes.outputs.laws == 'true'
+        if: (steps.changes.outputs.laws || needs.changes.outputs.laws) != 'false'
         shell: bash
         run: |
           if [ -f tools/laws/build_index.py ]; then
             python -I -B tools/laws/build_index.py --check
           fi
       - name: Check incoming links
-        if: steps.changes.outputs.validation == 'true'
+        if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
         run: python -I -B tools/graph.py --check
       - name: Check graph JSON is current
-        if: steps.changes.outputs.validation == 'true'
+        if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
         shell: bash
         run: |
           python -I -B tools/graph.py --json
@@ -148,16 +106,16 @@ jobs:
             exit 1
           fi
       - name: Check skill relationship registry
-        if: steps.changes.outputs.validation == 'true'
+        if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
         run: python -I -B tools/relations.py --check
       - name: Validate repository
-        if: steps.changes.outputs.validation == 'true'
+        if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
         run: python -I -B tools/validate.py
       - name: Install pinned documentation dependencies for site tests
-        if: steps.changes.outputs.tests == 'true'
+        if: (steps.changes.outputs.tests || needs.changes.outputs.tests) != 'false'
         run: python -m pip install --require-hashes -r requirements-docs.txt
       - name: Run stock unittest discovery with layout and summary checks
-        if: steps.changes.outputs.tests == 'true'
+        if: (steps.changes.outputs.tests || needs.changes.outputs.tests) != 'false'
         shell: bash
         run: python -I -B tools/ci_tests_supervise.py
       - name: Check generated blobs and whole working tree
@@ -170,19 +128,33 @@ jobs:
           python -I -B tools/ci_integrity.py "${generated[@]}"
       - name: Check diff whitespace
         env:
-          BASE_SHA: ${{ steps.changes.outputs.whitespace_base }}
+          BASE_SHA: ${{ steps.changes.outputs.whitespace_base || needs.changes.outputs.whitespace_base }}
         run: bash tools/ci_whitespace.sh "$BASE_SHA"
 
   docs-build:
+    needs: changes
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      SKIP_DOCS: ${{ github.event_name == 'pull_request' && needs.changes.result == 'success' && needs.changes.outputs.docs_build == 'skip' }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Report unchanged documentation inputs
+        if: env.SKIP_DOCS == 'true'
+        run: echo 'Documentation inputs unchanged; strict build not needed for this PR.'
+      - if: env.SKIP_DOCS != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - if: env.SKIP_DOCS != 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - run: python -m pip install --require-hashes -r requirements-docs.txt
-      - run: python -I -B tools/build_site.py --strict
-      - run: mkdocs build --strict
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+      - if: env.SKIP_DOCS != 'true'
+        run: python -m pip install --require-hashes -r requirements-docs.txt
+      - if: env.SKIP_DOCS != 'true'
+        run: python -I -B tools/build_site.py --strict
+      - if: env.SKIP_DOCS != 'true'
+        run: mkdocs build --strict
