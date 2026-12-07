@@ -1,0 +1,17 @@
+[
+  {
+    "type": "same_rule",
+    "from": "skill/foundation-engagement",
+    "to": "skill/workflow-report-review",
+    "evidence": {
+      "path": "appraisal-practice-standards/foundations/foundation-engagement/source.md",
+      "clause_id": "apps@2100000229230#300-5.3",
+      "quote": "감정평가조건이 부가된 감정평가를 할 때에는 다음 각 호의 사항을 감정평가서에 적어야 한다. 다만, [300-5.2-①-1]의 경우에는 해당 법령을 적는 것으로 갈음할 수 있다."
+    },
+    "status": "confirmed",
+    "decision": "감정평가서의 감정평가조건 기재 및 검토",
+    "object": "감정평가조건을 부가한 감정평가서",
+    "source_version": "apps@2100000229230",
+    "note": "내용 설명과 검토 항목이 같은 조항을 다룬다는 뜻으로, 두 요약의 문구·단서 일치 여부는 보증하지 않는다."
+  }
+]

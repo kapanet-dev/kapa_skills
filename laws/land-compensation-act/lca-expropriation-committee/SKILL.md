@@ -90,6 +90,7 @@ description: 「토지보상법」 법 제49–60조의2·영·규칙: 위원회
 
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
+- `규칙 제13조: 「감정평가 및 감정평가사에 관한 법률」 제23조` → [apa-registration-office](../../appraisal-act/apa-registration-office/SKILL.md)
 - `법 제13조` → [lca-project-preparation](../lca-project-preparation/SKILL.md)
 - `영 제24조의2: 「감정평가 및 감정평가사에 관한 법률」 제33조` → [apa-association](../../appraisal-act/apa-association/SKILL.md)
 - `영 제4조` → [lca-general](../lca-general/SKILL.md)
@@ -105,7 +106,7 @@ description: 「토지보상법」 법 제49–60조의2·영·규칙: 위원회
 **laws/land-compensation-act**
 - [lca-compensation-principles](../lca-compensation-principles/SKILL.md) — `법 제55조`, `법 제60조의2`
 - [lca-expropriation-procedure](../lca-expropriation-procedure/SKILL.md) — `법 제49조`, `법 제52조`, `법 제53조`, `법 제57조`, `법 제58조`
-- [lca-general](../lca-general/SKILL.md) — `법 제49조`, `법 제54조`
+- [lca-general](../lca-general/SKILL.md) — `영 제2조 → 제49조`, `법 제49조`, `법 제54조`
 - [lca-penalties](../lca-penalties/SKILL.md) — `법 제58조`
 - [lca-project-preparation](../lca-project-preparation/SKILL.md) — `법 제51조`
 

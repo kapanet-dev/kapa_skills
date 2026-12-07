@@ -97,9 +97,6 @@ description: 「국토계획법」 법 제18–23조·영: 도시·군기본계�
 - [nlp-spatial-restructuring-plan](../nlp-spatial-restructuring-plan/SKILL.md) — `법 제19조`
 - [nlp-zoning-designation](../nlp-zoning-designation/SKILL.md) — `법 제19조`, `법 제19조의2`
 
-**laws/public-works-acts**
-- [pwa-urban-housing-regional](../../public-works-acts/pwa-urban-housing-regional/SKILL.md) — `주택법 제2조 → 제21조, 제23조`
-
 **laws/urban-redevelopment-act**
 - [ura-general](../../urban-redevelopment-act/ura-general/SKILL.md) — `법 제2조 → 제18조`, `영 제1조의3 → 제18조`, `영 제2조 → 제19조`
 <!-- END GENERATED:incoming -->

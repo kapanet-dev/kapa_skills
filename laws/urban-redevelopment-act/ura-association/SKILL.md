@@ -199,7 +199,7 @@ description: 「도시 및 주거환경정비법」 법 제31–49조·영·규�
 이 스킬의 원문을 인용·준용하는 다른 스킬이다. 출발점이 그쪽이라면 여기로, 여기서 출발했다면 그쪽으로 이동한다.
 
 **laws/urban-redevelopment-act**
-- [ura-basic-plan-zone-designation](../ura-basic-plan-zone-designation/SKILL.md) — `규칙 제7조`, `법 제31조`, `법 제32조`, `법 제35조`, `영 제33조`, `영 제38조`, `영 제44조`, `영 제45조`
+- [ura-basic-plan-zone-designation](../ura-basic-plan-zone-designation/SKILL.md) — `법 제31조`, `법 제32조`, `법 제35조`, `영 제33조`, `영 제38조`, `영 제44조`, `영 제45조`
 - [ura-completion-measures](../ura-completion-measures/SKILL.md) — `법 제44조`
 - [ura-general](../ura-general/SKILL.md) — `법 제40조`
 - [ura-implementation-measures](../ura-implementation-measures/SKILL.md) — `법 제35조`

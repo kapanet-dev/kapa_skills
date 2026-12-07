@@ -6,7 +6,7 @@ find_law_refs(text, aliases) → [(인용 표기, 'laws/<컬렉션>/<스킬>')]
 """
 import json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from lawstruct import keynum, other_law_cites
+from lawstruct import ALIAS_DEFINITION, keynum, other_law_cites
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OLD_NAMES = {'항공법': '항공안전법', '주식회사의 외부감사에 관한 법률': '주식회사 등의 외부감사에 관한 법률',
@@ -71,7 +71,7 @@ def find_law_refs(text, aliases=None):
             out.append((lab, sk))
     # 2) 약칭 (긴 것부터) — '법', '규칙' 같은 한 글자 약칭은 앞에 한글이 붙지 않은 경우만
     for ab in sorted(aliases, key=len, reverse=True):
-        pat = (r'(?<![가-힣])' if len(ab) <= 2 else '') + re.escape(ab) + r'\s*제(\d+)조(?:의(\d+))?'
+        pat = (r'(?<![가-힣])' if len(ab) <= 2 else '') + re.escape(ab) + r'\s*' + ALIAS_DEFINITION + r'제(\d+)조(?:의(\d+))?'
         def rep(m, ab=ab):
             k = m.group(1) + (f'의{m.group(2)}' if m.group(2) else '')
             lab, sk = resolve(aliases[ab], k, f'{ab} 제{k}조')

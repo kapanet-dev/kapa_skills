@@ -84,7 +84,7 @@ description: 「토지보상법」 법 제9–13조·영·규칙: 사업 준비 
 - [lca-expropriation-committee](../lca-expropriation-committee/SKILL.md) — `법 제13조`
 - [lca-expropriation-effects](../lca-expropriation-effects/SKILL.md) — `법 제9조`
 - [lca-expropriation-procedure](../lca-expropriation-procedure/SKILL.md) — `법 제10조`, `법 제11조`, `법 제13조`, `법 제9조`
-- [lca-general](../lca-general/SKILL.md) — `규칙 제4조`, `법 제12조`
+- [lca-general](../lca-general/SKILL.md) — `법 제12조`
 - [lca-land-compensation](../lca-land-compensation/SKILL.md) — `법 제9조`
 - [lca-objects-compensation](../lca-objects-compensation/SKILL.md) — `법 제9조`
 - [lca-other-losses](../lca-other-losses/SKILL.md) — `영 제6조의2`

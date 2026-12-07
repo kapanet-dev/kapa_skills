@@ -239,6 +239,8 @@ description: 산업·에너지·통신 분야 15개 법률의 수용·사용, �
 - `한국가스공사법 제16조의3: 「국토의 계획 및 이용에 관한 법률」 제86조` → [nlp-facility-project](../../national-land-planning-act/nlp-facility-project/SKILL.md)
 - `한국가스공사법 제16조의3: 「국토의 계획 및 이용에 관한 법률」 제88조` → [nlp-facility-project](../../national-land-planning-act/nlp-facility-project/SKILL.md)
 - `한국가스공사법 제16조의3: 「사방사업법」 제20조` → [pwa-environment-disaster](../pwa-environment-disaster/SKILL.md)
+- `한국가스공사법 제17조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `한국가스공사법 제17조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `한국가스공사법 제17조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제38조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `한국가스공사법 제17조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제39조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `한국가스공사법 제17조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제51조` → [lca-expropriation-committee](../../land-compensation-act/lca-expropriation-committee/SKILL.md)

@@ -76,7 +76,7 @@ description: 「토지보상법」 법 제91–92조·영: 환매 요건·기간
 이 스킬의 원문을 인용·준용하는 다른 스킬이다. 출발점이 그쪽이라면 여기로, 여기서 출발했다면 그쪽으로 이동한다.
 
 **laws/land-compensation-act**
-- [lca-general](../lca-general/SKILL.md) — `법 제91조`, `영 제49조`
+- [lca-general](../lca-general/SKILL.md) — `법 제91조`
 
 **laws/public-works-acts**
 - [pwa-environment-disaster](../../public-works-acts/pwa-environment-disaster/SKILL.md) — `재해위험 개선사업 및 이주대책에 관한 특별법 제25조 → 제92조`

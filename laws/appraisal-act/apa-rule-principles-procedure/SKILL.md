@@ -80,6 +80,7 @@ description: 「감정평가에 관한 규칙」 제1–12조: 가치·현황·�
 - `평가규칙 제14조` → [apa-rule-methods-by-object](../apa-rule-methods-by-object/SKILL.md)
 - `평가규칙 제1조: 「감정평가 및 감정평가사에 관한 법률」 제3조` → [apa-appraisal-basics](../apa-appraisal-basics/SKILL.md)
 - `평가규칙 제26조` → [apa-rule-methods-by-object](../apa-rule-methods-by-object/SKILL.md)
+- `평가규칙 제2조: 「감정평가 및 감정평가사에 관한 법률」 제3조` → [apa-appraisal-basics](../apa-appraisal-basics/SKILL.md)
 - `평가규칙 제2조: 「국토의 계획 및 이용에 관한 법률」 제36조` → [nlp-zoning-designation](../../national-land-planning-act/nlp-zoning-designation/SKILL.md)
 
 > 원문의 조문 인용을 자동 추출한 목록이다. "대통령령으로 정하는" 같은 위임 문구와 컬렉션에 없는 법령 인용은 포함하지 않는다.

@@ -101,7 +101,6 @@ description: 「국토계획법」 법 제1–9조·영·규칙: 계획의 정�
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
 - `규칙 제2조의3` → [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md)
-- `규칙 제4조` → [nlp-zoning-designation](../nlp-zoning-designation/SKILL.md)
 - `법 제106조` → [nlp-planning-committee](../nlp-planning-committee/SKILL.md)
 - `법 제10조` → [nlp-metropolitan-plan](../nlp-metropolitan-plan/SKILL.md)
 - `법 제113조` → [nlp-planning-committee](../nlp-planning-committee/SKILL.md)
@@ -145,7 +144,7 @@ description: 「국토계획법」 법 제1–9조·영·규칙: 계획의 정�
 - [pwa-agri-ocean-culture](../../public-works-acts/pwa-agri-ocean-culture/SKILL.md) — `관광진흥법 제58조 → 제2조`
 - [pwa-defense-public-special](../../public-works-acts/pwa-defense-public-special/SKILL.md) — `제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 제151조 → 제2조`
 - [pwa-transport](../../public-works-acts/pwa-transport/SKILL.md) — `대도시권 광역교통 관리에 관한 특별법 제11조의2 → 제6조`, `대도시권 광역교통 관리에 관한 특별법 제7조의7 → 제2조`
-- [pwa-urban-housing-regional](../../public-works-acts/pwa-urban-housing-regional/SKILL.md) — `민간임대주택에 관한 특별법 제26조 → 제6조`, `주택법 제2조 → 제2조, 제7조`
+- [pwa-urban-housing-regional](../../public-works-acts/pwa-urban-housing-regional/SKILL.md) — `민간임대주택에 관한 특별법 제26조 → 제6조`, `주택법 제2조 → 제2조`
 
 **laws/urban-redevelopment-act**
 - [ura-basic-plan-zone-designation](../../urban-redevelopment-act/ura-basic-plan-zone-designation/SKILL.md) — `규칙 제4조 → 제2조`, `영 제11조의2 → 제2조`, `영 제13조 → 제2조`, `영 제5조 → 제2조`, `영 제6조 → 제2조`

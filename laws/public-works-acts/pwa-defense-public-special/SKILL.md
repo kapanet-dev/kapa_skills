@@ -207,6 +207,10 @@ description: 국방·학교·국제경기·제주·접경지역·민간투자 �
 - `국방ㆍ군사시설 사업에 관한 법률 제11조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제87조` → [lca-objection-litigation](../../land-compensation-act/lca-objection-litigation/SKILL.md)
 - `국방ㆍ군사시설 사업에 관한 법률 제11조: 「국토의 계획 및 이용에 관한 법률」 제130조` → [nlp-misc](../../national-land-planning-act/nlp-misc/SKILL.md)
 - `국방ㆍ군사시설 사업에 관한 법률 제3조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제4조` → [lca-general](../../land-compensation-act/lca-general/SKILL.md)
+- `국방ㆍ군사시설 사업에 관한 법률 제5조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제20조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `국방ㆍ군사시설 사업에 관한 법률 제5조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제22조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `국방ㆍ군사시설 사업에 관한 법률 제5조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `국방ㆍ군사시설 사업에 관한 법률 제5조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `국제경기대회 지원법 제28조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제20조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `국제경기대회 지원법 제28조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제22조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `국제경기대회 지원법 제28조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
@@ -264,6 +268,10 @@ description: 국방·학교·국제경기·제주·접경지역·민간투자 �
 - `주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 제24조의2: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 제24조의2: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 - `주한미군기지 이전에 따른 평택시 등의 지원 등에 관한 특별법 제24조의2: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제3조` → [lca-general](../../land-compensation-act/lca-general/SKILL.md)
+- `학교시설사업 촉진법 제10조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제20조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `학교시설사업 촉진법 제10조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제22조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `학교시설사업 촉진법 제10조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제23조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
+- `학교시설사업 촉진법 제10조: 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 제28조` → [lca-expropriation-procedure](../../land-compensation-act/lca-expropriation-procedure/SKILL.md)
 
 > 원문의 조문 인용을 자동 추출한 목록이다. "대통령령으로 정하는" 같은 위임 문구와 컬렉션에 없는 법령 인용은 포함하지 않는다.
 <!-- END GENERATED:refs -->

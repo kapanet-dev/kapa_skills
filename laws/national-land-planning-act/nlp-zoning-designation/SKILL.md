@@ -148,7 +148,7 @@ description: 「국토계획법」 법 제36–42조·영·규칙: 용도지역�
 - [nlp-coverage-floor-area-ratio](../nlp-coverage-floor-area-ratio/SKILL.md) — `법 제36조`, `법 제37조`, `법 제40조`, `영 제31조`
 - [nlp-development-permit](../nlp-development-permit/SKILL.md) — `법 제37조`, `영 제19조`
 - [nlp-district-unit-plan](../nlp-district-unit-plan/SKILL.md) — `법 제36조`, `법 제37조`, `영 제30조`, `영 제31조`
-- [nlp-general](../nlp-general/SKILL.md) — `규칙 제4조`, `법 제36조`
+- [nlp-general](../nlp-general/SKILL.md) — `법 제36조`
 - [nlp-management-plan-procedure](../nlp-management-plan-procedure/SKILL.md) — `법 제36조`, `법 제37조`, `법 제38조`, `법 제39조`, `법 제40조`, `법 제40조의3`, `법 제40조의4`, `법 제40조의5`, `영 제31조`
 - [nlp-misc](../nlp-misc/SKILL.md) — `법 제40조`, `법 제40조의3`, `법 제40조의4`, `법 제40조의5`
 - [nlp-penalties](../nlp-penalties/SKILL.md) — `법 제40조`

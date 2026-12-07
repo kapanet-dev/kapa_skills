@@ -115,6 +115,7 @@ description: 「국토계획법」 법 제24–35조·영·규칙: 도시·군�
 <!-- BEGIN GENERATED:refs -->
 이 스킬의 원문이 인용하는 다른 스킬의 조문:
 - `규칙 제2조` → [nlp-general](../nlp-general/SKILL.md)
+- `규칙 제3조: 「국토의 계획 및 이용에 관한 법률」 제52조` → [nlp-district-unit-plan](../nlp-district-unit-plan/SKILL.md)
 - `법 제113조` → [nlp-planning-committee](../nlp-planning-committee/SKILL.md)
 - `법 제128조` → [nlp-misc](../nlp-misc/SKILL.md)
 - `법 제138조` → [nlp-misc](../nlp-misc/SKILL.md)
@@ -173,7 +174,6 @@ description: 「국토계획법」 법 제24–35조·영·규칙: 도시·군�
 - [pwa-agri-ocean-culture](../../public-works-acts/pwa-agri-ocean-culture/SKILL.md) — `관광진흥법 제58조 → 제30조, 제32조`
 - [pwa-defense-public-special](../../public-works-acts/pwa-defense-public-special/SKILL.md) — `제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법 제148조 → 제30조, 제32조`, `주한미군 공여구역주변지역 등 지원 특별법 제29조 → 제30조`
 - [pwa-transport](../../public-works-acts/pwa-transport/SKILL.md) — `도시철도법 제7조 → 제32조`
-- [pwa-urban-housing-regional](../../public-works-acts/pwa-urban-housing-regional/SKILL.md) — `주택법 제2조 → 제34조`
 
 **laws/related-provisions**
 - [rel-tax-statistics-misc](../../related-provisions/rel-tax-statistics-misc/SKILL.md) — `택지개발촉진법 제11조 → 제30조`

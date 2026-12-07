@@ -1,0 +1,33 @@
+[
+  {
+    "type": "applies_by_analogy",
+    "from": "law/009410@284065#a65-p1",
+    "to": "law/009295@289333",
+    "evidence": {
+      "path": "laws/urban-redevelopment-act/ura-implementation-measures/source.md",
+      "clause_id": "law/009410@284065#a65-p1",
+      "quote": "정비구역에서 정비사업의 시행을 위한 토지 또는 건축물의 소유권과 그 밖의 권리에 대한 수용 또는 사용은 이 법에 규정된 사항을 제외하고는 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」 을 준용한다."
+    },
+    "status": "confirmed",
+    "decision": "수용·사용 규정 적용",
+    "object": "정비구역에서 정비사업에 필요한 토지 또는 건축물의 소유권과 그 밖의 권리",
+    "when": "도시 및 주거환경정비법에 따로 규정되지 않은 사항. 다만 손실보상의 기준 및 절차는 대통령령으로 정할 수 있으므로 해당 하위 규정을 함께 확인한다.",
+    "modality": "must",
+    "source_version": "law/009410@284065"
+  },
+  {
+    "type": "delegates_to",
+    "from": "law/009410@284065#a65-p1",
+    "to": "law/009521@287285#a54",
+    "evidence": {
+      "path": "laws/urban-redevelopment-act/ura-implementation-measures/source.md",
+      "clause_id": "law/009410@284065#a65-p1",
+      "quote": "다만, 정비사업의 시행에 따른 손실보상의 기준 및 절차는 대통령령 으로 정할 수 있다."
+    },
+    "status": "confirmed",
+    "decision": "정비사업 손실보상의 기준 및 절차",
+    "object": "이주대책대상자, 영업손실 및 주거이전비에 관한 기준",
+    "source_version": "law/009410@284065",
+    "note": "같은 스킬의 시행령 제54조 ‘손실보상 등’ 본문으로 위임 범위를 대조했다."
+  }
+]

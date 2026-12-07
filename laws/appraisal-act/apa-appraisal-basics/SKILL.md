@@ -91,9 +91,9 @@ description: 「감정평가법」 법 제3–5조·영: 토지 평가기준, �
 
 **laws/appraisal-act**
 - [apa-appraisal-corporation](../apa-appraisal-corporation/SKILL.md) — `법 제3조`
-- [apa-appraisal-report-review](../apa-appraisal-report-review/SKILL.md) — `법 제3조`
+- [apa-appraisal-report-review](../apa-appraisal-report-review/SKILL.md) — `규칙 제2조 → 제4조`, `법 제3조`
 - [apa-association](../apa-association/SKILL.md) — `법 제4조`
 - [apa-discipline-penalty](../apa-discipline-penalty/SKILL.md) — `법 제3조`
 - [apa-rule-methods-by-object](../apa-rule-methods-by-object/SKILL.md) — `법 제3조`
-- [apa-rule-principles-procedure](../apa-rule-principles-procedure/SKILL.md) — `평가규칙 제1조 → 제3조`
+- [apa-rule-principles-procedure](../apa-rule-principles-procedure/SKILL.md) — `평가규칙 제1조 → 제3조`, `평가규칙 제2조 → 제3조`
 <!-- END GENERATED:incoming -->
