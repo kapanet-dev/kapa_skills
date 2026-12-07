@@ -186,7 +186,7 @@
 
 ## 영 — 「국토의 계획 및 이용에 관한 법률 시행령」
 
-공포 2026. 8. 18. 제36587호 · 시행 2026. 9. 18. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288857&efYd=20260918>
+공포 2026. 12. 1. 제36878호 · 시행 2026. 12. 3. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292103&efYd=20261203>
 
 <!-- 제6장 용도지역ㆍ용도지구 및 용도구역안에서의 행위제한 -->
 
@@ -522,7 +522,7 @@
 
 ### [별표 2] 제1종전용주거지역안에서 건축할 수 있는 건축물(제71조제1항제1호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442151.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871279&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871277&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621423.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805111&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805109&bylClsCd=110201)
 
 제1종전용주거지역안에서 건축할 수 있는 건축물(제71조제1항제1호관련)
 
@@ -546,7 +546,7 @@
 
 ### [별표 3] 제2종전용주거지역안에서 건축할 수 있는 건축물(제71조제1항제2호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442153.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871285&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871283&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621425.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805117&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805115&bylClsCd=110201)
 
 제2종전용주거지역안에서 건축할 수 있는 건축물(제71조제1항제2호관련)
 
@@ -568,7 +568,7 @@
 
 ### [별표 4] 제1종일반주거지역안에서 건축할 수 있는 건축물(제71조제1항제3호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442155.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871291&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871289&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621427.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805123&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805121&bylClsCd=110201)
 
 제1종일반주거지역안에서 건축할 수 있는 건축물(제71조제1항제3호관련)
 
@@ -618,7 +618,7 @@
 
 ### [별표 5] 제2종일반주거지역안에서 건축할 수 있는 건축물(제71조제1항제4호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442157.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871301&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871299&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621429.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805133&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805131&bylClsCd=110201)
 
 제2종일반주거지역안에서 건축할 수 있는 건축물(제71조제1항제4호관련)
 
@@ -655,7 +655,7 @@
 
 ### [별표 6] 제3종일반주거지역안에서 건축할 수 있는 건축물(제71조제1항제5호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442279.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871309&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871307&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621431.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805141&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805139&bylClsCd=110201)
 
 제3종일반주거지역안에서 건축할 수 있는 건축물(제71조제1항제5호관련)
 
@@ -692,7 +692,7 @@
 
 ### [별표 7] 준주거지역안에서 건축할 수 없는 건축물(제71조제1항제6호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442281.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871317&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871315&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621433.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805149&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805147&bylClsCd=110201)
 
 준주거지역안에서 건축할 수 없는 건축물(제71조제1항제6호 관련)
 
@@ -732,7 +732,7 @@
 
 ### [별표 8] 중심상업지역안에서 건축할 수 없는 건축물(제71조제1항제7호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442283.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871325&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871323&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621435.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805157&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805155&bylClsCd=110201)
 
 중심상업지역안에서 건축할 수 없는 건축물(제71조제1항제7호 관련)
 
@@ -773,7 +773,7 @@
 
 ### [별표 9] 일반상업지역안에서 건축할 수 없는 건축물(제71조제1항제8호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442285.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871333&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871331&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621437.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805165&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805163&bylClsCd=110201)
 
 일반상업지역안에서 건축할 수 없는 건축물(제71조제1항제8호 관련)
 
@@ -806,7 +806,7 @@
 
 ### [별표 10] 근린상업지역안에서 건축할 수 없는 건축물(제71조제1항제9호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442287.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871341&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871339&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621479.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805173&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805171&bylClsCd=110201)
 
 근린상업지역안에서 건축할 수 없는 건축물(제71조제1항제9호 관련)
 
@@ -845,7 +845,7 @@
 
 ### [별표 11] 유통상업지역안에서 건축할 수 없는 건축물(제71조제1항제10호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442289.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871349&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871347&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621481.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805181&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805179&bylClsCd=110201)
 
 유통상업지역안에서 건축할 수 없는 건축물(제71조제1항제10호 관련)
 
@@ -889,7 +889,7 @@
 
 ### [별표 12] 전용공업지역안에서 건축할 수 있는 건축물(제71조제1항제11호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442291.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871357&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871355&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621483.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805189&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805187&bylClsCd=110201)
 
 전용공업지역안에서 건축할 수 있는 건축물(제71조제1항제11호관련)
 
@@ -921,7 +921,7 @@
 
 ### [별표 13] 일반공업지역안에서 건축할 수 있는 건축물(제71조제1항제12호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442293.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871363&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871361&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621485.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805195&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805193&bylClsCd=110201)
 
 일반공업지역안에서 건축할 수 있는 건축물(제71조제1항제12호관련)
 
@@ -963,7 +963,7 @@
 
 ### [별표 14] 준공업지역 안에서 건축할 수 없는 건축물(제71조제1항제13호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442295.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871371&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871369&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621487.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805203&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805201&bylClsCd=110201)
 
 준공업지역 안에서 건축할 수 없는 건축물(제71조제1항제13호 관련)
 
@@ -990,7 +990,7 @@
 
 ### [별표 15] 보전녹지지역안에서 건축할 수 있는 건축물(제71조제1항제14호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442297.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871377&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871375&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621489.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805209&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805207&bylClsCd=110201)
 
 보전녹지지역안에서 건축할 수 있는 건축물(제71조제1항제14호관련)
 
@@ -1020,7 +1020,7 @@
 
 ### [별표 16] 생산녹지지역안에서 건축할 수 있는 건축물(제71조제1항제15호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442299.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871383&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871381&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621491.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805215&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805213&bylClsCd=110201)
 
 생산녹지지역안에서 건축할 수 있는 건축물(제71조제1항제15호관련)
 
@@ -1068,7 +1068,7 @@
 
 ### [별표 17] 자연녹지지역 안에서 건축할 수 있는 건축물(제71조제1항제16호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442301.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871393&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871391&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621493.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805225&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805223&bylClsCd=110201)
 
 자연녹지지역 안에서 건축할 수 있는 건축물(제71조제1항제16호관련)
 
@@ -1124,7 +1124,7 @@
 
 ### [별표 18] 보전관리지역 안에서 건축할 수 있는 건축물(제71조제1항제17호 및 대통령령 제17816호 국토의계획및이용에관한법률시행령 부칙 제13조제1항 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442303.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871403&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871401&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621495.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805235&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805233&bylClsCd=110201)
 
 보전관리지역 안에서 건축할 수 있는 건축물(제71조제1항제17호 및 대통령령 제17816호 국토의계획및이용에관한법률시행령 부칙 제13조제1항 관련)
 
@@ -1157,7 +1157,7 @@
 
 ### [별표 19] 생산관리지역안에서 건축할 수 있는 건축물(제71조제1항제18호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442305.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871411&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871409&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621497.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805243&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805241&bylClsCd=110201)
 
 생산관리지역안에서 건축할 수 있는 건축물(제71조제1항제18호관련)
 
@@ -1202,7 +1202,7 @@
 
 ### [별표 20] 계획관리지역안에서 건축할 수 없는 건축물(제71조제1항제19호 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442307.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871419&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871417&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621499.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805251&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805249&bylClsCd=110201)
 
 계획관리지역안에서 건축할 수 없는 건축물(제71조제1항제19호 관련)
 
@@ -1266,7 +1266,7 @@
 
 ### [별표 21] 농림지역안에서 건축할 수 있는 건축물(제71조제1항제20호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442309.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871431&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871429&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621501.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805263&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805261&bylClsCd=110201)
 
 농림지역안에서 건축할 수 있는 건축물(제71조제1항제20호관련)
 
@@ -1305,7 +1305,7 @@
 
 ### [별표 22] 자연환경보전지역안에서 건축할 수 있는 건축물(제71조제1항제21호관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442311.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871439&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871437&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621503.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805271&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805269&bylClsCd=110201)
 
 자연환경보전지역안에서 건축할 수 있는 건축물(제71조제1항제21호관련)
 
@@ -1328,7 +1328,7 @@
 
 ### [별표 23] 자연취락지구안에서 건축할 수 있는 건축물(제78조제1항 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442313.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871445&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871443&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621505.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805277&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805275&bylClsCd=110201)
 
 자연취락지구안에서 건축할 수 있는 건축물(제78조제1항 관련)
 
@@ -1374,7 +1374,7 @@
 
 ### [별표 23의2] 보호취락지구안에서 건축할 수 있는 건축물(제78조제2항 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442315.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871453&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871451&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621507.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805285&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805283&bylClsCd=110201)
 
 보호취락지구안에서 건축할 수 있는 건축물(제78조제2항 관련)
 
@@ -1425,7 +1425,7 @@
 
 ### [별표 24] 시가화조정구역안에서 할 수 있는 행위(제88조관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442317.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871461&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871459&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621509.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805293&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805291&bylClsCd=110201)
 
 시가화조정구역안에서 할 수 있는 행위(제88조관련)
 
@@ -1488,7 +1488,7 @@
 
 ### [별표 25] 시가화조정구역안에서 허가를 거부할 수 없는 행위(제89조관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442319.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871471&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871469&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621511.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805303&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805301&bylClsCd=110201)
 
 시가화조정구역안에서 허가를 거부할 수 없는 행위(제89조관련)
 
@@ -1503,7 +1503,7 @@
 
 ## 규칙 — 「국토의 계획 및 이용에 관한 법률 시행규칙」
 
-공포 2026. 8. 31. 제00056호 · 시행 2026. 9. 18. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289249&efYd=20260918>
+공포 2026. 11. 16. 제01638호 · 시행 2026. 11. 16. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291965&efYd=20261116>
 
 ### 제13조(시가화조정구역에서의 행위허가신청서)
 

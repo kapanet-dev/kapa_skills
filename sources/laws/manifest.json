@@ -61,15 +61,15 @@
  },
  "land-compensation-act/decree": {
   "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령",
-  "lsiSeq": "285977",
-  "ancNo": "36327",
-  "ancYd": "20260512",
-  "efYd": "20260512",
-  "fetched": "2026-11-08",
+  "lsId": "009451",
+  "lsiSeq": "291739",
+  "ancNo": "36804",
+  "ancYd": "20261110",
+  "efYd": "20261110",
+  "fetched": "2026-12-07",
   "articles": 64,
   "annexes": 2,
-  "sha256": "b84dbd92e3529d31",
-  "lsId": "009451"
+  "sha256": "7ab62bfd341cf352"
  },
  "land-compensation-act/rule": {
   "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행규칙",
@@ -97,27 +97,27 @@
  },
  "national-land-planning-act/decree": {
   "name": "국토의 계획 및 이용에 관한 법률 시행령",
-  "lsiSeq": "288857",
-  "ancNo": "36587",
-  "ancYd": "20260818",
-  "efYd": "20260918",
-  "fetched": "2026-11-08",
+  "lsId": "009419",
+  "lsiSeq": "292103",
+  "ancNo": "36878",
+  "ancYd": "20261201",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
   "articles": 189,
   "annexes": 30,
-  "sha256": "0d753eac9683227e",
-  "lsId": "009419"
+  "sha256": "fd9a896b1cf7acfb"
  },
  "national-land-planning-act/rule": {
   "name": "국토의 계획 및 이용에 관한 법률 시행규칙",
-  "lsiSeq": "289249",
-  "ancNo": "00056",
-  "ancYd": "20260831",
-  "efYd": "20260918",
-  "fetched": "2026-11-08",
-  "articles": 56,
-  "annexes": 35,
-  "sha256": "8971bd1118e4f761",
-  "lsId": "009469"
+  "lsId": "009469",
+  "lsiSeq": "291965",
+  "ancNo": "01638",
+  "ancYd": "20261116",
+  "efYd": "20261116",
+  "fetched": "2026-12-07",
+  "articles": 57,
+  "annexes": 36,
+  "sha256": "be5cdbc535f98952"
  },
  "price-disclosure-act/act": {
   "name": "부동산 가격공시에 관한 법률",
@@ -229,15 +229,15 @@
  },
  "public-works-acts/pw007": {
   "name": "대기환경보전법",
-  "lsiSeq": "284159",
-  "ancNo": "21465",
-  "ancYd": "20260317",
-  "efYd": "20260918",
-  "fetched": "2026-11-08",
-  "articles": 160,
+  "lsId": "001773",
+  "lsiSeq": "279785",
+  "ancNo": "21123",
+  "ancYd": "20251111",
+  "efYd": "20261112",
+  "fetched": "2026-12-07",
+  "articles": 163,
   "annexes": 0,
-  "sha256": "775c9a9c00c07e89",
-  "lsId": "001773"
+  "sha256": "5d893bfacf5530e2"
  },
  "public-works-acts/pw008": {
   "name": "문화유산의 보존 및 활용에 관한 법률",
@@ -301,15 +301,15 @@
  },
  "public-works-acts/pw013": {
   "name": "자동차관리법",
-  "lsiSeq": "290737",
-  "ancNo": "21857",
-  "ancYd": "20260804",
-  "efYd": "20261002",
-  "fetched": "2026-11-08",
-  "articles": 198,
+  "lsId": "001747",
+  "lsiSeq": "280137",
+  "ancNo": "21182",
+  "ancYd": "20251202",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
+  "articles": 199,
   "annexes": 0,
-  "sha256": "f1df7a95103a2bb2",
-  "lsId": "001747"
+  "sha256": "d6eae98e9bd3843e"
  },
  "public-works-acts/pw014": {
   "name": "전기사업법",
@@ -325,15 +325,15 @@
  },
  "public-works-acts/pw015": {
   "name": "전기통신사업법",
-  "lsiSeq": "285185",
-  "ancNo": "21503",
-  "ancYd": "20260331",
-  "efYd": "20261001",
-  "fetched": "2026-11-08",
+  "lsId": "001733",
+  "lsiSeq": "286079",
+  "ancNo": "21652",
+  "ancYd": "20260519",
+  "efYd": "20261120",
+  "fetched": "2026-12-07",
   "articles": 165,
   "annexes": 0,
-  "sha256": "629919bdbdfdf43d",
-  "lsId": "001733"
+  "sha256": "c87a8af5a2feb52b"
  },
  "public-works-acts/pw016": {
   "name": "지능형 로봇 개발 및 보급 촉진법",
@@ -505,15 +505,15 @@
  },
  "public-works-acts/pw030": {
   "name": "관광진흥법",
-  "lsiSeq": "285653",
-  "ancNo": "21584",
-  "ancYd": "20260428",
-  "efYd": "20261029",
-  "fetched": "2026-11-08",
-  "articles": 128,
+  "lsId": "001744",
+  "lsiSeq": "286465",
+  "ancNo": "21741",
+  "ancYd": "20260602",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
+  "articles": 129,
   "annexes": 0,
-  "sha256": "12ae74042dbefeaa",
-  "lsId": "001744"
+  "sha256": "e23c16cccb80efb8"
  },
  "public-works-acts/pw031": {
   "name": "광산피해의 방지 및 복구에 관한 법률",
@@ -553,15 +553,15 @@
  },
  "public-works-acts/pw034": {
   "name": "국방ㆍ군사시설 사업에 관한 법률",
-  "lsiSeq": "269947",
-  "ancNo": "20797",
-  "ancYd": "20250318",
-  "efYd": "20250919",
-  "fetched": "2026-11-08",
-  "articles": 17,
+  "lsId": "000934",
+  "lsiSeq": "286091",
+  "ancNo": "21667",
+  "ancYd": "20260519",
+  "efYd": "20261120",
+  "fetched": "2026-12-07",
+  "articles": 18,
   "annexes": 0,
-  "sha256": "7a1375a4e137cbf4",
-  "lsId": "000934"
+  "sha256": "eb8bb36af5a388bc"
  },
  "public-works-acts/pw035": {
   "name": "국제경기대회 지원법",
@@ -781,15 +781,15 @@
  },
  "public-works-acts/pw053": {
   "name": "물류시설의 개발 및 운영에 관한 법률",
-  "lsiSeq": "276991",
-  "ancNo": "21065",
-  "ancYd": "20251001",
-  "efYd": "20260102",
-  "fetched": "2026-11-08",
+  "lsId": "000091",
+  "lsiSeq": "284077",
+  "ancNo": "21447",
+  "ancYd": "20260305",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
   "articles": 95,
   "annexes": 0,
-  "sha256": "682df197b26ff5aa",
-  "lsId": "000091"
+  "sha256": "2151ec3ac1fcc89b"
  },
  "public-works-acts/pw054": {
   "name": "물환경보전법",
@@ -853,15 +853,15 @@
  },
  "public-works-acts/pw059": {
   "name": "산림복지 진흥에 관한 법률",
-  "lsiSeq": "277179",
-  "ancNo": "21065",
-  "ancYd": "20251001",
-  "efYd": "20251001",
-  "fetched": "2026-11-08",
-  "articles": 68,
+  "lsId": "012270",
+  "lsiSeq": "285921",
+  "ancNo": "21620",
+  "ancYd": "20260512",
+  "efYd": "20261113",
+  "fetched": "2026-12-07",
+  "articles": 70,
   "annexes": 0,
-  "sha256": "c6a27ed1c21fd595",
-  "lsId": "012270"
+  "sha256": "4a690ebb0c73dd26"
  },
  "public-works-acts/pw060": {
   "name": "산업입지 및 개발에 관한 법률",
@@ -901,15 +901,15 @@
  },
  "public-works-acts/pw063": {
   "name": "소하천정비법",
-  "lsiSeq": "276319",
-  "ancNo": "21065",
-  "ancYd": "20251001",
-  "efYd": "20251001",
-  "fetched": "2026-11-08",
-  "articles": 44,
+  "lsId": "000958",
+  "lsiSeq": "286463",
+  "ancNo": "21733",
+  "ancYd": "20260602",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
+  "articles": 45,
   "annexes": 0,
-  "sha256": "9577191529ed346f",
-  "lsId": "000958"
+  "sha256": "8113ea7d7496896b"
  },
  "public-works-acts/pw064": {
   "name": "수도법",
@@ -997,15 +997,15 @@
  },
  "public-works-acts/pw071": {
   "name": "연구개발특구의 육성에 관한 특별법",
-  "lsiSeq": "283353",
-  "ancNo": "21348",
-  "ancYd": "20260219",
-  "efYd": "20260820",
-  "fetched": "2026-11-08",
+  "lsId": "009878",
+  "lsiSeq": "286285",
+  "ancNo": "21681",
+  "ancYd": "20260526",
+  "efYd": "20261127",
+  "fetched": "2026-12-07",
   "articles": 110,
   "annexes": 0,
-  "sha256": "58a1c2e5ffef4f6a",
-  "lsId": "009878"
+  "sha256": "80814b8986c022d8"
  },
  "public-works-acts/pw072": {
   "name": "연안관리법",
@@ -1141,15 +1141,15 @@
  },
  "public-works-acts/pw083": {
   "name": "제주특별자치도 설치 및 국제자유도시 조성을 위한 특별법",
-  "lsiSeq": "291149",
-  "ancNo": "22072",
-  "ancYd": "20261013",
-  "efYd": "20261013",
-  "fetched": "2026-11-08",
-  "articles": 493,
+  "lsId": "010162",
+  "lsiSeq": "286373",
+  "ancNo": "21750",
+  "ancYd": "20260602",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
+  "articles": 494,
   "annexes": 0,
-  "sha256": "9ec95cbe20bbb767",
-  "lsId": "010162"
+  "sha256": "7960054faa11d606"
  },
  "public-works-acts/pw084": {
   "name": "주택법",
@@ -1393,15 +1393,15 @@
  },
  "public-works-acts/pw104": {
   "name": "항만법",
-  "lsiSeq": "291459",
-  "ancNo": "22132",
-  "ancYd": "20261027",
-  "efYd": "20261027",
-  "fetched": "2026-11-08",
+  "lsId": "001737",
+  "lsiSeq": "285879",
+  "ancNo": "21640",
+  "ancYd": "20260512",
+  "efYd": "20261113",
+  "fetched": "2026-12-07",
   "articles": 113,
   "annexes": 0,
-  "sha256": "6d28434aaea68ef8",
-  "lsId": "001737"
+  "sha256": "14320ad6e6b8d5b5"
  },
  "public-works-acts/pw105": {
   "name": "항만 재개발 및 주변지역 발전에 관한 법률",
@@ -1537,15 +1537,15 @@
  },
  "related-provisions/aviation-safety-act": {
   "name": "항공안전법",
-  "lsiSeq": "286927",
-  "ancNo": "21822",
-  "ancYd": "20260616",
-  "efYd": "20260917",
-  "fetched": "2026-11-08",
-  "articles": 194,
+  "lsId": "012524",
+  "lsiSeq": "285967",
+  "ancNo": "21636",
+  "ancYd": "20260512",
+  "efYd": "20261113",
+  "fetched": "2026-12-07",
+  "articles": 207,
   "annexes": 1,
-  "sha256": "d5779b6f7b0bff86",
-  "lsId": "012524"
+  "sha256": "38f27918a328f1cf"
  },
  "related-provisions/bok-act": {
   "name": "한국은행법",
@@ -1561,39 +1561,39 @@
  },
  "related-provisions/building-act": {
   "name": "건축법",
-  "lsiSeq": "273437",
-  "ancNo": "21035",
-  "ancYd": "20250826",
-  "efYd": "20260227",
-  "fetched": "2026-11-08",
+  "lsId": "001823",
+  "lsiSeq": "288701",
+  "ancNo": "21880",
+  "ancYd": "20260811",
+  "efYd": "20261112",
+  "fetched": "2026-12-07",
   "articles": 166,
   "annexes": 0,
-  "sha256": "86c33b2a3e52b8ff",
-  "lsId": "001823"
+  "sha256": "df28e4f4fd7c7767"
  },
  "related-provisions/building-decree": {
   "name": "건축법 시행령",
-  "lsiSeq": "290833",
-  "ancNo": "36746",
-  "ancYd": "20261006",
-  "efYd": "20261006",
-  "fetched": "2026-11-08",
+  "lsId": "002118",
+  "lsiSeq": "291715",
+  "ancNo": "36817",
+  "ancYd": "20261110",
+  "efYd": "20261112",
+  "fetched": "2026-12-07",
   "articles": 198,
   "annexes": 5,
-  "sha256": "afaf6f0aa748bfd5",
-  "lsId": "002118"
+  "sha256": "c3dc04a31ed7f6f3"
  },
  "related-provisions/capital-market-act": {
   "name": "자본시장과 금융투자업에 관한 법률",
-  "lsiSeq": "288615",
-  "ancNo": "21857",
-  "ancYd": "20260804",
-  "efYd": "20261002",
-  "fetched": "2026-11-08",
-  "articles": 596,
+  "lsId": "010513",
+  "lsiSeq": "285957",
+  "ancNo": "21647",
+  "ancYd": "20260512",
+  "efYd": "20261113",
+  "fetched": "2026-12-07",
+  "articles": 599,
   "annexes": 17,
-  "sha256": "01b6aa2fba19d02c",
-  "lsId": "010513"
+  "sha256": "7f42612d999f57ae"
  },
  "related-provisions/civil-act": {
   "name": "민법",
@@ -1825,39 +1825,39 @@
  },
  "related-provisions/mining-rule": {
   "name": "광업법 시행규칙",
-  "lsiSeq": "278699",
-  "ancNo": "00001",
-  "ancYd": "20251001",
-  "efYd": "20251001",
-  "fetched": "2026-11-08",
+  "lsId": "006511",
+  "lsiSeq": "292381",
+  "ancNo": "00030",
+  "ancYd": "20261201",
+  "efYd": "20261201",
+  "fetched": "2026-12-07",
   "articles": 34,
   "annexes": 42,
-  "sha256": "23b77270327be290",
-  "lsId": "006511"
+  "sha256": "63f65f4af2133fd2"
  },
  "related-provisions/motor-vehicle-act": {
   "name": "자동차관리법",
-  "lsiSeq": "290737",
-  "ancNo": "21857",
-  "ancYd": "20260804",
-  "efYd": "20261002",
-  "fetched": "2026-11-08",
-  "articles": 198,
+  "lsId": "001747",
+  "lsiSeq": "280137",
+  "ancNo": "21182",
+  "ancYd": "20251202",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
+  "articles": 199,
   "annexes": 0,
-  "sha256": "f1df7a95103a2bb2",
-  "lsId": "001747"
+  "sha256": "d6eae98e9bd3843e"
  },
  "related-provisions/passenger-transport-decree": {
   "name": "여객자동차 운수사업법 시행령",
-  "lsiSeq": "288007",
-  "ancNo": "36499",
-  "ancYd": "20260707",
-  "efYd": "20260707",
-  "fetched": "2026-11-08",
-  "articles": 106,
+  "lsId": "004175",
+  "lsiSeq": "292075",
+  "ancNo": "36866",
+  "ancYd": "20261127",
+  "efYd": "20261203",
+  "fetched": "2026-12-07",
+  "articles": 108,
   "annexes": 9,
-  "sha256": "89d45008116f163d",
-  "lsId": "004175"
+  "sha256": "027b8a423d091288"
  },
  "related-provisions/real-estate-transaction-act": {
   "name": "부동산 거래신고 등에 관한 법률",
@@ -1981,15 +1981,15 @@
  },
  "related-provisions/waste-act": {
   "name": "폐기물관리법",
-  "lsiSeq": "284397",
-  "ancNo": "21467",
-  "ancYd": "20260317",
-  "efYd": "20260918",
-  "fetched": "2026-11-08",
-  "articles": 109,
+  "lsId": "001771",
+  "lsiSeq": "279797",
+  "ancNo": "21129",
+  "ancYd": "20251111",
+  "efYd": "20261112",
+  "fetched": "2026-12-07",
+  "articles": 110,
   "annexes": 0,
-  "sha256": "746a36a1830fb67c",
-  "lsId": "001771"
+  "sha256": "72a23db9807cbca3"
  },
  "urban-redevelopment-act/act": {
   "name": "도시 및 주거환경정비법",

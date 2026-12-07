@@ -88,7 +88,7 @@
 
 ## 영 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령」
 
-공포 2026. 5. 12. 제36327호 · 시행 2026. 5. 12. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285977&efYd=20260512>
+공포 2026. 11. 10. 제36804호 · 시행 2026. 11. 10. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291739&efYd=20261110>
 
 <!-- 제7장 환매권 -->
 
@@ -106,7 +106,7 @@
 
 ### [별표 2] 과태료의 부과기준(제51조 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/land-compensation-act/annex-md/decree-18130507.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164035945&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164035943&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/land-compensation-act/annex-md/decree-18579911.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171182067&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171182065&bylClsCd=110201)
 
 과태료의 부과기준(제51조 관련)
 

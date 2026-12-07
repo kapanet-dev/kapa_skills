@@ -78,13 +78,13 @@
 
 ## 영 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령」
 
-공포 2026. 5. 12. 제36327호 · 시행 2026. 5. 12. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=285977&efYd=20260512>
+공포 2026. 11. 10. 제36804호 · 시행 2026. 11. 10. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291739&efYd=20261110>
 
 <!-- 제5장 손실보상 등 -->
 
 ### 제41조의4(그 밖의 토지에 관한 손실의 보상계획 공고)
 
-법 제79조 제3항 에 따라 같은 조 제2항 에 따른 보상에 관한 계획을 공고할 때에는 전국을 보급지역으로 하는 일간신문에 공고하는 방법으로 한다.
+법 제79조 제3항 에 따라 같은 조 제2항 에 따른 보상에 관한 계획을 공고할 때에는 전국을 보급지역으로 하는 일간신문과 인터넷 홈페이지에 공고하는 방법으로 한다. <개정 2026. 11. 10.>
 
 [전문개정 2013. 5. 28.]
 
@@ -208,7 +208,7 @@
 
 ### [별표 1] 보상 또는 이주대책사업에 관한 위탁수수료의 기준(제43조제4항 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/land-compensation-act/annex-md/decree-18130505.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164035939&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=164035937&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/land-compensation-act/annex-md/decree-18579909.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171182061&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171182059&bylClsCd=110201)
 
 보상 또는 이주대책사업에 관한 위탁수수료의 기준(제43조제4항 관련)
 

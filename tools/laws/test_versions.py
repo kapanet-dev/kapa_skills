@@ -25,6 +25,39 @@ def item(seq, anc, ef, name):
 
 
 class VersionsTest(unittest.TestCase):
+    def test_public_viewer_current_metadata(self):
+        fields = dict(lsiSeq='123', frm_efYd='20261207', ancYd='20261201',
+                      ancNo='321', lsNm='시험 법', lsClsCd='L')
+        page = ''.join(f'<input value="{value}" id="{key}">' for key, value in fields.items())
+        with patch.object(lawgo, '_get', return_value=page.encode()) as fetch:
+            self.assertEqual(lawgo.resolve('시험법')['efYd'], '20261207')
+            with self.assertRaises(LookupError):
+                lawgo.resolve('다른 법')
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_public_viewer_annex_download_without_target_attribute(self):
+        html = ('\n<!-- 별표 서식 시작 --><span>'
+                '<a onclick="bylInfoDiv(\'123\');" href="#AJAX"> [별표 1] 시험 </a>'
+                '<a href="flDownload.do?gubun=&amp;flSeq=456&amp;bylClsCd=110201"> '
+                '<img alt="PDF파일 다운로드" /></a>'
+                '<a href="flDownload.do?gubun=&amp;flSeq=457&amp;bylClsCd=110201" target="_blank"> '
+                '<img alt="HWP파일 다운로드" /></a></span>')
+        self.assertEqual(lawgo.parse(html)['annexes'],
+                         [dict(id='123', title='[별표 1] 시험', pdf='456', hwp='457')])
+
+    def test_public_viewer_six_argument_history(self):
+        row = item('3', '20250101', '20260101', '새 법').replace(
+            ", '일부개정'", '').replace('</b>', '</b><br />'
+            '<div class="subtit1_1">[시행2026. 1. 1.]&nbsp;[법률 제00100호 2025. 1. 1.,&nbsp;타법개정]</div>')
+        self.assertEqual(parse_history(row, '새 법', '3', '20261108')[0]['kind'], '타법개정')
+        with self.assertRaisesRegex(ValueError, '개정 유형 누락'):
+            parse_history(row.replace('타법개정', ''), '새 법', '3', '20261108')
+
+    def test_same_day_history_prefers_verified_manifest_anchor(self):
+        page = item('8', '20260602', '20261203', '시험 법') + item('7', '20260602', '20261203', '시험 법')
+        rows = parse_history(page, '시험 법', '7', '20261207', anchor_ef='20261203')
+        self.assertEqual([(r['lsiSeq'], r['status']) for r in rows], [('7', 'current'), ('8', 'past')])
+
     def test_status_and_english(self):
         page = item('4', '20260101', '20270101', '새 법') + item('3', '20250101', '20260101', '새 법') + item('2', '20200101', '20200101', '새법') + item('1', '19900101', '19900101', '옛법')
         page += "<li><a onclick=\"lsViewEngLsHst('8', '010203')\"><b>영문</b></a></li>"

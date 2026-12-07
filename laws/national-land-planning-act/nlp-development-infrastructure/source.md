@@ -122,7 +122,7 @@
 
 ## 영 — 「국토의 계획 및 이용에 관한 법률 시행령」
 
-공포 2026. 8. 18. 제36587호 · 시행 2026. 9. 18. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=288857&efYd=20260918>
+공포 2026. 12. 1. 제36878호 · 시행 2026. 12. 3. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292103&efYd=20261203>
 
 <!-- 제5장 개발행위의 허가 등 > 제2절 개발행위에 따른 기반시설의 설치 -->
 
@@ -436,7 +436,7 @@
 
 ### [별표 1의3] 건축물별 기반시설유발계수(제69조제2항 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442147.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871265&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871263&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621419.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171804177&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171804175&bylClsCd=110201)
 
 건축물별 기반시설유발계수(제69조제2항 관련)
 
@@ -496,7 +496,7 @@
 
 ### [별표 1의4] 기반시설설치비용에서 감면하는 비용 및 감면액(제70조제4항 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18442149.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871273&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=168871271&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/decree-18621421.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805105&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171805103&bylClsCd=110201)
 
 기반시설설치비용에서 감면하는 비용 및 감면액(제70조제4항 관련)
 
@@ -511,7 +511,7 @@
 
 ## 규칙 — 「국토의 계획 및 이용에 관한 법률 시행규칙」
 
-공포 2026. 8. 31. 제00056호 · 시행 2026. 9. 18. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289249&efYd=20260918>
+공포 2026. 11. 16. 제01638호 · 시행 2026. 11. 16. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291965&efYd=20261116>
 
 ### 제11조의2(기반시설별 조성비용의 산정방법 등)
 
@@ -583,7 +583,7 @@
 
 ### [별표 1] 기반시설별 조성비용으로 볼 수 있는 실제 투입 조성비용(제11조의2 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/rule-18465995.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169298777&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169298775&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/rule-18606301.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171532201&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171532199&bylClsCd=110201)
 
 기반시설별 조성비용으로 볼 수 있는 실제 투입 조성비용(제11조의2 관련)
 
@@ -599,7 +599,7 @@
 
 ### [별표 1의2] 생산관리지역에서 휴게음식점을 설치할 수 없는 지역(제11조의9 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/rule-18465997.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169298785&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169298783&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/rule-18606303.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171532209&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171532207&bylClsCd=110201)
 
 생산관리지역에서 휴게음식점을 설치할 수 없는 지역(제11조의9 관련)
 
@@ -621,7 +621,7 @@
 
 ### [별표 2] 계획관리지역에서 휴게음식점 등을 설치할 수 없는 지역(제12조 관련)
 
-> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/rule-18465999.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169298791&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=169298789&bylClsCd=110201)
+> 원본 PDF 의 페이지 이미지와 대조해 표·목록으로 가공한 것이다(`sources/laws/national-land-planning-act/annex-md/rule-18606305.md`). 다툼이 있으면 원본이 우선한다. [원본 PDF](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171532215&bylClsCd=110201) · [원본 HWP](https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=171532213&bylClsCd=110201)
 
 계획관리지역에서 휴게음식점 등을 설치할 수 없는 지역(제12조 관련)
 

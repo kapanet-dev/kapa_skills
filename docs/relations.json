@@ -19169,44 +19169,44 @@
  },
  {
   "evidence": {
-   "clause_id": "law/000091@276991#a10",
+   "clause_id": "law/000091@284077#a10",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-transport/SKILL.md\""
   },
-  "from": "law/000091@276991#a10",
+  "from": "law/000091@284077#a10",
   "status": "derived",
   "to": "skill/pwa-transport",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000091@276991#a11",
+   "clause_id": "law/000091@284077#a11",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-transport/SKILL.md\""
   },
-  "from": "law/000091@276991#a11",
+  "from": "law/000091@284077#a11",
   "status": "derived",
   "to": "skill/pwa-transport",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000091@276991#a32",
+   "clause_id": "law/000091@284077#a32",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-transport/SKILL.md\""
   },
-  "from": "law/000091@276991#a32",
+  "from": "law/000091@284077#a32",
   "status": "derived",
   "to": "skill/pwa-transport",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000091@276991#a45",
+   "clause_id": "law/000091@284077#a45",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-transport/SKILL.md\""
   },
-  "from": "law/000091@276991#a45",
+  "from": "law/000091@284077#a45",
   "status": "derived",
   "to": "skill/pwa-transport",
   "type": "owned_by"
@@ -19631,77 +19631,77 @@
  },
  {
   "evidence": {
-   "clause_id": "law/000934@269947#a11",
+   "clause_id": "law/000934@286091#a11",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/000934@269947#a11",
+  "from": "law/000934@286091#a11",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000934@269947#a3",
+   "clause_id": "law/000934@286091#a3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/000934@269947#a3",
+  "from": "law/000934@286091#a3",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000934@269947#a4",
+   "clause_id": "law/000934@286091#a4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/000934@269947#a4",
+  "from": "law/000934@286091#a4",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000934@269947#a5",
+   "clause_id": "law/000934@286091#a5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/000934@269947#a5",
+  "from": "law/000934@286091#a5",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000958@276319#a12",
+   "clause_id": "law/000958@286463#a12",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-water/SKILL.md\""
   },
-  "from": "law/000958@276319#a12",
+  "from": "law/000958@286463#a12",
   "status": "derived",
   "to": "skill/pwa-water",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000958@276319#a18",
+   "clause_id": "law/000958@286463#a18",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-water/SKILL.md\""
   },
-  "from": "law/000958@276319#a18",
+  "from": "law/000958@286463#a18",
   "status": "derived",
   "to": "skill/pwa-water",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/000958@276319#a24",
+   "clause_id": "law/000958@286463#a24",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-water/SKILL.md\""
   },
-  "from": "law/000958@276319#a24",
+  "from": "law/000958@286463#a24",
   "status": "derived",
   "to": "skill/pwa-water",
   "type": "owned_by"
@@ -19950,88 +19950,88 @@
  },
  {
   "evidence": {
-   "clause_id": "law/001733@285185#a72",
+   "clause_id": "law/001733@286079#a72",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-industry-energy/SKILL.md\""
   },
-  "from": "law/001733@285185#a72",
+  "from": "law/001733@286079#a72",
   "status": "derived",
   "to": "skill/pwa-industry-energy",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001733@285185#a78",
+   "clause_id": "law/001733@286079#a78",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-industry-energy/SKILL.md\""
   },
-  "from": "law/001733@285185#a78",
+  "from": "law/001733@286079#a78",
   "status": "derived",
   "to": "skill/pwa-industry-energy",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001737@291459#a89",
+   "clause_id": "law/001737@285879#a89",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-transport/SKILL.md\""
   },
-  "from": "law/001737@291459#a89",
+  "from": "law/001737@285879#a89",
   "status": "derived",
   "to": "skill/pwa-transport",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001737@291459#a93",
+   "clause_id": "law/001737@285879#a93",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-transport/SKILL.md\""
   },
-  "from": "law/001737@291459#a93",
+  "from": "law/001737@285879#a93",
   "status": "derived",
   "to": "skill/pwa-transport",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001744@285653#a58",
+   "clause_id": "law/001744@286465#a58",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/001744@285653#a58",
+  "from": "law/001744@286465#a58",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001744@285653#a61",
+   "clause_id": "law/001744@286465#a61",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/001744@285653#a61",
+  "from": "law/001744@286465#a61",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001744@285653#a66",
+   "clause_id": "law/001744@286465#a66",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/001744@285653#a66",
+  "from": "law/001744@286465#a66",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001747@290737#a2",
+   "clause_id": "law/001747@280137#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-movables-securities-accounting/SKILL.md\""
   },
-  "from": "law/001747@290737#a2",
+  "from": "law/001747@280137#a2",
   "status": "derived",
   "to": "skill/rel-movables-securities-accounting",
   "type": "owned_by"
@@ -20115,22 +20115,22 @@
  },
  {
   "evidence": {
-   "clause_id": "law/001771@284397#a2",
+   "clause_id": "law/001771@279797#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-tax-statistics-misc/SKILL.md\""
   },
-  "from": "law/001771@284397#a2",
+  "from": "law/001771@279797#a2",
   "status": "derived",
   "to": "skill/rel-tax-statistics-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001773@284159#a5",
+   "clause_id": "law/001773@279785#a5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-environment-disaster/SKILL.md\""
   },
-  "from": "law/001773@284159#a5",
+  "from": "law/001773@279785#a5",
   "status": "derived",
   "to": "skill/pwa-environment-disaster",
   "type": "owned_by"
@@ -20313,22 +20313,22 @@
  },
  {
   "evidence": {
-   "clause_id": "law/001823@273437#a21",
+   "clause_id": "law/001823@288701#a21",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-building-housing/SKILL.md\""
   },
-  "from": "law/001823@273437#a21",
+  "from": "law/001823@288701#a21",
   "status": "derived",
   "to": "skill/rel-building-housing",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/001823@273437#a45",
+   "clause_id": "law/001823@288701#a45",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-building-housing/SKILL.md\""
   },
-  "from": "law/001823@273437#a45",
+  "from": "law/001823@288701#a45",
   "status": "derived",
   "to": "skill/rel-building-housing",
   "type": "owned_by"
@@ -21171,11 +21171,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/002118@290833#a119",
+   "clause_id": "law/002118@291715#a119",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-building-housing/SKILL.md\""
   },
-  "from": "law/002118@290833#a119",
+  "from": "law/002118@291715#a119",
   "status": "derived",
   "to": "skill/rel-building-housing",
   "type": "owned_by"
@@ -21237,11 +21237,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/004175@288007#a3",
+   "clause_id": "law/004175@292075#a3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-tax-statistics-misc/SKILL.md\""
   },
-  "from": "law/004175@288007#a3",
+  "from": "law/004175@292075#a3",
   "status": "derived",
   "to": "skill/rel-tax-statistics-misc",
   "type": "owned_by"
@@ -22447,11 +22447,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/006511@278699#a19",
+   "clause_id": "law/006511@292381#a19",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-fishery-mining/SKILL.md\""
   },
-  "from": "law/006511@278699#a19",
+  "from": "law/006511@292381#a19",
   "status": "derived",
   "to": "skill/rel-fishery-mining",
   "type": "owned_by"
@@ -27991,3399 +27991,3410 @@
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a1",
+   "clause_id": "law/009419@292103#a1",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a1",
+  "from": "law/009419@292103#a1",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a10",
+   "clause_id": "law/009419@292103#a10",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a10",
+  "from": "law/009419@292103#a10",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a100",
+   "clause_id": "law/009419@292103#a100",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a100",
+  "from": "law/009419@292103#a100",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a101",
+   "clause_id": "law/009419@292103#a101",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a101",
+  "from": "law/009419@292103#a101",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a102",
+   "clause_id": "law/009419@292103#a102",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a102",
+  "from": "law/009419@292103#a102",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a103",
+   "clause_id": "law/009419@292103#a103",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a103",
+  "from": "law/009419@292103#a103",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a104",
+   "clause_id": "law/009419@292103#a104",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-costs/SKILL.md\""
   },
-  "from": "law/009419@288857#a104",
+  "from": "law/009419@292103#a104",
   "status": "derived",
   "to": "skill/nlp-costs",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a105",
+   "clause_id": "law/009419@292103#a105",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-costs/SKILL.md\""
   },
-  "from": "law/009419@288857#a105",
+  "from": "law/009419@292103#a105",
   "status": "derived",
   "to": "skill/nlp-costs",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a106",
+   "clause_id": "law/009419@292103#a106",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-costs/SKILL.md\""
   },
-  "from": "law/009419@288857#a106",
+  "from": "law/009419@292103#a106",
   "status": "derived",
   "to": "skill/nlp-costs",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a107",
+   "clause_id": "law/009419@292103#a107",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-costs/SKILL.md\""
   },
-  "from": "law/009419@288857#a107",
+  "from": "law/009419@292103#a107",
   "status": "derived",
   "to": "skill/nlp-costs",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a108",
+   "clause_id": "law/009419@292103#a108",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a108",
+  "from": "law/009419@292103#a108",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a109",
+   "clause_id": "law/009419@292103#a109",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a109",
+  "from": "law/009419@292103#a109",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a11",
+   "clause_id": "law/009419@292103#a11",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a11",
+  "from": "law/009419@292103#a11",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a110",
+   "clause_id": "law/009419@292103#a110",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a110",
+  "from": "law/009419@292103#a110",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a111",
+   "clause_id": "law/009419@292103#a111",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a111",
+  "from": "law/009419@292103#a111",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a112",
+   "clause_id": "law/009419@292103#a112",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a112",
+  "from": "law/009419@292103#a112",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a113",
+   "clause_id": "law/009419@292103#a113",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a113",
+  "from": "law/009419@292103#a113",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a113-2",
+   "clause_id": "law/009419@292103#a113-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a113-2",
+  "from": "law/009419@292103#a113-2",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a113-3",
+   "clause_id": "law/009419@292103#a113-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a113-3",
+  "from": "law/009419@292103#a113-3",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a114",
+   "clause_id": "law/009419@292103#a114",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a114",
+  "from": "law/009419@292103#a114",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a115",
+   "clause_id": "law/009419@292103#a115",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009419@288857#a115",
+  "from": "law/009419@292103#a115",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a116",
+   "clause_id": "law/009419@292103#a116",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a116",
+  "from": "law/009419@292103#a116",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a117",
+   "clause_id": "law/009419@292103#a117",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a117",
+  "from": "law/009419@292103#a117",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a118",
+   "clause_id": "law/009419@292103#a118",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a118",
+  "from": "law/009419@292103#a118",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a119",
+   "clause_id": "law/009419@292103#a119",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a119",
+  "from": "law/009419@292103#a119",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a12",
+   "clause_id": "law/009419@292103#a12",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a12",
+  "from": "law/009419@292103#a12",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a120",
+   "clause_id": "law/009419@292103#a120",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a120",
+  "from": "law/009419@292103#a120",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a121",
+   "clause_id": "law/009419@292103#a121",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a121",
+  "from": "law/009419@292103#a121",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a122",
+   "clause_id": "law/009419@292103#a122",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a122",
+  "from": "law/009419@292103#a122",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a123",
+   "clause_id": "law/009419@292103#a123",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a123",
+  "from": "law/009419@292103#a123",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a124",
+   "clause_id": "law/009419@292103#a124",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a124",
+  "from": "law/009419@292103#a124",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a124-2",
+   "clause_id": "law/009419@292103#a124-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a124-2",
+  "from": "law/009419@292103#a124-2",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a124-3",
+   "clause_id": "law/009419@292103#a124-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a124-3",
+  "from": "law/009419@292103#a124-3",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a125",
+   "clause_id": "law/009419@292103#a125",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-land-transaction-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a125",
+  "from": "law/009419@292103#a125",
   "status": "derived",
   "to": "skill/nlp-land-transaction-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a126",
+   "clause_id": "law/009419@292103#a126",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a126",
+  "from": "law/009419@292103#a126",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a127",
+   "clause_id": "law/009419@292103#a127",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a127",
+  "from": "law/009419@292103#a127",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a128",
+   "clause_id": "law/009419@292103#a128",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a128",
+  "from": "law/009419@292103#a128",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a129",
+   "clause_id": "law/009419@292103#a129",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a129",
+  "from": "law/009419@292103#a129",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a13",
+   "clause_id": "law/009419@292103#a13",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a13",
+  "from": "law/009419@292103#a13",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a13-2",
+   "clause_id": "law/009419@292103#a13-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a13-2",
+  "from": "law/009419@292103#a13-2",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a130",
+   "clause_id": "law/009419@292103#a130",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a130",
+  "from": "law/009419@292103#a130",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a131",
+   "clause_id": "law/009419@292103#a131",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a131",
+  "from": "law/009419@292103#a131",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a132",
+   "clause_id": "law/009419@292103#a132",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a132",
+  "from": "law/009419@292103#a132",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a133",
+   "clause_id": "law/009419@292103#a133",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a133",
+  "from": "law/009419@292103#a133",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a133-2",
+   "clause_id": "law/009419@292103#a133-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009419@288857#a133-2",
+  "from": "law/009419@292103#a133-2",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a134",
+   "clause_id": "law/009419@292103#a134",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-penalties/SKILL.md\""
   },
-  "from": "law/009419@288857#a134",
+  "from": "law/009419@292103#a134",
   "status": "derived",
   "to": "skill/nlp-penalties",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a14",
+   "clause_id": "law/009419@292103#a14",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a14",
+  "from": "law/009419@292103#a14",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a15",
+   "clause_id": "law/009419@292103#a15",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a15",
+  "from": "law/009419@292103#a15",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a16",
+   "clause_id": "law/009419@292103#a16",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a16",
+  "from": "law/009419@292103#a16",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a16-2",
+   "clause_id": "law/009419@292103#a16-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a16-2",
+  "from": "law/009419@292103#a16-2",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a16-3",
+   "clause_id": "law/009419@292103#a16-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a16-3",
+  "from": "law/009419@292103#a16-3",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a16-4",
+   "clause_id": "law/009419@292103#a16-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a16-4",
+  "from": "law/009419@292103#a16-4",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a17",
+   "clause_id": "law/009419@292103#a17",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a17",
+  "from": "law/009419@292103#a17",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a17-2",
+   "clause_id": "law/009419@292103#a17-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-basic-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a17-2",
+  "from": "law/009419@292103#a17-2",
   "status": "derived",
   "to": "skill/nlp-basic-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a18",
+   "clause_id": "law/009419@292103#a18",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a18",
+  "from": "law/009419@292103#a18",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a19",
+   "clause_id": "law/009419@292103#a19",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a19",
+  "from": "law/009419@292103#a19",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a19-2",
+   "clause_id": "law/009419@292103#a19-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a19-2",
+  "from": "law/009419@292103#a19-2",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a2",
+   "clause_id": "law/009419@292103#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a2",
+  "from": "law/009419@292103#a2",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a20",
+   "clause_id": "law/009419@292103#a20",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a20",
+  "from": "law/009419@292103#a20",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a21",
+   "clause_id": "law/009419@292103#a21",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a21",
+  "from": "law/009419@292103#a21",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a22",
+   "clause_id": "law/009419@292103#a22",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a22",
+  "from": "law/009419@292103#a22",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a23",
+   "clause_id": "law/009419@292103#a23",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a23",
+  "from": "law/009419@292103#a23",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a24",
+   "clause_id": "law/009419@292103#a24",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a24",
+  "from": "law/009419@292103#a24",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a25",
+   "clause_id": "law/009419@292103#a25",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a25",
+  "from": "law/009419@292103#a25",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a26",
+   "clause_id": "law/009419@292103#a26",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a26",
+  "from": "law/009419@292103#a26",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a27",
+   "clause_id": "law/009419@292103#a27",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a27",
+  "from": "law/009419@292103#a27",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a28",
+   "clause_id": "law/009419@292103#a28",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a28",
+  "from": "law/009419@292103#a28",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a29",
+   "clause_id": "law/009419@292103#a29",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a29",
+  "from": "law/009419@292103#a29",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a29-2",
+   "clause_id": "law/009419@292103#a29-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-spatial-restructuring-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a29-2",
+  "from": "law/009419@292103#a29-2",
   "status": "derived",
   "to": "skill/nlp-spatial-restructuring-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a29-3",
+   "clause_id": "law/009419@292103#a29-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-spatial-restructuring-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a29-3",
+  "from": "law/009419@292103#a29-3",
   "status": "derived",
   "to": "skill/nlp-spatial-restructuring-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a29-4",
+   "clause_id": "law/009419@292103#a29-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-spatial-restructuring-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a29-4",
+  "from": "law/009419@292103#a29-4",
   "status": "derived",
   "to": "skill/nlp-spatial-restructuring-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a29-5",
+   "clause_id": "law/009419@292103#a29-5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-spatial-restructuring-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a29-5",
+  "from": "law/009419@292103#a29-5",
   "status": "derived",
   "to": "skill/nlp-spatial-restructuring-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a29-6",
+   "clause_id": "law/009419@292103#a29-6",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-spatial-restructuring-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a29-6",
+  "from": "law/009419@292103#a29-6",
   "status": "derived",
   "to": "skill/nlp-spatial-restructuring-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a3",
+   "clause_id": "law/009419@292103#a3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a3",
+  "from": "law/009419@292103#a3",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a30",
+   "clause_id": "law/009419@292103#a30",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a30",
+  "from": "law/009419@292103#a30",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a31",
+   "clause_id": "law/009419@292103#a31",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a31",
+  "from": "law/009419@292103#a31",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a32",
+   "clause_id": "law/009419@292103#a32",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a32",
+  "from": "law/009419@292103#a32",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a32-2",
+   "clause_id": "law/009419@292103#a32-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a32-2",
+  "from": "law/009419@292103#a32-2",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a32-3",
+   "clause_id": "law/009419@292103#a32-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a32-3",
+  "from": "law/009419@292103#a32-3",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a32-4",
+   "clause_id": "law/009419@292103#a32-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a32-4",
+  "from": "law/009419@292103#a32-4",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a32-5",
+   "clause_id": "law/009419@292103#a32-5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a32-5",
+  "from": "law/009419@292103#a32-5",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a33",
+   "clause_id": "law/009419@292103#a33",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a33",
+  "from": "law/009419@292103#a33",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a34",
+   "clause_id": "law/009419@292103#a34",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009419@288857#a34",
+  "from": "law/009419@292103#a34",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a35",
+   "clause_id": "law/009419@292103#a35",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a35",
+  "from": "law/009419@292103#a35",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a35-2",
+   "clause_id": "law/009419@292103#a35-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a35-2",
+  "from": "law/009419@292103#a35-2",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a35-3",
+   "clause_id": "law/009419@292103#a35-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a35-3",
+  "from": "law/009419@292103#a35-3",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a36",
+   "clause_id": "law/009419@292103#a36",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a36",
+  "from": "law/009419@292103#a36",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a37",
+   "clause_id": "law/009419@292103#a37",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a37",
+  "from": "law/009419@292103#a37",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a38",
+   "clause_id": "law/009419@292103#a38",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a38",
+  "from": "law/009419@292103#a38",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a39",
+   "clause_id": "law/009419@292103#a39",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a39",
+  "from": "law/009419@292103#a39",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a39-2",
+   "clause_id": "law/009419@292103#a39-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a39-2",
+  "from": "law/009419@292103#a39-2",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a39-3",
+   "clause_id": "law/009419@292103#a39-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a39-3",
+  "from": "law/009419@292103#a39-3",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a4",
+   "clause_id": "law/009419@292103#a4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a4",
+  "from": "law/009419@292103#a4",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a4-2",
+   "clause_id": "law/009419@292103#a4-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a4-2",
+  "from": "law/009419@292103#a4-2",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a4-3",
+   "clause_id": "law/009419@292103#a4-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a4-3",
+  "from": "law/009419@292103#a4-3",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a4-4",
+   "clause_id": "law/009419@292103#a4-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a4-4",
+  "from": "law/009419@292103#a4-4",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a40",
+   "clause_id": "law/009419@292103#a40",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a40",
+  "from": "law/009419@292103#a40",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a41",
+   "clause_id": "law/009419@292103#a41",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a41",
+  "from": "law/009419@292103#a41",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a42",
+   "clause_id": "law/009419@292103#a42",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a42",
+  "from": "law/009419@292103#a42",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a42-2",
+   "clause_id": "law/009419@292103#a42-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009419@288857#a42-2",
+  "from": "law/009419@292103#a42-2",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a42-3",
+   "clause_id": "law/009419@292103#a42-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a42-3",
+  "from": "law/009419@292103#a42-3",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a43",
+   "clause_id": "law/009419@292103#a43",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a43",
+  "from": "law/009419@292103#a43",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a44",
+   "clause_id": "law/009419@292103#a44",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a44",
+  "from": "law/009419@292103#a44",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a45",
+   "clause_id": "law/009419@292103#a45",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a45",
+  "from": "law/009419@292103#a45",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a46",
+   "clause_id": "law/009419@292103#a46",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a46",
+  "from": "law/009419@292103#a46",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a46-2",
+   "clause_id": "law/009419@292103#a46-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a46-2",
+  "from": "law/009419@292103#a46-2",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a47",
+   "clause_id": "law/009419@292103#a47",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a47",
+  "from": "law/009419@292103#a47",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a48",
+   "clause_id": "law/009419@292103#a48",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a48",
+  "from": "law/009419@292103#a48",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a49",
+   "clause_id": "law/009419@292103#a49",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009419@288857#a49",
+  "from": "law/009419@292103#a49",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a5",
+   "clause_id": "law/009419@292103#a5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a5",
+  "from": "law/009419@292103#a5",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a50",
+   "clause_id": "law/009419@292103#a50",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a50",
+  "from": "law/009419@292103#a50",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a50-2",
+   "clause_id": "law/009419@292103#a50-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a50-2",
+  "from": "law/009419@292103#a50-2",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a51",
+   "clause_id": "law/009419@292103#a51",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a51",
+  "from": "law/009419@292103#a51",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a52",
+   "clause_id": "law/009419@292103#a52",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a52",
+  "from": "law/009419@292103#a52",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a53",
+   "clause_id": "law/009419@292103#a53",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a53",
+  "from": "law/009419@292103#a53",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a54",
+   "clause_id": "law/009419@292103#a54",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a54",
+  "from": "law/009419@292103#a54",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a55",
+   "clause_id": "law/009419@292103#a55",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a55",
+  "from": "law/009419@292103#a55",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a56",
+   "clause_id": "law/009419@292103#a56",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a56",
+  "from": "law/009419@292103#a56",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a56-2",
+   "clause_id": "law/009419@292103#a56-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a56-2",
+  "from": "law/009419@292103#a56-2",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a56-3",
+   "clause_id": "law/009419@292103#a56-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a56-3",
+  "from": "law/009419@292103#a56-3",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a56-4",
+   "clause_id": "law/009419@292103#a56-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a56-4",
+  "from": "law/009419@292103#a56-4",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a57",
+   "clause_id": "law/009419@292103#a57",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a57",
+  "from": "law/009419@292103#a57",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a58",
+   "clause_id": "law/009419@292103#a58",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a58",
+  "from": "law/009419@292103#a58",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a59",
+   "clause_id": "law/009419@292103#a59",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a59",
+  "from": "law/009419@292103#a59",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a59-2",
+   "clause_id": "law/009419@292103#a59-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a59-2",
+  "from": "law/009419@292103#a59-2",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a6",
+   "clause_id": "law/009419@292103#a6",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009419@288857#a6",
+  "from": "law/009419@292103#a6",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a60",
+   "clause_id": "law/009419@292103#a60",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a60",
+  "from": "law/009419@292103#a60",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a61",
+   "clause_id": "law/009419@292103#a61",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009419@288857#a61",
+  "from": "law/009419@292103#a61",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a62",
+   "clause_id": "law/009419@292103#a62",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a62",
+  "from": "law/009419@292103#a62",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a63",
+   "clause_id": "law/009419@292103#a63",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a63",
+  "from": "law/009419@292103#a63",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a64",
+   "clause_id": "law/009419@292103#a64",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a64",
+  "from": "law/009419@292103#a64",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a65",
+   "clause_id": "law/009419@292103#a65",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a65",
+  "from": "law/009419@292103#a65",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a66",
+   "clause_id": "law/009419@292103#a66",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a66",
+  "from": "law/009419@292103#a66",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a67",
+   "clause_id": "law/009419@292103#a67",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a67",
+  "from": "law/009419@292103#a67",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a68",
+   "clause_id": "law/009419@292103#a68",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a68",
+  "from": "law/009419@292103#a68",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a69",
+   "clause_id": "law/009419@292103#a69",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a69",
+  "from": "law/009419@292103#a69",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a7",
+   "clause_id": "law/009419@292103#a7",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a7",
+  "from": "law/009419@292103#a7",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70",
+   "clause_id": "law/009419@292103#a70",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70",
+  "from": "law/009419@292103#a70",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-10",
+   "clause_id": "law/009419@292103#a70-10",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-10",
+  "from": "law/009419@292103#a70-10",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-11",
+   "clause_id": "law/009419@292103#a70-11",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-11",
+  "from": "law/009419@292103#a70-11",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-12",
+   "clause_id": "law/009419@292103#a70-12",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-growth-management-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-12",
+  "from": "law/009419@292103#a70-12",
   "status": "derived",
   "to": "skill/nlp-growth-management-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-13",
+   "clause_id": "law/009419@292103#a70-13",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-growth-management-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-13",
+  "from": "law/009419@292103#a70-13",
   "status": "derived",
   "to": "skill/nlp-growth-management-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-14",
+   "clause_id": "law/009419@292103#a70-14",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-growth-management-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-14",
+  "from": "law/009419@292103#a70-14",
   "status": "derived",
   "to": "skill/nlp-growth-management-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-15",
+   "clause_id": "law/009419@292103#a70-15",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-growth-management-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-15",
+  "from": "law/009419@292103#a70-15",
   "status": "derived",
   "to": "skill/nlp-growth-management-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-2",
+   "clause_id": "law/009419@292103#a70-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-2",
+  "from": "law/009419@292103#a70-2",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-3",
+   "clause_id": "law/009419@292103#a70-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-3",
+  "from": "law/009419@292103#a70-3",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-4",
+   "clause_id": "law/009419@292103#a70-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-4",
+  "from": "law/009419@292103#a70-4",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-5",
+   "clause_id": "law/009419@292103#a70-5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-5",
+  "from": "law/009419@292103#a70-5",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-6",
+   "clause_id": "law/009419@292103#a70-6",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-6",
+  "from": "law/009419@292103#a70-6",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-7",
+   "clause_id": "law/009419@292103#a70-7",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-7",
+  "from": "law/009419@292103#a70-7",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-8",
+   "clause_id": "law/009419@292103#a70-8",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-8",
+  "from": "law/009419@292103#a70-8",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a70-9",
+   "clause_id": "law/009419@292103#a70-9",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009419@288857#a70-9",
+  "from": "law/009419@292103#a70-9",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a71",
+   "clause_id": "law/009419@292103#a71",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a71",
+  "from": "law/009419@292103#a71",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a72",
+   "clause_id": "law/009419@292103#a72",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a72",
+  "from": "law/009419@292103#a72",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a73",
+   "clause_id": "law/009419@292103#a73",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a73",
+  "from": "law/009419@292103#a73",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a74",
+   "clause_id": "law/009419@292103#a74",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a74",
+  "from": "law/009419@292103#a74",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a75",
+   "clause_id": "law/009419@292103#a75",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a75",
+  "from": "law/009419@292103#a75",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a76",
+   "clause_id": "law/009419@292103#a76",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a76",
+  "from": "law/009419@292103#a76",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a77",
+   "clause_id": "law/009419@292103#a77",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a77",
+  "from": "law/009419@292103#a77",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a78",
+   "clause_id": "law/009419@292103#a78",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a78",
+  "from": "law/009419@292103#a78",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a79",
+   "clause_id": "law/009419@292103#a79",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a79",
+  "from": "law/009419@292103#a79",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a8",
+   "clause_id": "law/009419@292103#a8",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a8",
+  "from": "law/009419@292103#a8",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a80",
+   "clause_id": "law/009419@292103#a80",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a80",
+  "from": "law/009419@292103#a80",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a81",
+   "clause_id": "law/009419@292103#a81",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a81",
+  "from": "law/009419@292103#a81",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a82",
+   "clause_id": "law/009419@292103#a82",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a82",
+  "from": "law/009419@292103#a82",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a83",
+   "clause_id": "law/009419@292103#a83",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a83",
+  "from": "law/009419@292103#a83",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a84",
+   "clause_id": "law/009419@292103#a84",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md\""
   },
-  "from": "law/009419@288857#a84",
+  "from": "law/009419@292103#a84",
   "status": "derived",
   "to": "skill/nlp-coverage-floor-area-ratio",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a84-2",
+   "clause_id": "law/009419@292103#a84-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md\""
   },
-  "from": "law/009419@288857#a84-2",
+  "from": "law/009419@292103#a84-2",
   "status": "derived",
   "to": "skill/nlp-coverage-floor-area-ratio",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a84-3",
+   "clause_id": "law/009419@292103#a84-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md\""
   },
-  "from": "law/009419@288857#a84-3",
+  "from": "law/009419@292103#a84-3",
   "status": "derived",
   "to": "skill/nlp-coverage-floor-area-ratio",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a85",
+   "clause_id": "law/009419@292103#a85",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-coverage-floor-area-ratio/SKILL.md\""
   },
-  "from": "law/009419@288857#a85",
+  "from": "law/009419@292103#a85",
   "status": "derived",
   "to": "skill/nlp-coverage-floor-area-ratio",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a86",
+   "clause_id": "law/009419@292103#a86",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a86",
+  "from": "law/009419@292103#a86",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a86-2",
+   "clause_id": "law/009419@292103#a86-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a86-2",
+  "from": "law/009419@292103#a86-2",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a86-3",
+   "clause_id": "law/009419@292103#a86-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a86-3",
+  "from": "law/009419@292103#a86-3",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a87",
+   "clause_id": "law/009419@292103#a87",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a87",
+  "from": "law/009419@292103#a87",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a88",
+   "clause_id": "law/009419@292103#a88",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a88",
+  "from": "law/009419@292103#a88",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a89",
+   "clause_id": "law/009419@292103#a89",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a89",
+  "from": "law/009419@292103#a89",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a9",
+   "clause_id": "law/009419@292103#a9",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-metropolitan-plan/SKILL.md\""
   },
-  "from": "law/009419@288857#a9",
+  "from": "law/009419@292103#a9",
   "status": "derived",
   "to": "skill/nlp-metropolitan-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a90",
+   "clause_id": "law/009419@292103#a90",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a90",
+  "from": "law/009419@292103#a90",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a91",
+   "clause_id": "law/009419@292103#a91",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a91",
+  "from": "law/009419@292103#a91",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a92",
+   "clause_id": "law/009419@292103#a92",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a92",
+  "from": "law/009419@292103#a92",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a93",
+   "clause_id": "law/009419@292103#a93",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a93",
+  "from": "law/009419@292103#a93",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a93-2",
+   "clause_id": "law/009419@292103#a93-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a93-2",
+  "from": "law/009419@292103#a93-2",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a93-3",
+   "clause_id": "law/009419@292103#a93-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a93-3",
+  "from": "law/009419@292103#a93-3",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a94",
+   "clause_id": "law/009419@292103#a94",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009419@288857#a94",
+  "from": "law/009419@292103#a94",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a95",
+   "clause_id": "law/009419@292103#a95",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a95",
+  "from": "law/009419@292103#a95",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a96",
+   "clause_id": "law/009419@292103#a96",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a96",
+  "from": "law/009419@292103#a96",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a97",
+   "clause_id": "law/009419@292103#a97",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a97",
+  "from": "law/009419@292103#a97",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a98",
+   "clause_id": "law/009419@292103#a98",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a98",
+  "from": "law/009419@292103#a98",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009419@288857#a99",
+   "clause_id": "law/009419@292103#a99",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009419@288857#a99",
+  "from": "law/009419@292103#a99",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a1",
+   "clause_id": "law/009451@291739#a1",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a1",
+  "from": "law/009451@291739#a1",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a10",
+   "clause_id": "law/009451@291739#a10",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a10",
+  "from": "law/009451@291739#a10",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a11",
+   "clause_id": "law/009451@291739#a11",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a11",
+  "from": "law/009451@291739#a11",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a11-2",
+   "clause_id": "law/009451@291739#a11-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a11-2",
+  "from": "law/009451@291739#a11-2",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a11-3",
+   "clause_id": "law/009451@291739#a11-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a11-3",
+  "from": "law/009451@291739#a11-3",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a12",
+   "clause_id": "law/009451@291739#a12",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a12",
+  "from": "law/009451@291739#a12",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a13",
+   "clause_id": "law/009451@291739#a13",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a13",
+  "from": "law/009451@291739#a13",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a14",
+   "clause_id": "law/009451@291739#a14",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a14",
+  "from": "law/009451@291739#a14",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a15",
+   "clause_id": "law/009451@291739#a15",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a15",
+  "from": "law/009451@291739#a15",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a16",
+   "clause_id": "law/009451@291739#a16",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a16",
+  "from": "law/009451@291739#a16",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a17",
+   "clause_id": "law/009451@291739#a17",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a17",
+  "from": "law/009451@291739#a17",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a18",
+   "clause_id": "law/009451@291739#a18",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a18",
+  "from": "law/009451@291739#a18",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a19",
+   "clause_id": "law/009451@291739#a19",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-procedure/SKILL.md\""
   },
-  "from": "law/009451@285977#a19",
+  "from": "law/009451@291739#a19",
   "status": "derived",
   "to": "skill/lca-expropriation-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a2",
+   "clause_id": "law/009451@291739#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a2",
+  "from": "law/009451@291739#a2",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a20",
+   "clause_id": "law/009451@291739#a20",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-effects/SKILL.md\""
   },
-  "from": "law/009451@285977#a20",
+  "from": "law/009451@291739#a20",
   "status": "derived",
   "to": "skill/lca-expropriation-effects",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a21",
+   "clause_id": "law/009451@291739#a21",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-effects/SKILL.md\""
   },
-  "from": "law/009451@285977#a21",
+  "from": "law/009451@291739#a21",
   "status": "derived",
   "to": "skill/lca-expropriation-effects",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a22",
+   "clause_id": "law/009451@291739#a22",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-effects/SKILL.md\""
   },
-  "from": "law/009451@285977#a22",
+  "from": "law/009451@291739#a22",
   "status": "derived",
   "to": "skill/lca-expropriation-effects",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a23",
+   "clause_id": "law/009451@291739#a23",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-committee/SKILL.md\""
   },
-  "from": "law/009451@285977#a23",
+  "from": "law/009451@291739#a23",
   "status": "derived",
   "to": "skill/lca-expropriation-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a24",
+   "clause_id": "law/009451@291739#a24",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-committee/SKILL.md\""
   },
-  "from": "law/009451@285977#a24",
+  "from": "law/009451@291739#a24",
   "status": "derived",
   "to": "skill/lca-expropriation-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a24-2",
+   "clause_id": "law/009451@291739#a24-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-expropriation-committee/SKILL.md\""
   },
-  "from": "law/009451@285977#a24-2",
+  "from": "law/009451@291739#a24-2",
   "status": "derived",
   "to": "skill/lca-expropriation-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a24-3",
+   "clause_id": "law/009451@291739#a24-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a24-3",
+  "from": "law/009451@291739#a24-3",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a25",
+   "clause_id": "law/009451@291739#a25",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a25",
+  "from": "law/009451@291739#a25",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a26",
+   "clause_id": "law/009451@291739#a26",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a26",
+  "from": "law/009451@291739#a26",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a27",
+   "clause_id": "law/009451@291739#a27",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a27",
+  "from": "law/009451@291739#a27",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a27-2",
+   "clause_id": "law/009451@291739#a27-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a27-2",
+  "from": "law/009451@291739#a27-2",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a28",
+   "clause_id": "law/009451@291739#a28",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a28",
+  "from": "law/009451@291739#a28",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a29",
+   "clause_id": "law/009451@291739#a29",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a29",
+  "from": "law/009451@291739#a29",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a3",
+   "clause_id": "law/009451@291739#a3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a3",
+  "from": "law/009451@291739#a3",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a30",
+   "clause_id": "law/009451@291739#a30",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a30",
+  "from": "law/009451@291739#a30",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a31",
+   "clause_id": "law/009451@291739#a31",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a31",
+  "from": "law/009451@291739#a31",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a32",
+   "clause_id": "law/009451@291739#a32",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a32",
+  "from": "law/009451@291739#a32",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a33",
+   "clause_id": "law/009451@291739#a33",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a33",
+  "from": "law/009451@291739#a33",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a34",
+   "clause_id": "law/009451@291739#a34",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a34",
+  "from": "law/009451@291739#a34",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a35",
+   "clause_id": "law/009451@291739#a35",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a35",
+  "from": "law/009451@291739#a35",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a36",
+   "clause_id": "law/009451@291739#a36",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-compensation-principles/SKILL.md\""
   },
-  "from": "law/009451@285977#a36",
+  "from": "law/009451@291739#a36",
   "status": "derived",
   "to": "skill/lca-compensation-principles",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a37",
+   "clause_id": "law/009451@291739#a37",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-land-compensation/SKILL.md\""
   },
-  "from": "law/009451@285977#a37",
+  "from": "law/009451@291739#a37",
   "status": "derived",
   "to": "skill/lca-land-compensation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a38",
+   "clause_id": "law/009451@291739#a38",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-land-compensation/SKILL.md\""
   },
-  "from": "law/009451@285977#a38",
+  "from": "law/009451@291739#a38",
   "status": "derived",
   "to": "skill/lca-land-compensation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a38-2",
+   "clause_id": "law/009451@291739#a38-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-land-compensation/SKILL.md\""
   },
-  "from": "law/009451@285977#a38-2",
+  "from": "law/009451@291739#a38-2",
   "status": "derived",
   "to": "skill/lca-land-compensation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a39",
+   "clause_id": "law/009451@291739#a39",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-land-compensation/SKILL.md\""
   },
-  "from": "law/009451@285977#a39",
+  "from": "law/009451@291739#a39",
   "status": "derived",
   "to": "skill/lca-land-compensation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a4",
+   "clause_id": "law/009451@291739#a4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a4",
+  "from": "law/009451@291739#a4",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a40",
+   "clause_id": "law/009451@291739#a40",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-relocation/SKILL.md\""
   },
-  "from": "law/009451@285977#a40",
+  "from": "law/009451@291739#a40",
   "status": "derived",
   "to": "skill/lca-relocation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a41",
+   "clause_id": "law/009451@291739#a41",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-relocation/SKILL.md\""
   },
-  "from": "law/009451@285977#a41",
+  "from": "law/009451@291739#a41",
   "status": "derived",
   "to": "skill/lca-relocation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a41-2",
+   "clause_id": "law/009451@291739#a41-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-relocation/SKILL.md\""
   },
-  "from": "law/009451@285977#a41-2",
+  "from": "law/009451@291739#a41-2",
   "status": "derived",
   "to": "skill/lca-relocation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a41-3",
+   "clause_id": "law/009451@291739#a41-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-relocation/SKILL.md\""
   },
-  "from": "law/009451@285977#a41-3",
+  "from": "law/009451@291739#a41-3",
   "status": "derived",
   "to": "skill/lca-relocation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a41-4",
+   "clause_id": "law/009451@291739#a41-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-other-losses/SKILL.md\""
   },
-  "from": "law/009451@285977#a41-4",
+  "from": "law/009451@291739#a41-4",
   "status": "derived",
   "to": "skill/lca-other-losses",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a42",
+   "clause_id": "law/009451@291739#a42",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-other-losses/SKILL.md\""
   },
-  "from": "law/009451@285977#a42",
+  "from": "law/009451@291739#a42",
   "status": "derived",
   "to": "skill/lca-other-losses",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a43",
+   "clause_id": "law/009451@291739#a43",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-other-losses/SKILL.md\""
   },
-  "from": "law/009451@285977#a43",
+  "from": "law/009451@291739#a43",
   "status": "derived",
   "to": "skill/lca-other-losses",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a44",
+   "clause_id": "law/009451@291739#a44",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-other-losses/SKILL.md\""
   },
-  "from": "law/009451@285977#a44",
+  "from": "law/009451@291739#a44",
   "status": "derived",
   "to": "skill/lca-other-losses",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a44-2",
+   "clause_id": "law/009451@291739#a44-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-other-losses/SKILL.md\""
   },
-  "from": "law/009451@285977#a44-2",
+  "from": "law/009451@291739#a44-2",
   "status": "derived",
   "to": "skill/lca-other-losses",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a45",
+   "clause_id": "law/009451@291739#a45",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-objection-litigation/SKILL.md\""
   },
-  "from": "law/009451@285977#a45",
+  "from": "law/009451@291739#a45",
   "status": "derived",
   "to": "skill/lca-objection-litigation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a46",
+   "clause_id": "law/009451@291739#a46",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-objection-litigation/SKILL.md\""
   },
-  "from": "law/009451@285977#a46",
+  "from": "law/009451@291739#a46",
   "status": "derived",
   "to": "skill/lca-objection-litigation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a47",
+   "clause_id": "law/009451@291739#a47",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-objection-litigation/SKILL.md\""
   },
-  "from": "law/009451@285977#a47",
+  "from": "law/009451@291739#a47",
   "status": "derived",
   "to": "skill/lca-objection-litigation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a48",
+   "clause_id": "law/009451@291739#a48",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-repurchase-right/SKILL.md\""
   },
-  "from": "law/009451@285977#a48",
+  "from": "law/009451@291739#a48",
   "status": "derived",
   "to": "skill/lca-repurchase-right",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a49",
+   "clause_id": "law/009451@291739#a49",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-repurchase-right/SKILL.md\""
   },
-  "from": "law/009451@285977#a49",
+  "from": "law/009451@291739#a49",
   "status": "derived",
   "to": "skill/lca-repurchase-right",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a5",
+   "clause_id": "law/009451@291739#a5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a5",
+  "from": "law/009451@291739#a5",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a50",
+   "clause_id": "law/009451@291739#a50",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-repurchase-right/SKILL.md\""
   },
-  "from": "law/009451@285977#a50",
+  "from": "law/009451@291739#a50",
   "status": "derived",
   "to": "skill/lca-repurchase-right",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a50-2",
+   "clause_id": "law/009451@291739#a50-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a50-2",
+  "from": "law/009451@291739#a50-2",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a50-3",
+   "clause_id": "law/009451@291739#a50-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-penalties/SKILL.md\""
   },
-  "from": "law/009451@285977#a50-3",
+  "from": "law/009451@291739#a50-3",
   "status": "derived",
   "to": "skill/lca-penalties",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a51",
+   "clause_id": "law/009451@291739#a51",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-penalties/SKILL.md\""
   },
-  "from": "law/009451@285977#a51",
+  "from": "law/009451@291739#a51",
   "status": "derived",
   "to": "skill/lca-penalties",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a6",
+   "clause_id": "law/009451@291739#a6",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-general/SKILL.md\""
   },
-  "from": "law/009451@285977#a6",
+  "from": "law/009451@291739#a6",
   "status": "derived",
   "to": "skill/lca-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a6-2",
+   "clause_id": "law/009451@291739#a6-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-project-preparation/SKILL.md\""
   },
-  "from": "law/009451@285977#a6-2",
+  "from": "law/009451@291739#a6-2",
   "status": "derived",
   "to": "skill/lca-project-preparation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a7",
+   "clause_id": "law/009451@291739#a7",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-acquisition-by-agreement/SKILL.md\""
   },
-  "from": "law/009451@285977#a7",
+  "from": "law/009451@291739#a7",
   "status": "derived",
   "to": "skill/lca-acquisition-by-agreement",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a8",
+   "clause_id": "law/009451@291739#a8",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-acquisition-by-agreement/SKILL.md\""
   },
-  "from": "law/009451@285977#a8",
+  "from": "law/009451@291739#a8",
   "status": "derived",
   "to": "skill/lca-acquisition-by-agreement",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009451@285977#a9",
+   "clause_id": "law/009451@291739#a9",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/land-compensation-act/lca-acquisition-by-agreement/SKILL.md\""
   },
-  "from": "law/009451@285977#a9",
+  "from": "law/009451@291739#a9",
   "status": "derived",
   "to": "skill/lca-acquisition-by-agreement",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a1",
+   "clause_id": "law/009469@291965#a1",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009469@289249#a1",
+  "from": "law/009469@291965#a1",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a10",
+   "clause_id": "law/009469@291965#a10",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009469@289249#a10",
+  "from": "law/009469@291965#a10",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a10-2",
+   "clause_id": "law/009469@291965#a10-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009469@289249#a10-2",
+  "from": "law/009469@291965#a10-2",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a10-3",
+   "clause_id": "law/009469@291965#a10-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009469@289249#a10-3",
+  "from": "law/009469@291965#a10-3",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a10-4",
+   "clause_id": "law/009469@291965#a10-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009469@289249#a10-4",
+  "from": "law/009469@291965#a10-4",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11",
+   "clause_id": "law/009469@291965#a11",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009469@289249#a11",
+  "from": "law/009469@291965#a11",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-2",
+   "clause_id": "law/009469@291965#a11-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-2",
+  "from": "law/009469@291965#a11-2",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-3",
+   "clause_id": "law/009469@291965#a11-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-3",
+  "from": "law/009469@291965#a11-3",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-4",
+   "clause_id": "law/009469@291965#a11-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-4",
+  "from": "law/009469@291965#a11-4",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-5",
+   "clause_id": "law/009469@291965#a11-5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-5",
+  "from": "law/009469@291965#a11-5",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-6",
+   "clause_id": "law/009469@291965#a11-6",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-6",
+  "from": "law/009469@291965#a11-6",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-7",
+   "clause_id": "law/009469@291965#a11-7",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-7",
+  "from": "law/009469@291965#a11-7",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-8",
+   "clause_id": "law/009469@291965#a11-8",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-8",
+  "from": "law/009469@291965#a11-8",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a11-9",
+   "clause_id": "law/009469@291965#a11-9",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a11-9",
+  "from": "law/009469@291965#a11-9",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a12",
+   "clause_id": "law/009469@291965#a12",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-infrastructure/SKILL.md\""
   },
-  "from": "law/009469@289249#a12",
+  "from": "law/009469@291965#a12",
   "status": "derived",
   "to": "skill/nlp-development-infrastructure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a13",
+   "clause_id": "law/009469@291965#a13",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009469@289249#a13",
+  "from": "law/009469@291965#a13",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a13-2",
+   "clause_id": "law/009469@291965#a13-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-restrictions/SKILL.md\""
   },
-  "from": "law/009469@289249#a13-2",
+  "from": "law/009469@291965#a13-2",
   "status": "derived",
   "to": "skill/nlp-zoning-restrictions",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a14",
+   "clause_id": "law/009469@291965#a13-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009469@289249#a14",
+  "from": "law/009469@291965#a13-3",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a15",
+   "clause_id": "law/009469@291965#a14",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009469@289249#a15",
+  "from": "law/009469@291965#a14",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a16",
+   "clause_id": "law/009469@291965#a15",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009469@289249#a16",
+  "from": "law/009469@291965#a15",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a17",
+   "clause_id": "law/009469@291965#a16",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
   },
-  "from": "law/009469@289249#a17",
+  "from": "law/009469@291965#a16",
   "status": "derived",
   "to": "skill/nlp-facility-project",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a18",
+   "clause_id": "law/009469@291965#a17",
+   "path": "docs/law-index.json",
+   "quote": "\"skill\": \"laws/national-land-planning-act/nlp-facility-project/SKILL.md\""
+  },
+  "from": "law/009469@291965#a17",
+  "status": "derived",
+  "to": "skill/nlp-facility-project",
+  "type": "owned_by"
+ },
+ {
+  "evidence": {
+   "clause_id": "law/009469@291965#a18",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a18",
+  "from": "law/009469@291965#a18",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a18-2",
+   "clause_id": "law/009469@291965#a18-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a18-2",
+  "from": "law/009469@291965#a18-2",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a19",
+   "clause_id": "law/009469@291965#a19",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a19",
+  "from": "law/009469@291965#a19",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a2",
+   "clause_id": "law/009469@291965#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-general/SKILL.md\""
   },
-  "from": "law/009469@289249#a2",
+  "from": "law/009469@291965#a2",
   "status": "derived",
   "to": "skill/nlp-general",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a2-2",
+   "clause_id": "law/009469@291965#a2-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009469@289249#a2-2",
+  "from": "law/009469@291965#a2-2",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a2-3",
+   "clause_id": "law/009469@291965#a2-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009469@289249#a2-3",
+  "from": "law/009469@291965#a2-3",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a20",
+   "clause_id": "law/009469@291965#a20",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a20",
+  "from": "law/009469@291965#a20",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a21",
+   "clause_id": "law/009469@291965#a21",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a21",
+  "from": "law/009469@291965#a21",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a22",
+   "clause_id": "law/009469@291965#a22",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a22",
+  "from": "law/009469@291965#a22",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a23",
+   "clause_id": "law/009469@291965#a23",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a23",
+  "from": "law/009469@291965#a23",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a24",
+   "clause_id": "law/009469@291965#a24",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a24",
+  "from": "law/009469@291965#a24",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a25",
+   "clause_id": "law/009469@291965#a25",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a25",
+  "from": "law/009469@291965#a25",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a26",
+   "clause_id": "law/009469@291965#a26",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a26",
+  "from": "law/009469@291965#a26",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a27",
+   "clause_id": "law/009469@291965#a27",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a27",
+  "from": "law/009469@291965#a27",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a28",
+   "clause_id": "law/009469@291965#a28",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a28",
+  "from": "law/009469@291965#a28",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a29",
+   "clause_id": "law/009469@291965#a29",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a29",
+  "from": "law/009469@291965#a29",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a29-2",
+   "clause_id": "law/009469@291965#a29-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a29-2",
+  "from": "law/009469@291965#a29-2",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a3",
+   "clause_id": "law/009469@291965#a3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-management-plan-procedure/SKILL.md\""
   },
-  "from": "law/009469@289249#a3",
+  "from": "law/009469@291965#a3",
   "status": "derived",
   "to": "skill/nlp-management-plan-procedure",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a30",
+   "clause_id": "law/009469@291965#a30",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-committee/SKILL.md\""
   },
-  "from": "law/009469@289249#a30",
+  "from": "law/009469@291965#a30",
   "status": "derived",
   "to": "skill/nlp-planning-committee",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a31",
+   "clause_id": "law/009469@291965#a31",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009469@289249#a31",
+  "from": "law/009469@291965#a31",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a32",
+   "clause_id": "law/009469@291965#a32",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009469@289249#a32",
+  "from": "law/009469@291965#a32",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a33",
+   "clause_id": "law/009469@291965#a33",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009469@289249#a33",
+  "from": "law/009469@291965#a33",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a34",
+   "clause_id": "law/009469@291965#a34",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009469@289249#a34",
+  "from": "law/009469@291965#a34",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a35",
+   "clause_id": "law/009469@291965#a35",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-misc/SKILL.md\""
   },
-  "from": "law/009469@289249#a35",
+  "from": "law/009469@291965#a35",
   "status": "derived",
   "to": "skill/nlp-misc",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a36",
+   "clause_id": "law/009469@291965#a36",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-penalties/SKILL.md\""
   },
-  "from": "law/009469@289249#a36",
+  "from": "law/009469@291965#a36",
   "status": "derived",
   "to": "skill/nlp-penalties",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a37",
+   "clause_id": "law/009469@291965#a37",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-penalties/SKILL.md\""
   },
-  "from": "law/009469@289249#a37",
+  "from": "law/009469@291965#a37",
   "status": "derived",
   "to": "skill/nlp-penalties",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a4",
+   "clause_id": "law/009469@291965#a4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009469@289249#a4",
+  "from": "law/009469@291965#a4",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a5",
+   "clause_id": "law/009469@291965#a5",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-zoning-designation/SKILL.md\""
   },
-  "from": "law/009469@289249#a5",
+  "from": "law/009469@291965#a5",
   "status": "derived",
   "to": "skill/nlp-zoning-designation",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a6",
+   "clause_id": "law/009469@291965#a6",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009469@289249#a6",
+  "from": "law/009469@291965#a6",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a7",
+   "clause_id": "law/009469@291965#a7",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009469@289249#a7",
+  "from": "law/009469@291965#a7",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a8",
+   "clause_id": "law/009469@291965#a8",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009469@289249#a8",
+  "from": "law/009469@291965#a8",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a8-2",
+   "clause_id": "law/009469@291965#a8-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-planning-facilities/SKILL.md\""
   },
-  "from": "law/009469@289249#a8-2",
+  "from": "law/009469@291965#a8-2",
   "status": "derived",
   "to": "skill/nlp-planning-facilities",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a8-3",
+   "clause_id": "law/009469@291965#a8-3",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009469@289249#a8-3",
+  "from": "law/009469@291965#a8-3",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a8-4",
+   "clause_id": "law/009469@291965#a8-4",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-district-unit-plan/SKILL.md\""
   },
-  "from": "law/009469@289249#a8-4",
+  "from": "law/009469@291965#a8-4",
   "status": "derived",
   "to": "skill/nlp-district-unit-plan",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/009469@289249#a9",
+   "clause_id": "law/009469@291965#a9",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/national-land-planning-act/nlp-development-permit/SKILL.md\""
   },
-  "from": "law/009469@289249#a9",
+  "from": "law/009469@291965#a9",
   "status": "derived",
   "to": "skill/nlp-development-permit",
   "type": "owned_by"
@@ -34129,11 +34140,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/009878@283353#a31",
+   "clause_id": "law/009878@286285#a31",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-urban-housing-regional/SKILL.md\""
   },
-  "from": "law/009878@283353#a31",
+  "from": "law/009878@286285#a31",
   "status": "derived",
   "to": "skill/pwa-urban-housing-regional",
   "type": "owned_by"
@@ -34195,55 +34206,55 @@
  },
  {
   "evidence": {
-   "clause_id": "law/010162@291149#a148",
+   "clause_id": "law/010162@286373#a148",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/010162@291149#a148",
+  "from": "law/010162@286373#a148",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/010162@291149#a151",
+   "clause_id": "law/010162@286373#a151",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/010162@291149#a151",
+  "from": "law/010162@286373#a151",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/010162@291149#a153",
+   "clause_id": "law/010162@286373#a153",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/010162@291149#a153",
+  "from": "law/010162@286373#a153",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/010162@291149#a154",
+   "clause_id": "law/010162@286373#a154",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/010162@291149#a154",
+  "from": "law/010162@286373#a154",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/010162@291149#a362",
+   "clause_id": "law/010162@286373#a362",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-defense-public-special/SKILL.md\""
   },
-  "from": "law/010162@291149#a362",
+  "from": "law/010162@286373#a362",
   "status": "derived",
   "to": "skill/pwa-defense-public-special",
   "type": "owned_by"
@@ -34437,11 +34448,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/010513@288615#a373-2",
+   "clause_id": "law/010513@285957#a373-2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-movables-securities-accounting/SKILL.md\""
   },
-  "from": "law/010513@288615#a373-2",
+  "from": "law/010513@285957#a373-2",
   "status": "derived",
   "to": "skill/rel-movables-securities-accounting",
   "type": "owned_by"
@@ -35075,22 +35086,22 @@
  },
  {
   "evidence": {
-   "clause_id": "law/012270@277179#a42",
+   "clause_id": "law/012270@285921#a42",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/012270@277179#a42",
+  "from": "law/012270@285921#a42",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
  },
  {
   "evidence": {
-   "clause_id": "law/012270@277179#a43",
+   "clause_id": "law/012270@285921#a43",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/public-works-acts/pwa-agri-ocean-culture/SKILL.md\""
   },
-  "from": "law/012270@277179#a43",
+  "from": "law/012270@285921#a43",
   "status": "derived",
   "to": "skill/pwa-agri-ocean-culture",
   "type": "owned_by"
@@ -35801,11 +35812,11 @@
  },
  {
   "evidence": {
-   "clause_id": "law/012524@286927#a2",
+   "clause_id": "law/012524@285967#a2",
    "path": "docs/law-index.json",
    "quote": "\"skill\": \"laws/related-provisions/rel-movables-securities-accounting/SKILL.md\""
   },
-  "from": "law/012524@286927#a2",
+  "from": "law/012524@285967#a2",
   "status": "derived",
   "to": "skill/rel-movables-securities-accounting",
   "type": "owned_by"
@@ -45238,7 +45249,7 @@
   "evidence": {
    "clause_id": "주제 지도",
    "path": "laws/national-land-planning-act/00-nlp-start/SKILL.md",
-   "quote": "| [nlp-facility-project](../nlp-facility-project/SKILL.md) | 도시·군계획시설사업의 시행 — 단계별 집행계획, 시행자, 실시계획, 토지 수용·사용(토지보상법 준용) | 법 85–100조 · 영 95–103조 · 규칙 14–17조 |"
+   "quote": "| [nlp-facility-project](../nlp-facility-project/SKILL.md) | 도시·군계획시설사업의 시행 — 단계별 집행계획, 시행자, 실시계획, 토지 수용·사용(토지보상법 준용) | 법 85–100조 · 영 95–103조 · 규칙 13의3–17조 |"
   },
   "from": "skill/00-nlp-start",
   "status": "confirmed",
