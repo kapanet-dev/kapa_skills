@@ -148,6 +148,9 @@ jobs:
       - name: Validate repository
         if: steps.changes.outputs.validation == 'true'
         run: python -I -B tools/validate.py
+      - name: Install pinned documentation dependencies for site tests
+        if: steps.changes.outputs.tests == 'true'
+        run: python -m pip install --require-hashes -r requirements-docs.txt
       - name: Run stock unittest discovery with layout and summary checks
         if: steps.changes.outputs.tests == 'true'
         shell: bash

@@ -13,6 +13,9 @@ import subprocess
 import sys
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
+import yaml
+from mkdocs.utils.meta import get_data, YAML_RE, SafeLoader
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from markdown_prose import prose_parts
 
@@ -102,6 +105,58 @@ def law_index(index):
     return '\n'.join(lines) + '\n'
 
 
+LEGACY_PLAIN_FIELDS = {'description:', 'annex:'}
+
+
+def normalize_front_matter(text, source):
+    """Use MkDocs metadata parsing, repairing invalid legacy scalar values."""
+    text = text.removeprefix('﻿')
+    match = YAML_RE.match(text)
+    if not match:
+        return text
+    try:
+        if isinstance(yaml.load(match[1], Loader=SafeLoader), dict):
+            return text
+    except yaml.YAMLError:
+        pass
+    # Default-deny: repair only the known legacy shape. The block has no blank lines, at least two
+    # top-level keys, every non-indented line is a key or a comment, and every invalid value belongs
+    # to a legacy plain-text field (description, annex). Anything else stays as body, as in MkDocs.
+    block_lines = match[1].split('\n')[:-1]
+    keys = [line for line in block_lines if re.match(r'[A-Za-z0-9_-]+:([ \t]|$)', line)]
+    if (not block_lines or any(not line.strip() for line in block_lines) or len(keys) < 2
+            or any(not line[0].isspace() and not line.startswith('#') and line not in keys
+                   for line in block_lines)):
+        return text
+    repaired_lines = 0
+    foreign_invalid = False
+
+    def quote_invalid(m):
+        # Quote only a value that is itself invalid YAML; valid values of any type stay byte-identical.
+        nonlocal repaired_lines, foreign_invalid
+        value = m[2].strip()
+        if not value or value[0] in "'\"|>" or value.startswith('#'):
+            return m[0]
+        try:
+            yaml.load('k: ' + value, Loader=SafeLoader)
+            return m[0]
+        except yaml.YAMLError:
+            if m[1] not in LEGACY_PLAIN_FIELDS:
+                foreign_invalid = True
+                return m[0]
+            repaired_lines += 1
+            return m[1] + ' ' + json.dumps(value, ensure_ascii=False)
+    repaired = re.sub(r'^([A-Za-z0-9_-]+:)[ \t]+(.*)$', quote_invalid, match[1], flags=re.M)
+    if not repaired_lines or foreign_invalid:
+        # Not repairable metadata (e.g. a leading rule plus a Setext heading): MkDocs keeps it as body.
+        return text
+    text = text[:match.start(1)] + repaired + text[match.end(1):]
+    body, meta = get_data(text)
+    if not meta:
+        raise ValueError(f'{source}: invalid front matter')
+    return text
+
+
 def build(root=ROOT, output=None, strict=False):
     root = root.resolve()
     output = (output or root / '.site-src').resolve()
@@ -138,8 +193,8 @@ def build(root=ROOT, output=None, strict=False):
     generated[Path('skills-index.md')] = skill_index(skills.values())
     generated[Path('law-index.md')] = law_index(json.loads((root / 'docs/law-index.json').read_text(encoding='utf-8')))
     # Root README links share the home's base directory. Keep its introduction current.
-    intro = (root / 'README.md').read_text(encoding='utf-8').split('\n## ', 1)[0]
-    start = (root / '00-kapa-start/SKILL.md').read_text(encoding='utf-8')
+    intro = (root / 'README.md').read_text(encoding='utf-8-sig').split('\n## ', 1)[0]
+    start = (root / '00-kapa-start/SKILL.md').read_text(encoding='utf-8-sig')
     description = re.search(r'(?m)^description:\s*(.+)$', start)
     generated[Path('index.md')] = HEADER + intro.rstrip() + '\n\n## 업무별 시작\n\n' + (
         description[1] + '\n\n' if description else '') + '\n'.join([
@@ -147,18 +202,20 @@ def build(root=ROOT, output=None, strict=False):
         '- [분류별 스킬 색인](skills-index.md)', '- [법령·실무기준 색인](law-index.md)',
         '- [읽기 규칙](rules/skill-reading-rules/SKILL.md)', '- [라이선스와 출처·면책](NOTICE.md)']) + '\n'
     pages.update({p: p for p in generated})
-    documents = {p: (root / p).read_text(encoding='utf-8') for p in markdown}
+    documents = {p: (root / p).read_text(encoding='utf-8-sig') for p in markdown}
     for p in markdown:
         if p.name == 'SKILL.md' and related[p.parent.name]:
             documents[p] += '\n## 관련 스킬 (인용 그래프)\n\n' + '\n'.join(
                 f'- [{name}]({relative(skills[name], p)})' for name in sorted(related[p.parent.name])) + '\n'
+    # Generated views have no editable source; overview aliases edit the canonical README.
+    documents = {p: normalize_front_matter(text, p.as_posix()) for p, text in documents.items()}
     for p, text in list(documents.items()):
-        # Generated views have no editable source; overview aliases edit the canonical README.
-        if not text.startswith('---\n'):
+        if not YAML_RE.match(text):
             documents[p] = f'---\nedit_uri: {p.as_posix()}\n---\n\n' + text
     documents.update({p: '---\nedit_uri: ""\n---\n\n' + text for p, text in generated.items()})
     broken = []
-    rendered = {pages[p]: rewrite_links(text, p, root, pages, tracked, broken) for p, text in documents.items()}
+    rendered = {pages[p]: rewrite_links(text, p, root, pages, tracked, broken)
+                for p, text in documents.items()}
     for issue in broken:
         print(issue)
     if strict and broken:
