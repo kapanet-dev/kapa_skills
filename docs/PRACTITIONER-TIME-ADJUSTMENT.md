@@ -6,7 +6,7 @@
 
 1. **기준 확인.** 대상과 평가 목적에 맞는 실무기준을 확인한다. 거래사례비교법은 실무기준 [400-3.3.1.4 시점수정](../appraisal-practice-standards/foundations/foundation-procedure-and-approaches/source.md#400-3314), 공시지가기준법은 [610-1.5.2.3 시점수정](../appraisal-practice-standards/assets/real-estate/asset-land/source.md#610-1523)과 [610-1.5.2.3.1 지가변동률의 적용](../appraisal-practice-standards/assets/real-estate/asset-land/source.md#610-15231) 원문을 대조한다. 적용 판본은 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)을 참고한다.
 2. **자료 선택.** 감정평가사가 지수와 적용 사유를 정한다. 제공기관·출처·통계표와 지역·대상 범위·단위·지수 기준기간·조회일·판본을 남긴다. 사건 기준일과 각 사례일을 어느 일·ISO 주·월에 대응시켰는지 기록하고, 같은 계열의 원값을 문자열로 옮긴다. 기간별 변동률(%)을 그대로 넣지 않는다.
-3. **계산표 확인.** [런타임 입력 예시](https://github.com/kapanet/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md)에 따라 JSON을 작성하고 `kapa-runtime time-adjustment --input case.json --format markdown --output result.md`를 실행한다. 표에서 산식·원값·반올림·경고·보류 사유를 확인한다. 원자료, 입력 JSON, 선택 사유, 계산표를 함께 보관한다.
+3. **계산표 확인.** [런타임 입력 예시](https://github.com/kapanet-dev/kapa_runtime/blob/main/docs/TIME-ADJUSTMENT.md)에 따라 JSON을 작성하고 `kapa-runtime time-adjustment --input case.json --format markdown --output result.md`를 실행한다. 표에서 산식·원값·반올림·경고·보류 사유를 확인한다. 원자료, 입력 JSON, 선택 사유, 계산표를 함께 보관한다.
 
 **토지에 아파트 지수를 쓰지 않는다.** 이 명령은 토지에 지가변동률 외 계열을 선택하면 보류한다. 도구의 입력 제한은 관련 규정의 예외나 적용 가능성을 판단한 것이 아니다. 지가변동률의 누적·일수 적용과 공표 전 추정 등은 이 계산표가 대신하지 않는다. 기본값으로 빠진 기간을 채우지 않으며, 명시적 선형 보간도 외삽이나 실무기준에 따른 추정을 대신하지 않는다.
 
