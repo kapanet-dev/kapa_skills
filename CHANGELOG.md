@@ -16,6 +16,8 @@
 
 - 사이트 스테이징에서 front matter를 표준 YAML로 정규화했다. 따옴표 없는 `영: …`, `[별표 …]` 설명 때문에 112쪽에서 메타데이터가 본문에 그대로 보이던 문제를 고쳤다(원문 불변).
 
+- GitHub 저장소 이전 kapanet → kapanet-dev(개인 계정, 2026-12-07): 배지·보안 신고·Pages·재사용 워크플로 주소와 CODEOWNERS 갱신. Hugging Face 경로(pacappkor)는 그대로.
+
 - 실무자 시작 안내와 README의 업무별 원문 경로를 추가했다. 조항 찾기에 사건 기준일·적용 판본·부칙·미확인 사항을 남기는 인용 상자를 추가하고, 공개 시장자료 3종의 범위와 출처 기록 방법을 정리했다.
 
 - 활성 GitHub 링크, 스킬 주소, Pages 및 공용 워크플로 참조를 `kapanet` 조직으로 이전했다.
@@ -289,5 +291,5 @@
   - NOTICE: GPL-3.0-only, 원문은 「저작권법」 제7조 비보호 저작물
   - `docs/ROUTING.md`: 진입 방식 비교, 폴더 구조 근거, 독립 에이전트 검토 결과
 
-[Unreleased]: https://github.com/kapanet/kapa_skills/compare/v0.0.0...HEAD
-[v0.0.0]: https://github.com/pacappkor/kapa_skills/releases/tag/v0.0.0
+[Unreleased]: https://github.com/kapanet-dev/kapa_skills/compare/v0.0.0...HEAD
+[v0.0.0]: https://github.com/kapanet-dev/kapa_skills/releases/tag/v0.0.0

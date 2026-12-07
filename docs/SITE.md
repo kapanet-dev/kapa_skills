@@ -2,7 +2,7 @@
 
 # 정적 사이트
 
-사이트: <https://kapanet.github.io/kapa_skills/>
+사이트: <https://kapanet-dev.github.io/kapa_skills/>
 
 원본 Markdown은 기존 위치에만 보관한다. `tools/build_site.py`는 Git 추적 Markdown과
 출처 이미지를 `.site-src/`에 준비한다. 메타데이터 검증에는 `requirements-docs.txt`에
