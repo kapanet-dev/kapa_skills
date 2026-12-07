@@ -53,6 +53,11 @@ class VersionsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '개정 유형 누락'):
             parse_history(row.replace('타법개정', ''), '새 법', '3', '20261108')
 
+    def test_same_day_history_prefers_verified_manifest_anchor(self):
+        page = item('8', '20260602', '20261203', '시험 법') + item('7', '20260602', '20261203', '시험 법')
+        rows = parse_history(page, '시험 법', '7', '20261207', anchor_ef='20261203')
+        self.assertEqual([(r['lsiSeq'], r['status']) for r in rows], [('7', 'current'), ('8', 'past')])
+
     def test_status_and_english(self):
         page = item('4', '20260101', '20270101', '새 법') + item('3', '20250101', '20260101', '새 법') + item('2', '20200101', '20200101', '새법') + item('1', '19900101', '19900101', '옛법')
         page += "<li><a onclick=\"lsViewEngLsHst('8', '010203')\"><b>영문</b></a></li>"

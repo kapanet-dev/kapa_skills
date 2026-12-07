@@ -77,7 +77,11 @@ def parse_history(page, name, seq, today=None, anchor_ef=None, title_resolver=No
               and (v['efYd'] == anchor_ef if anchor_ef is not None else v['efYd'] <= today)]
     if not anchor or not any(v['name'] == name for v in anchor):
         raise ValueError('연혁 법령명/현행 lsiSeq 불일치 (잘못된 lsId 가능)')
-    versions.sort(key=lambda v: (v['efYd'], v['ancYd'], int(v['lsiSeq'])), reverse=True)
+    # Same-day parallel amendments can have a larger lsiSeq than the
+    # canonical current body; use the verified anchor to break that tie.
+    versions.sort(key=lambda v: (v['efYd'], v['ancYd'],
+                                 v['lsiSeq'] == seq and v['efYd'] == anchor_ef,
+                                 int(v['lsiSeq'])), reverse=True)
     active = False
     repealed = False
     for v in versions:
