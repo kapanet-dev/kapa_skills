@@ -43,7 +43,7 @@
     "skill-update-maintenance": [
       {"id": "compare-both","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:적용 범위","quote": "지시가 한쪽만 말해도 실무기준과 관계법령을 함께 확인한다"},"applies_when": {"mode": "explicit-revision-update"},"requires": ["check-standard-and-laws"]},
       {"id": "unchanged","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:1. 확인 (무엇이 바뀌었나)","quote": "세 결과를 사용자에게 보고하고 끝낸다(파일 변경 없음)"},"applies_when": {"mode": "explicit-revision-update","revision": "unchanged"},"forbids": ["edit-repository"]},
-      {"id": "record-update","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:6. 기록과 반영","quote": "`CHANGELOG.md` 의 `[Unreleased]` 에 기록한다"},"applies_when": {"mode": "explicit-revision-update","revision": "changed"},"requires": ["edit-repository"]}
+      {"id": "record-update","evidence": {"path": "rules/skill-update-maintenance/SKILL.md","clause_id": "heading:6. 기록과 반영","quote": "`changes/<slug>.md`에 변경 요약을 목록 항목으로 쓰고"},"applies_when": {"mode": "explicit-revision-update","revision": "changed"},"requires": ["edit-repository"]}
     ],
     "apa-rule-principles-procedure": [{"id": "capacity","evidence": {"path": "laws/appraisal-act/apa-rule-principles-procedure/SKILL.md","clause_id": "law/006140@254883#a3-i1","quote": "능력상 불가능·매우 곤란하거나"},"applies_when": {"mode": "read","topic": "appraisal-capacity","capacity": "impossible-or-very-difficult"},"forbids": ["perform-appraisal"]}],
     "lca-land-compensation": [
