@@ -14,6 +14,7 @@ import sys
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 
 import yaml
+from markdown.extensions.toc import slugify
 from mkdocs.utils.meta import get_data, YAML_RE, SafeLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -74,34 +75,96 @@ def rewrite_links(text, source, root, pages, tracked, broken):
         for active, part in prose_parts(text))
 
 
-def skill_index(skills):
+SKILL_CATEGORIES = {
+    'appraisal-practice-standards': '실무기준',
+    'assets': '물건별 감정평가',
+    'income-and-loss': '수익·가치하락',
+    'industrial': '산업 자산',
+    'intangibles': '권리·무형자산',
+    'movables': '동산·운송수단',
+    'real-estate': '부동산',
+    'foundations': '공통 기준',
+    'overlays': '특칙',
+    'compensation': '보상평가',
+    'purpose': '목적별 감정평가',
+    'workflows': '작업 절차',
+    'laws': '관계법령',
+    'rules': '읽기·갱신 규칙',
+}
+
+
+def skill_name(path, text, standard_titles):
+    """Use the Korean subtitle, generated standard title, or law topic lead."""
+    body, metadata = get_data(text)
+    heading = re.search(r'(?m)^# ([^\n]+)\n(?:\n> ([^\n]+))?', body)
+    if heading:
+        title = heading[1].removeprefix(path.parent.name + ' — ')
+        if re.search('[가-힣]', title):
+            return title
+    if path in standard_titles:
+        return standard_titles[path]
+    if heading and heading[2] and re.search('[가-힣]', heading[2]):
+        return heading[2].split(' — ', 1)[0]
+    return metadata.get('description') or path.parent.name
+
+
+def skill_index(skills, documents, collection_titles):
     groups = defaultdict(list)
+    # The first row for each skill names its primary standard section.
+    standards = documents.get(Path('appraisal-practice-standards/README.md'), '')
+    standard_titles = {}
+    for title, path in re.findall(r'(?m)^\| \[[^\n]+?\] \| ([^|\n]+) \| \[[^\n]+?\]\(([^\n)]+/SKILL\.md)\) \|$', standards):
+        standard_titles.setdefault(Path('appraisal-practice-standards') / path, title.strip())
     for path in sorted(skills):
         category = '/'.join(path.parts[:-2]) or '입구'
         groups[category].append(path)
+    labels = {**SKILL_CATEGORIES, **collection_titles}
     lines = [HEADER + '# 스킬 색인', '분류별 입구·작업 절차·내용 스킬. 원문과 판본을 함께 확인한다.']
     for category, paths in sorted(groups.items()):
-        lines += ['', '## ' + category, '']
-        lines += [f'- [{p.parent.name}]({p.as_posix()})' for p in paths]
+        if category == '입구':
+            heading = category
+        else:
+            label = ' · '.join(labels.get(part, part) for part in category.split('/'))
+            # Keep the fragments MkDocs used for the former path headings.
+            heading = f'{label} {{ #{slugify(category, "-")} }}'
+        lines += ['', '## ' + heading, '']
+        for path in paths:
+            title = skill_name(path, documents[path], standard_titles)
+            label = html.escape(title).replace('[', '&#91;').replace(']', '&#93;')
+            lines.append(f'- [{label}]({path.as_posix()}) · `{path.parent.name}`')
     return '\n'.join(lines) + '\n'
 
 
+def article_number(article_id):
+    # a2-3 is 제2조의3; compare numeric components, not the raw key.
+    return tuple(map(int, article_id.removeprefix('a').split('-')))
+
+
 def law_index(index):
-    lines = [HEADER + '# 법령·실무기준 색인', '수집된 현행 판본의 색인이다. 현시점의 법적 유효성을 보증하지 않는다.']
+    lines = [HEADER + '# 법령·실무기준 색인', '수집된 현행 판본의 색인이다. 현시점의 법적 유효성을 보증하지 않는다. 법령별 조문 목록을 펼쳐 확인한다.']
+    articles = defaultdict(list)
+    for key, article in index['articles'].items():
+        law_version, article_id = key.split('#', 1)
+        articles[law_version].append((article_number(article_id), article))
     for law_id, law in sorted(index['laws'].items(), key=lambda pair: (pair[1]['collection'], pair[1]['name'])):
         seq = law['current']['lsiSeq']
+        entries = sorted(articles[f'law/{law_id}@{seq}'], key=lambda pair: pair[0])
         lines += ['', '## ' + law['name'], '',
-                  f"- 컬렉션: {law['collection']} · 시행일: {law['current']['efYd']} · lsiSeq: {seq}",
-                  f'- [국가법령정보센터 원문](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq={seq})', '']
-        for key, article in sorted(index['articles'].items()):
-            if key.startswith(f'law/{law_id}@'):
-                label = key.split('#', 1)[1] + ' ' + article['title']
-                if article.get('deleted'):
-                    label += ' (삭제)'
-                lines.append(f"- [{label}]({article['skill']})")
-    lines += ['', '## 감정평가 실무기준', '']
+                  f"시행일: {law['current']['efYd']} · lsiSeq: {seq} · [국가법령정보센터 원문](https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq={seq})"]
+        if not entries:
+            continue
+        lines += ['', '<details markdown="1">', f'<summary>수록 조문 {len(entries)}개 보기</summary>', '']
+        for (number, *suffix), article in entries:
+            label = f'제{number}조' + ''.join(f'의{part}' for part in suffix) + ' ' + article['title']
+            if article.get('deleted'):
+                label += ' (삭제)'
+            lines.append(f"- [{label}]({article['skill']})")
+        lines += ['', '</details>']
+    lines += ['', '## 감정평가 실무기준', '', '<details markdown="1">',
+              f'<summary>수록 조항 {len(index["standards"])}개 보기</summary>', '']
     for key, section in sorted(index['standards'].items()):
         lines.append(f"- [{key.split('#', 1)[1]} {section['title']}]({section['skill']})")
+    lines += ['', '</details>']
     return '\n'.join(lines) + '\n'
 
 
@@ -190,25 +253,34 @@ def build(root=ROOT, output=None, strict=False):
             raise ValueError(f'graph references unknown skill: {edge}')
         related[edge['src']].add(edge['dst'])
         related[edge['dst']].add(edge['src'])
-    generated[Path('skills-index.md')] = skill_index(skills.values())
+    documents = {p: (root / p).read_text(encoding='utf-8-sig') for p in markdown}
+    documents = {p: normalize_front_matter(text, p.as_posix()) for p, text in documents.items()}
+    catalog = json.loads((root / 'tools/laws/catalog.json').read_text(encoding='utf-8'))
+    collection_titles = {item['id']: item['title'] for item in catalog['collections']}
+    generated[Path('skills-index.md')] = skill_index(skills.values(), documents, collection_titles)
     generated[Path('law-index.md')] = law_index(json.loads((root / 'docs/law-index.json').read_text(encoding='utf-8')))
-    # Root README links share the home's base directory. Keep its introduction current.
-    intro = (root / 'README.md').read_text(encoding='utf-8-sig').split('\n## ', 1)[0]
-    start = (root / '00-kapa-start/SKILL.md').read_text(encoding='utf-8-sig')
-    description = re.search(r'(?m)^description:\s*(.+)$', start)
-    generated[Path('index.md')] = HEADER + intro.rstrip() + '\n\n## 업무별 시작\n\n' + (
-        description[1] + '\n\n' if description else '') + '\n'.join([
-        '- [저장소 안내](README.md)', '- [00-kapa-start: 업무별 시작](00-kapa-start/SKILL.md)',
+    # Root README links share the home's base directory. Keep its introduction, minus the self-link.
+    intro = documents[Path('README.md')].split('\n## ', 1)[0]
+    heading, _, intro = intro.partition('\n')
+    intro = re.sub(r'(?m)^\[[^\n]+?\]\(https://kapanet-dev\.github\.io/kapa_skills/\) · ', '', intro)
+    tasks = '\n'.join([
+        '- [실무자 안내](docs/PRACTITIONER.md)',
+        '- [거래사례 비교표 만들기](docs/PRACTITIONER-COMPARABLES.md)',
+        '- [시점수정 계산표 확인하기](docs/PRACTITIONER-TIME-ADJUSTMENT.md)',
+    ])
+    start = documents[Path('00-kapa-start/SKILL.md')]
+    description = get_data(start)[1].get('description')
+    generated[Path('index.md')] = HEADER + heading + '\n\n' + tasks + '\n\n' + intro.strip() + '\n\n## 업무별 시작\n\n' + (
+        description + '\n\n' if description else '') + '\n'.join([
+        '- [저장소 안내](README.md)', '- [업무별 시작 스킬](00-kapa-start/SKILL.md)',
         '- [분류별 스킬 색인](skills-index.md)', '- [법령·실무기준 색인](law-index.md)',
         '- [읽기 규칙](rules/skill-reading-rules/SKILL.md)', '- [라이선스와 출처·면책](NOTICE.md)']) + '\n'
     pages.update({p: p for p in generated})
-    documents = {p: (root / p).read_text(encoding='utf-8-sig') for p in markdown}
     for p in markdown:
         if p.name == 'SKILL.md' and related[p.parent.name]:
             documents[p] += '\n## 관련 스킬 (인용 그래프)\n\n' + '\n'.join(
                 f'- [{name}]({relative(skills[name], p)})' for name in sorted(related[p.parent.name])) + '\n'
     # Generated views have no editable source; overview aliases edit the canonical README.
-    documents = {p: normalize_front_matter(text, p.as_posix()) for p, text in documents.items()}
     for p, text in list(documents.items()):
         if not YAML_RE.match(text):
             documents[p] = f'---\nedit_uri: {p.as_posix()}\n---\n\n' + text
