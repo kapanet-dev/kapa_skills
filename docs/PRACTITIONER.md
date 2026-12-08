@@ -4,6 +4,8 @@
 
 **설치 없이 읽기:** [GitHub 저장소](https://github.com/kapanet-dev/kapa_skills) 또는 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 아래 스킬과 원문을 열 수 있다. 두 컬렉션의 전체 지도는 [저장소 입구](../00-kapa-start/SKILL.md)를 참고한다.
 
+[토지 목적별 비교 파일럿](comparisons/land.md)에서 같은 필지의 일반·보상·담보·경매 경로와 근거를 대조할 수 있다.
+
 ## 내 업무에서 첫 원문까지
 
 아래 업무별 출발점은 **일반 관행(검증 필요)**에 따른 예시다. 오른쪽은 먼저 대조할 원문이지, 사건에 적용되는 규정의 전체 목록이 아니다.

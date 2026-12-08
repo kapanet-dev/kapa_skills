@@ -38,7 +38,9 @@ validation:
     unrecognized_links: info
 nav:
   - 홈: index.md
-  - 실무자 안내: docs/PRACTITIONER.md
+  - 실무자 안내:
+      - 시작 안내: docs/PRACTITIONER.md
+      - 토지 목적별 비교: docs/comparisons/land.md
   - 시작: 00-kapa-start/SKILL.md
   - 스킬 색인: skills-index.md
   - 법령 색인: law-index.md
