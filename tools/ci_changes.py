@@ -26,7 +26,7 @@ def select_checks(paths, force_reason=None):
                     '.gitattributes', 'mkdocs.yml', 'docs/PRACTITIONER.md', 'docs/graph.json',
                     'docs/law-index.json', 'docs/comparison-index.json',
                     'tools/comparisons.py', 'tools/comparisons.schema.json', 'tools/check_land_baseline.py',
-                    'tools/land_router.py', 'tools/test_comparisons.py', 'tools/ci_changes.py',
+                    'tools/land_router.py', 'tools/comparison_tests.py', 'tools/ci_changes.py',
                     'tools/ci_base.sh', 'tools/graph.py', 'tools/relations.py',
                     'tools/relations.schema.json', 'tools/validate.py', 'tools/build_site.py',
                     'tools/split_standard.py', '.github/workflows/ci.yml',

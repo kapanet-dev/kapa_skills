@@ -2,9 +2,13 @@
 """Land pilot integration and generated model integrity tests."""
 import hashlib
 import subprocess
+import sys
 import unittest
+from pathlib import Path
 from copy import deepcopy
 
+if __package__ in (None, ''):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import comparisons as c
 from tools import check_land_baseline as baseline
 from tools.land_router import FIXTURE, FIXTURE_SHA256, Invalid, load_land_router
@@ -36,7 +40,7 @@ class RouterTests(unittest.TestCase):
         facts = {'purpose': 'public-use', 'scope': 'subsurface-space', 'purpose_count': 1,
                  'project_law_verified': True, 'special_rule_reviewed': True, 'applicable_versions_reviewed': True}
         records = self.engine.route(facts, ['space-duration', 'public-project-price-effects'])
-        self.assertEqual(records[0]['required_action'][0]['code'], 'use_after_compensation_chain')
+        self.assertNotIn('choose-route', {r['decision_id'] for r in records})
         self.assertIn('use-crosscheck', {r['decision_id'] for r in records})
         self.assertNotIn('acquire-crosscheck', {r['decision_id'] for r in records})
 
@@ -65,7 +69,7 @@ class CompilerTests(unittest.TestCase):
         cls.pilot = c.read('comparisons/land.json')
         cls.fixture = baseline.load_fixture()
         cls.registry, cls.edges = c.registries()
-        cls.evidence = c.evidence_records(cls.fixture)
+        cls.evidence = c.evidence_records(cls.fixture, cls.pilot['context_evidence'])
 
     def validate_model(self, pilot):
         return c.validate_model(self.scope, pilot, self.fixture, self.registry, self.edges, self.evidence)
@@ -108,6 +112,23 @@ class CompilerTests(unittest.TestCase):
         with self.assertRaises(Invalid):
             self.validate_model(pilot)
 
+    def test_adjacent_numbered_provisions_are_not_interchangeable(self):
+        pairs = [('space-temporary.2', 'space-permanent.2'), ('building-legal.1', 'building-cap.1')]
+        for eid, other in pairs:
+            e, alt = self.evidence[eid], self.evidence[other]
+            with self.subTest(evidence=eid), self.assertRaises(Invalid):
+                c.exact_locator(eid, alt['sentences'][0], e['path'], baseline.blob(e['path']))
+        e = self.evidence['actual-gate.1']
+        original, = e['sentences']
+        text = baseline.blob(e['path'])
+        wrong = next(i for i, line in enumerate(text.splitlines(), 1) if line.startswith('12. '))
+        with self.assertRaises(Invalid):
+            c.exact_locator(e['id'], original | {'line': wrong, 'quote': text.splitlines()[wrong - 1]}, e['path'], text)
+        e = self.evidence['building-cap.1']
+        with self.assertRaises(Invalid):
+            c.exact_locator(e['id'], e['sentences'][0] | {'promulgation': '부 칙 <국토교통부령 제5호, 2013. 4. 25.>'},
+                            e['path'], baseline.blob(e['path']))
+
     def test_reject_unregistered_paths_and_skill(self):
         for path in ('../README.md', 'docs/../README.md', 'https://not-a-path.invalid', 'nonexistent.md'):
             with self.subTest(path=path), self.assertRaises(Invalid):
@@ -132,3 +153,7 @@ class CompilerTests(unittest.TestCase):
         self.assertEqual(c.encode(a), c.encode(b))
         pin = self.fixture['skills_commit']
         self.assertEqual(c.render(a, paths, pin), c.render(b, paths, pin))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

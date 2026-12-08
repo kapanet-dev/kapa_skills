@@ -1508,6 +1508,76 @@
           "text": "담보 방법 검토로 이동"
         },
         {
+          "claim_id": "land.context.acquisition-basis",
+          "conditions": {
+            "decision_branches": [],
+            "summary": "협의 또는 재결로 취득하는 토지"
+          },
+          "effect": "must",
+          "evidence_refs": [
+            "context.acquisition-basis"
+          ],
+          "kind": "law",
+          "status": "source_checked",
+          "text": "공시지가 기준으로 법 제70조제1항의 요소를 고려한 적정가격"
+        },
+        {
+          "claim_id": "land.context.acquisition-date",
+          "conditions": {
+            "decision_branches": [],
+            "summary": "공익사업으로 취득하는 토지"
+          },
+          "effect": "must",
+          "evidence_refs": [
+            "context.compensation-date"
+          ],
+          "kind": "law",
+          "status": "source_checked",
+          "text": "가격시점은 협의성립 또는 수용재결 당시; 적용공시지가 선택일과 구별"
+        },
+        {
+          "claim_id": "land.context.collateral-auction-input",
+          "conditions": {
+            "decision_branches": [],
+            "summary": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가"
+          },
+          "effect": "may",
+          "evidence_refs": [
+            "collateral-gate.3"
+          ],
+          "kind": "law",
+          "status": "source_checked",
+          "text": "평가규칙 제14조제1–3항을 적용하며 임대료·조성비용 등은 고려할 수 있음 (독립 방법 아님)"
+        },
+        {
+          "claim_id": "land.context.general-date",
+          "conditions": {
+            "decision_branches": [],
+            "summary": "다른 특칙이 없고 기준시점을 미리 정하지 않음"
+          },
+          "effect": "must",
+          "evidence_refs": [
+            "context.general-date"
+          ],
+          "kind": "law",
+          "status": "source_checked",
+          "text": "가격조사를 마친 날을 기준시점으로 사용"
+        },
+        {
+          "claim_id": "land.context.market-value",
+          "conditions": {
+            "decision_branches": [],
+            "summary": "다른 법령의 특례와 평가규칙 제5조제2항 예외 없음"
+          },
+          "effect": "must",
+          "evidence_refs": [
+            "context.market-value"
+          ],
+          "kind": "law",
+          "status": "source_checked",
+          "text": "시장가치를 기준으로 결정"
+        },
+        {
           "claim_id": "land.general.actual.adequacy-gate",
           "conditions": {
             "decision_branches": [
@@ -3025,6 +3095,13 @@
               "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」",
               "kind": "law",
               "line": 43,
+              "locator": {
+                "article": 2,
+                "item": 12,
+                "item_branch": 2,
+                "kind": "law",
+                "version": "law/006140@254883"
+              },
               "quote": "12의2. “적정한 실거래가”란 「부동산 거래신고 등에 관한 법률」 에 따라 신고된 실제 거래가격(이하 “거래가격”이라 한다)으로서 거래 시점이 도시지역( 「국토의 계획 및 이용에 관한 법률」 제36조 제1항 제1호 에 따른 도시지역을 말한다)은 3년 이내, 그 밖의 지역은 5년 이내인 거래가격 중에서 감정평가법인등이 인근지역의 지가수준 등을 고려하여 감정평가의 기준으로 적용하기에 적정하다고 판단하는 거래가격을 말한다.",
               "version": "law/006140@254883"
             }
@@ -3235,6 +3312,15 @@
             {
               "kind": "addendum",
               "line": 1,
+              "locator": {
+                "article": 5,
+                "instrument": "건설교통부령",
+                "kind": "addendum",
+                "number": 344,
+                "paragraph": 2,
+                "promulgated": "2002-12-31",
+                "version": "law/009471@261727"
+              },
               "promulgation": "부 칙 <건설교통부령 제344호, 2002. 12. 31.>",
               "quote": "제1항에 따라 적법한 건축물로 보는 무허가건축물등에 대한 보상을 하는 경우 해당 무허가건축물등의 부지 면적은 「국토의 계획 및 이용에 관한 법률」 제77조에 따른 건폐율을 적용하여 산정한 면적을 초과할 수 없다.",
               "version": "law/009471@261727"
@@ -3293,6 +3379,15 @@
             {
               "kind": "addendum",
               "line": 1,
+              "locator": {
+                "article": 5,
+                "instrument": "건설교통부령",
+                "kind": "addendum",
+                "number": 344,
+                "paragraph": 1,
+                "promulgated": "2002-12-31",
+                "version": "law/009471@261727"
+              },
               "promulgation": "부 칙 <건설교통부령 제344호, 2002. 12. 31.>",
               "quote": "1989년 1월 24일 당시의 무허가건축물등에 대하여는 제24조ㆍ제54조제1항 단서ㆍ제54조제2항 단서ㆍ제58조제1항 단서 및 제58조제2항 단서의 규정에 불구하고 이 규칙에서 정한 보상을 함에 있어 이를 적법한 건축물로 본다.",
               "version": "law/009471@261727"
@@ -3525,6 +3620,78 @@
           ],
           "snapshot_commit": "4d1412d9d9d29d06a034277097264b2c65193de5",
           "source_sha256": "19f32fcbe6f545916db44ea8a72e683ef35c1a0e6a3afdb75f2966879ea6ad8c"
+        },
+        {
+          "id": "context.acquisition-basis",
+          "kind": "source",
+          "locator_label": "법 제70조제1항",
+          "path": "laws/land-compensation-act/lca-land-compensation/source.md",
+          "sentences": [
+            {
+              "heading": "### 제70조(취득하는 토지의 보상)",
+              "instrument": "## 법 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」",
+              "kind": "law",
+              "line": 15,
+              "quote": "① 협의나 재결에 의하여 취득하는 토지에 대하여는 「부동산 가격공시에 관한 법률」 에 따른 공시지가를 기준으로 하여 보상하되, 그 공시기준일부터 가격시점까지의 관계 법령에 따른 그 토지의 이용계획, 해당 공익사업으로 인한 지가의 영향을 받지 아니하는 지역의 대통령령 으로 정하는 지가변동률, 생산자물가상승률( 「한국은행법」 제86조 에 따라 한국은행이 조사ㆍ발표하는 생산자물가지수에 따라 산정된 비율을 말한다)과 그 밖에 그 토지의 위치ㆍ형상ㆍ환경ㆍ이용상황 등을 고려하여 평가한 적정가격으로 보상하여야 한다. <개정 2016. 1. 19.>",
+              "version": "law/009295@289333"
+            }
+          ],
+          "snapshot_commit": "4d1412d9d9d29d06a034277097264b2c65193de5",
+          "source_sha256": "bb2b2ca6cce59bc0a1152fbed4bd93a6d69c42dee89d470885a848aaa9c5ea21"
+        },
+        {
+          "id": "context.compensation-date",
+          "kind": "source",
+          "locator_label": "법 제67조제1항",
+          "path": "laws/land-compensation-act/lca-compensation-principles/source.md",
+          "sentences": [
+            {
+              "heading": "### 제67조(보상액의 가격시점 등)",
+              "instrument": "## 법 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」",
+              "kind": "law",
+              "line": 119,
+              "quote": "① 보상액의 산정은 협의에 의한 경우에는 협의 성립 당시의 가격을, 재결에 의한 경우에는 수용 또는 사용의 재결 당시의 가격을 기준으로 한다.",
+              "version": "law/009295@289333"
+            }
+          ],
+          "snapshot_commit": "4d1412d9d9d29d06a034277097264b2c65193de5",
+          "source_sha256": "19f32fcbe6f545916db44ea8a72e683ef35c1a0e6a3afdb75f2966879ea6ad8c"
+        },
+        {
+          "id": "context.general-date",
+          "kind": "source",
+          "locator_label": "평가규칙 제9조제2항",
+          "path": "laws/appraisal-act/apa-rule-principles-procedure/source.md",
+          "sentences": [
+            {
+              "heading": "### 제9조(기본적 사항의 확정)",
+              "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」",
+              "kind": "law",
+              "line": 149,
+              "quote": "② 기준시점은 대상물건의 가격조사를 완료한 날짜로 한다. 다만, 기준시점을 미리 정하였을 때에는 그 날짜에 가격조사가 가능한 경우에만 기준시점으로 할 수 있다.",
+              "version": "law/006140@254883"
+            }
+          ],
+          "snapshot_commit": "4d1412d9d9d29d06a034277097264b2c65193de5",
+          "source_sha256": "72c3c5ac61b1356334dd1d4925b6b61710730e0736207e8eb57755ccec5472f3"
+        },
+        {
+          "id": "context.market-value",
+          "kind": "source",
+          "locator_label": "평가규칙 제5조제1항",
+          "path": "laws/appraisal-act/apa-rule-principles-procedure/source.md",
+          "sentences": [
+            {
+              "heading": "### 제5조(시장가치기준 원칙)",
+              "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」",
+              "kind": "law",
+              "line": 67,
+              "quote": "① 대상물건에 대한 감정평가액은 시장가치를 기준으로 결정한다.",
+              "version": "law/006140@254883"
+            }
+          ],
+          "snapshot_commit": "4d1412d9d9d29d06a034277097264b2c65193de5",
+          "source_sha256": "72c3c5ac61b1356334dd1d4925b6b61710730e0736207e8eb57755ccec5472f3"
         },
         {
           "id": "crosscheck.1",
@@ -3851,6 +4018,14 @@
             {
               "kind": "addendum",
               "line": 1,
+              "locator": {
+                "article": 6,
+                "instrument": "건설교통부령",
+                "kind": "addendum",
+                "number": 344,
+                "promulgated": "2002-12-31",
+                "version": "law/009471@261727"
+              },
               "promulgation": "부 칙 <건설교통부령 제344호, 2002. 12. 31.>",
               "quote": "1995년 1월 7일 당시 공익사업시행지구에 편입된 불법형질변경토지 또는 무허가개간토지(관계법령에 의하여 허가ㆍ인가 등을 받고 개간을 하여야 하는 토지를 허가ㆍ인가 등을 받지 아니하고 개간한 토지를 말한다)에 대하여는 제24조 또는 제27조제1항의 규정에 불구하고 이를 현실적인 이용상황에 따라 보상하거나 개간비를 보상하여야 한다.",
               "version": "law/009471@261727"
@@ -4570,6 +4745,12 @@
               "heading": "##### [820-5.2.1] 지상공간 등의 사용에 대한 보상평가방법",
               "kind": "standard",
               "line": 50,
+              "locator": {
+                "item": 2,
+                "kind": "standard",
+                "section": "820-5.2.1",
+                "version": "apps@2100000229230"
+              },
               "quote": "2. 구분지상권을 설정하거나 임대차계약 등에 따라 사실상 영구적으로 사용하는 경우 : [810-5.6]에 따른 해당 토지의 감정평가액에 입체이용저해율을 곱하여 감정평가한다.",
               "version": "apps@2100000229230"
             }
@@ -4622,6 +4803,12 @@
               "heading": "##### [820-5.2.1] 지상공간 등의 사용에 대한 보상평가방법",
               "kind": "standard",
               "line": 48,
+              "locator": {
+                "item": 1,
+                "kind": "standard",
+                "section": "820-5.2.1",
+                "version": "apps@2100000229230"
+              },
               "quote": "1. 한시적으로 사용하는 경우 : [820-5.1]에 따른 사용료의 감정평가액에 입체이용저해율을 곱하여 감정평가한다.",
               "version": "apps@2100000229230"
             }
@@ -4648,6 +4835,13 @@
               "instrument": "## 법 — 「부동산 가격공시에 관한 법률」",
               "kind": "law",
               "line": 17,
+              "locator": {
+                "article": 10,
+                "kind": "law",
+                "paragraph": 2,
+                "sentence_part": "latter_sentence",
+                "version": "law/001827@219361"
+              },
               "quote": "이 경우 표준지로 선정된 토지에 대하여는 해당 토지의 표준지공시지가를 개별공시지가로 본다.",
               "version": "law/001827@219361"
             },
@@ -5153,7 +5347,13 @@
             "land.general.sales.required",
             "land.route.consulting",
             "land.route.general",
-            "land.route.purpose-gate"
+            "land.route.purpose-gate",
+            "land.context.market-value",
+            "land.context.general-date"
+          ],
+          "context_refs": [
+            "land.context.market-value",
+            "land.context.general-date"
           ],
           "coverage": "direct",
           "id": "use/land/general",
@@ -5257,7 +5457,13 @@
             "land.acquire.use-state.unpaid-fallback",
             "land.acquire.use-state.unpaid-former",
             "land.route.compensation-project-law-confirmed",
-            "land.route.compensation-project-law-gate"
+            "land.route.compensation-project-law-gate",
+            "land.context.acquisition-basis",
+            "land.context.acquisition-date"
+          ],
+          "context_refs": [
+            "land.context.acquisition-basis",
+            "land.context.acquisition-date"
           ],
           "coverage": "direct",
           "id": "use/land/public-acquisition",
@@ -5314,6 +5520,9 @@
             "land.use.space.gate",
             "land.use.space.permanent",
             "land.use.space.temporary"
+          ],
+          "context_refs": [
+            "land.use.price-date"
           ],
           "coverage": "direct",
           "id": "use/land/public-use",
@@ -5380,7 +5589,15 @@
             "land.general.crosscheck.unreported",
             "land.general.primary-method.gate",
             "land.general.public-price.default",
-            "land.general.sales.required"
+            "land.general.sales.required",
+            "land.context.market-value",
+            "land.context.general-date",
+            "land.context.collateral-auction-input"
+          ],
+          "context_refs": [
+            "land.context.market-value",
+            "land.context.general-date",
+            "land.context.collateral-auction-input"
           ],
           "coverage": "direct",
           "id": "use/land/collateral",
@@ -5446,7 +5663,15 @@
             "land.general.sales.required",
             "land.route.auction",
             "land.route.compensation-litigation",
-            "land.route.noncomp-litigation"
+            "land.route.noncomp-litigation",
+            "land.context.market-value",
+            "land.context.general-date",
+            "land.context.collateral-auction-input"
+          ],
+          "context_refs": [
+            "land.context.market-value",
+            "land.context.general-date",
+            "land.context.collateral-auction-input"
           ],
           "coverage": "direct",
           "id": "use/land/execution-auction",
@@ -5491,6 +5716,10 @@
             "land.tax.gateway",
             "land.tax.method"
           ],
+          "context_refs": [
+            "land.tax.gateway",
+            "land.tax.method"
+          ],
           "coverage": "gateway_only",
           "id": "use/land/tax",
           "intake": "세목·적용일·산출물을 확인한다. 해당 세법의 방법·인정요건은 원문 확인 전까지 보류한다.",
@@ -5508,7 +5737,7 @@
   "fixture_sha256": "903f8cd189f934ac526ec7ffb359b819ef1284925a3cd6157e2b0a70a5456ef0",
   "law_index_sha256": "5bf49acb049f17c47fba4cbd22c5e791b4377650033e1220423edbe1a490a110",
   "license": "AGPL-3.0-only",
-  "page_sha256": "3afda87b40d5b676d118f50fbed629d0f0ae0719dff06c9b0f572be299155239",
+  "page_sha256": "5566033ceb704ca831308d58a82b0c33ae093ba93add695986f2d92b4d3f8731",
   "relations_sha256": "f4a4b3feb286419a5f89be4470c9e56d918516be028ffb221b26d16f1b9727db",
   "schema_version": 1,
   "source_commit": "4d1412d9d9d29d06a034277097264b2c65193de5"

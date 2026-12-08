@@ -148,8 +148,10 @@ def check_documents(d, pilot, entry):
     rows = re.findall(r'^\| <a id="[^"]+"></a>`(land\.[^`]+)` \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|',
                       pilot, re.M)
     unique([r[0] for r in rows], 'duplicate claim table row')
-    require({r[0] for r in rows} == d['claims'].keys(), 'table/claims differ')
+    require({r[0] for r in rows if not r[0].startswith('land.context.')} == d['claims'].keys(), 'table/claims differ')
     for cid, strength, wording, references, state in rows:
+        if cid not in d['claims']:
+            continue  # Exact sources for documentation-only context are checked by the compiler.
         c = d['claims'][cid]
         condition, text = (x.strip() for x in wording.split(' → ', 1))
         require(condition and text, f'{cid}: missing condition or text')

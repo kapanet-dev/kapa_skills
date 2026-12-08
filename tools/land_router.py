@@ -296,8 +296,13 @@ class Decisions:
         """Return typed decision records for a named pilot issue, not an appraisal."""
         require(group in self.roots, f'unknown land decision group: {group}')
         require(isinstance(facts, dict), 'facts must be an object')
-        return [self.decision_record(did, value) for did, value in
-                self.emitted(group, facts, self.evaluate(facts)).items()]
+        try:
+            return [self.decision_record(did, value) for did, value in
+                    self.emitted(group, facts, self.evaluate(facts)).items()]
+        except (TypeError, OverflowError, ValueError) as exc:
+            if isinstance(exc, Invalid):
+                raise
+            raise Invalid('invalid structured decision fact') from exc
 
     def route(self, facts, issues=()):
         """Route one confirmed assignment; allow issue evaluation only after intake.
@@ -315,10 +320,10 @@ class Decisions:
             gate = self.decide('compensation-entry-integration', facts)
             if not gate or gate[0]['result'] != 'select':
                 return gate
-            # The approved acquisition example uses that exact action code. For
-            # use, this entry is routing to the shared chain, not to acquisition.
+            # The approved success record specifically describes acquisition.
+            # For use, check the shared chain without emitting that record.
             if purpose == 'public-use':
-                gate[0]['required_action'][0]['code'] = 'use_after_compensation_chain'
+                gate = []
             facts = facts | {'entry_gates': {
                 'project_law_verified': True, 'special_rule_reviewed': True,
                 'applicable_versions_reviewed_except_named_transition_under_test': True}}

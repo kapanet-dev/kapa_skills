@@ -117,6 +117,7 @@ jobs:
         run: |
           python -I -B tools/comparisons.py --check
           python -I -B tools/check_land_baseline.py
+          python -I -B tools/comparison_tests.py
       - name: Install pinned documentation dependencies for site tests
         if: (steps.changes.outputs.tests || needs.changes.outputs.tests) != 'false'
         run: python -m pip install --require-hashes -r requirements-docs.txt

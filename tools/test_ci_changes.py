@@ -115,7 +115,7 @@ class ChangeSelectionTests(unittest.TestCase):
 
                 def git(*args):
                     return subprocess.check_output(['git', '-c', 'user.name=Test', '-c',
-                        'user.email=test@example.invalid', *args], cwd=root, text=True).strip()
+                        'user.email=test@example.invalid', '-c', 'core.autocrlf=false', *args], cwd=root, text=True).strip()
 
                 git('init', '-q')
                 git('add', 'tools')

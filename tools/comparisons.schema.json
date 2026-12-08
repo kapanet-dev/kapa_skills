@@ -107,6 +107,12 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "context_claims": {
+          "type": "object"
+        },
+        "context_evidence": {
+          "type": "object"
         }
       },
       "required": [
@@ -120,7 +126,9 @@
         "entrypoints",
         "external_checks",
         "condition_labels",
-        "claim_texts"
+        "claim_texts",
+        "context_claims",
+        "context_evidence"
       ],
       "additionalProperties": false
     },
@@ -193,6 +201,13 @@
           "items": {
             "$ref": "#/$defs/method"
           }
+        },
+        "context_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [
@@ -204,7 +219,8 @@
         "coverage",
         "skill_ids",
         "claim_refs",
-        "method_uses"
+        "method_uses",
+        "context_refs"
       ],
       "additionalProperties": false
     },

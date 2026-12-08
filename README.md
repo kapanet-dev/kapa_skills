@@ -275,6 +275,20 @@ GitHub의 **Code → Codespaces**에서 작업 공간을 만들면 문서 빌드
 - 공백 검사는 일반 변경 비교와 빈 트리 비교 모두에서 기계 생성 원문인 `**/source.md`와 `sources/laws/*/annex/*.txt`를 제외한다. 원문 공백은 보존하고 생성물은 생성기 `--check` 단계로 검증한다. 사람이 작성하는 파일(`annex-md/*.md`, `SKILL.md` 포함)은 두 비교 모두 공백 검사 대상이다.
 - 현행 고시·법령 조회는 네트워크와 인증이 필요하므로 CI에서 실행하지 않는다. 비밀정보와 정기 실행 없이, 개정 확인은 사용자 요청에 따라 갱신 절차에서 수행한다.
 
+### 토지 비교 파일럿
+
+[토지 목적별 비교](docs/comparisons/land.md)는 같은 토지에 대한 여러 의뢰를 구별한다.
+결정표·검증 fixture의 r12 승인본은 Git에 바이트 그대로 저장된다. 원문은 승인본에 기록된 Git 커밋을 읽으므로, 확인 또는 재생성은 그 커밋이 있는 전체 체크아웃에서 한다.
+
+```sh
+python -I -B tools/comparisons.py --check
+python -I -B tools/check_land_baseline.py
+python -I -B tools/comparison_tests.py
+```
+
+비교 문서와 인덱스는 `python -I -B tools/comparisons.py`로 함께 재생성한다. 합성 사례 기대값을 결정 결과에서 다시 만들지 않는다.
+CI는 관련 경로가 바뀌거나 판정할 수 없을 때만 비교 검사 단계를 실행하며 기존 필수 job은 계속 보고한다.
+
 ### 표준 테스트 탐색과 위협 모델
 
 저장소 루트에서 `python -I -B tools/ci_tests_supervise.py` 를 실행한다.

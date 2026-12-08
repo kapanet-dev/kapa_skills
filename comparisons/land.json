@@ -37,7 +37,9 @@
         "land.general.sales.required",
         "land.route.consulting",
         "land.route.general",
-        "land.route.purpose-gate"
+        "land.route.purpose-gate",
+        "land.context.market-value",
+        "land.context.general-date"
       ],
       "method_uses": [
         {
@@ -65,6 +67,10 @@
             "land.general.crosscheck"
           ]
         }
+      ],
+      "context_refs": [
+        "land.context.market-value",
+        "land.context.general-date"
       ]
     },
     {
@@ -143,7 +149,9 @@
         "land.acquire.use-state.unpaid-fallback",
         "land.acquire.use-state.unpaid-former",
         "land.route.compensation-project-law-confirmed",
-        "land.route.compensation-project-law-gate"
+        "land.route.compensation-project-law-gate",
+        "land.context.acquisition-basis",
+        "land.context.acquisition-date"
       ],
       "method_uses": [
         {
@@ -173,6 +181,10 @@
             "land.acquire.adjustment.exclude-same-project-case"
           ]
         }
+      ],
+      "context_refs": [
+        "land.context.acquisition-basis",
+        "land.context.acquisition-date"
       ]
     },
     {
@@ -226,6 +238,9 @@
             "land.use.crosscheck"
           ]
         }
+      ],
+      "context_refs": [
+        "land.use.price-date"
       ]
     },
     {
@@ -264,7 +279,10 @@
         "land.general.crosscheck.unreported",
         "land.general.primary-method.gate",
         "land.general.public-price.default",
-        "land.general.sales.required"
+        "land.general.sales.required",
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-input"
       ],
       "method_uses": [
         {
@@ -292,6 +310,11 @@
             "land.general.crosscheck"
           ]
         }
+      ],
+      "context_refs": [
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-input"
       ]
     },
     {
@@ -330,7 +353,10 @@
         "land.general.sales.required",
         "land.route.auction",
         "land.route.compensation-litigation",
-        "land.route.noncomp-litigation"
+        "land.route.noncomp-litigation",
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-input"
       ],
       "method_uses": [
         {
@@ -358,6 +384,11 @@
             "land.general.crosscheck"
           ]
         }
+      ],
+      "context_refs": [
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-input"
       ]
     },
     {
@@ -374,7 +405,11 @@
         "land.tax.gateway",
         "land.tax.method"
       ],
-      "method_uses": []
+      "method_uses": [],
+      "context_refs": [
+        "land.tax.gateway",
+        "land.tax.method"
+      ]
     }
   ],
   "checks": [
@@ -887,5 +922,99 @@
     "land.acquire.adjustment.case-gate": "보정 항목 선택 보류",
     "land.acquire.restriction.gate": "사실 확인 전 적용 보류",
     "land.acquire.index.fact-gate": "지표를 자동 선택하지 않음"
+  },
+  "context_claims": {
+    "land.context.market-value": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "다른 법령의 특례와 평가규칙 제5조제2항 예외 없음",
+      "text": "시장가치를 기준으로 결정",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.market-value"
+      ]
+    },
+    "land.context.general-date": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "다른 특칙이 없고 기준시점을 미리 정하지 않음",
+      "text": "가격조사를 마친 날을 기준시점으로 사용",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.general-date"
+      ]
+    },
+    "land.context.collateral-auction-input": {
+      "kind": "law",
+      "effect": "may",
+      "conditions": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가",
+      "text": "평가규칙 제14조제1–3항을 적용하며 임대료·조성비용 등은 고려할 수 있음 (독립 방법 아님)",
+      "status": "source_checked",
+      "evidence_refs": [
+        "collateral-gate.3"
+      ]
+    },
+    "land.context.acquisition-basis": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "협의 또는 재결로 취득하는 토지",
+      "text": "공시지가 기준으로 법 제70조제1항의 요소를 고려한 적정가격",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.acquisition-basis"
+      ]
+    },
+    "land.context.acquisition-date": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "공익사업으로 취득하는 토지",
+      "text": "가격시점은 협의성립 또는 수용재결 당시; 적용공시지가 선택일과 구별",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.compensation-date"
+      ]
+    }
+  },
+  "context_evidence": {
+    "context.market-value": {
+      "source": "R1",
+      "label": "평가규칙 제5조제1항",
+      "scope": {
+        "heading": "### 제5조(시장가치기준 원칙)",
+        "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」"
+      },
+      "line": 67,
+      "quote": "① 대상물건에 대한 감정평가액은 시장가치를 기준으로 결정한다."
+    },
+    "context.general-date": {
+      "source": "R1",
+      "label": "평가규칙 제9조제2항",
+      "scope": {
+        "heading": "### 제9조(기본적 사항의 확정)",
+        "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」"
+      },
+      "line": 149,
+      "quote": "② 기준시점은 대상물건의 가격조사를 완료한 날짜로 한다. 다만, 기준시점을 미리 정하였을 때에는 그 날짜에 가격조사가 가능한 경우에만 기준시점으로 할 수 있다."
+    },
+    "context.acquisition-basis": {
+      "source": "B2",
+      "label": "법 제70조제1항",
+      "scope": {
+        "heading": "### 제70조(취득하는 토지의 보상)",
+        "instrument": "## 법 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」"
+      },
+      "line": 15,
+      "quote": "① 협의나 재결에 의하여 취득하는 토지에 대하여는 「부동산 가격공시에 관한 법률」 에 따른 공시지가를 기준으로 하여 보상하되, 그 공시기준일부터 가격시점까지의 관계 법령에 따른 그 토지의 이용계획, 해당 공익사업으로 인한 지가의 영향을 받지 아니하는 지역의 대통령령 으로 정하는 지가변동률, 생산자물가상승률( 「한국은행법」 제86조 에 따라 한국은행이 조사ㆍ발표하는 생산자물가지수에 따라 산정된 비율을 말한다)과 그 밖에 그 토지의 위치ㆍ형상ㆍ환경ㆍ이용상황 등을 고려하여 평가한 적정가격으로 보상하여야 한다. <개정 2016. 1. 19.>"
+    },
+    "context.compensation-date": {
+      "source": "B1",
+      "label": "법 제67조제1항",
+      "scope": {
+        "heading": "### 제67조(보상액의 가격시점 등)",
+        "instrument": "## 법 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」"
+      },
+      "line": 119,
+      "quote": "① 보상액의 산정은 협의에 의한 경우에는 협의 성립 당시의 가격을, 재결에 의한 경우에는 수용 또는 사용의 재결 당시의 가격을 기준으로 한다."
+    }
   }
 }

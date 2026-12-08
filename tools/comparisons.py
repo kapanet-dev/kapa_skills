@@ -81,13 +81,68 @@ def registries():
     return reg, edges
 
 
-def evidence_records(d):
+def exact_locator(eid, bound, path, pinned):
+    """Resolve pilot-specific subunits the approved inventory stores by line."""
+    quote, line = bound['quote'], bound['line']
+    source = pinned.splitlines()[line - 1]
+    if eid == 'actual-gate.1':
+        require(re.match(r'^12의2\. ', source) and baseline.norm(source) == baseline.norm(quote),
+                'actual transaction definition is not section 2 item 12-2')
+        return {'kind': 'law', 'version': bound['version'], 'article': 2, 'item': 12, 'item_branch': 2}
+    if eid in {'space-temporary.2', 'space-permanent.2'}:
+        item = 1 if eid == 'space-temporary.2' else 2
+        require(source.startswith(f'{item}. ') and baseline.norm(source) == baseline.norm(quote),
+                f'{eid}: wrong [820-5.2.1] item')
+        return {'kind': 'standard', 'version': bound['version'], 'section': '820-5.2.1', 'item': item}
+    if eid == 'tax-reference.1' and line == 17:
+        parts = baseline.norm(source).split(' 이 경우 ')
+        require(len(parts) == 2 and parts[0].startswith('② ') and '이 경우 ' + parts[1] == baseline.norm(quote),
+                'tax reference is not the latter sentence of section 10 paragraph 2')
+        return {'kind': 'law', 'version': bound['version'], 'article': 10, 'paragraph': 2, 'sentence_part': 'latter_sentence'}
+    if eid in {'building-legal.1', 'building-cap.1', 'illegal-land-change.2'}:
+        article = 6 if eid == 'illegal-land-change.2' else 5
+        locator = {'kind': 'addendum', 'version': bound['version'], 'instrument': '건설교통부령',
+                   'number': 344, 'promulgated': '2002-12-31', 'article': article}
+        marker = '부 칙 <건설교통부령 제344호, 2002. 12. 31.>'
+        require(bound['promulgation'] == marker, f'{eid}: wrong promulgation')
+        pack = baseline.norm(source).split(marker, 1)[1].split('부 칙 <', 1)[0]
+        heads = []
+        for head in re.finditer(r'(?:^| )제(\d+)조 ?\([^)]*\)', pack):
+            if int(head[1]) == len(heads) + 1:
+                heads.append(head)
+        require(len(heads) >= article, f'{eid}: missing addendum article in {path}')
+        end = heads[article].start() if len(heads) > article else len(pack)
+        unit = pack[heads[article - 1].end():end]
+        if article == 5:
+            paragraph = 1 if eid == 'building-legal.1' else 2
+            tokens = '①②③'
+            require(unit.count(tokens[paragraph - 1]) == 1, f'{eid}: missing/ambiguous addendum paragraph')
+            unit = unit.split(tokens[paragraph - 1], 1)[1].split(tokens[paragraph], 1)[0]
+            locator['paragraph'] = paragraph
+        require(baseline.norm(quote) in baseline.norm(unit), f'{eid}: citation outside the named addendum subunit')
+        return locator
+    return None
+
+
+def evidence_records(d, context=()):
     rows = {}
     indexed_versions = {k.split('#')[0] for k in read('docs/law-index.json')['articles']}
     # These independently verified inventory quotes include line+clause scope even
     # for the older multi-sentence/supplementary evidence IDs in the approved file.
     names = {'AA': 'law/009295@289333', 'DA': 'law/009451@291739', 'BA': 'law/009471@261727'}
-    for eid, ev in sorted(d['evidence'].items()):
+    inventory = dict(d['requirement_inventory']['by_evidence'])
+    evidence = dict(d['evidence'])
+    for eid, row in sorted(dict(context).items()):
+        require(eid.startswith('context.') and eid not in evidence, f'duplicate or unregistered context evidence: {eid}')
+        path = d['sources'][row['source']]
+        scope = row['scope']
+        ev = {'source': row['source'], 'kind': 'source', 'locator_label': row['label'], 'inventory_scope': [scope]}
+        span = baseline.heading_span(path, scope['heading'], scope['instrument'])
+        entry = {k: row[k] for k in ('line', 'quote')}
+        baseline.check_inventory_quote(path, ev, entry, (span,))
+        require(baseline.blob(path).splitlines()[entry['line']-1] == entry['quote'], f'{eid}: context is not the exact pinned source line')
+        evidence[eid], inventory[eid] = ev, [entry]
+    for eid, ev in sorted(evidence.items()):
         path = d['sources'][ev['source']]
         check_path(path)
         pinned = baseline.blob(path)
@@ -96,7 +151,7 @@ def evidence_records(d):
                     f'{path}: source changed; re-audit comparison pins (do not silently advance the historical baseline)')
         locator = ev.get('locator')
         sentences = []
-        for entry in d['requirement_inventory']['by_evidence'][eid]:
+        for entry in inventory[eid]:
             bound = {k: entry[k] for k in ('line', 'quote')}
             if 'addendum' in entry:
                 bound.update(kind='addendum', promulgation=entry['addendum'], version=names[ev['source']])
@@ -121,6 +176,9 @@ def evidence_records(d):
                 else:
                     seq = re.search(r'admRulSeq=(\d+)', pinned).group(1)
                     bound.update(kind='standard', version=f'apps@{seq}')
+            subunit = exact_locator(eid, bound, path, pinned)
+            if subunit:
+                bound['locator'] = subunit
             sentences.append(bound)
         rows[eid] = {'id': eid, 'path': path, 'kind': ev['kind'], 'locator_label': ev['locator_label'],
                      'snapshot_commit': d['skills_commit'], 'source_sha256': digest(pinned.encode('utf-8')),
@@ -158,12 +216,20 @@ def validate_model(scope, pilot, d, reg, registry_edges, evidence):
     checks = unique_index(pilot['checks'], 'id')
     owners = {mid: u for u in uses.values() for m in u['method_uses'] for mid in [m['id']]}
     methods = unique_index([m for u in uses.values() for m in u['method_uses']], 'id')
-    claims = d['claims']
+    supplement = pilot['context_claims']
+    require(not (supplement.keys() & d['claims'].keys()) and all(cid.startswith('land.context.') for cid in supplement),
+            'documentation context must not override the approved decision claims')
+    for cid, claim in supplement.items():
+        require(set(claim) == {'kind', 'effect', 'conditions', 'text', 'status', 'evidence_refs'} and
+                claim['kind'] == 'law' and all(isinstance(claim[k], str) and claim[k].strip() for k in ('conditions', 'text')) and
+                claim['evidence_refs'] and set(claim['evidence_refs']) <= evidence.keys(), f'{cid}: invalid context claim')
+        baseline.check_claim_strength(claim, {e for e, row in evidence.items() if row['kind'] == 'source'}, cid)
+    claims = d['claims'] | supplement
     require(set().union(*(set(u['claim_refs']) for u in uses.values())) == claims.keys(), 'page has unreferenced claims')
     for uid, use in uses.items():
         require(uid == 'use/land/' + use['purpose'], f'invalid use ID: {uid}')
         require(use['skill_ids'] and set(use['skill_ids']) <= reg.skills.keys(), f'{uid}: unknown/missing skill')
-        require(use['claim_refs'], f'{uid}: no claims')
+        require(use['claim_refs'] and set(use['context_refs']) <= set(use['claim_refs']), f'{uid}: no claims or invalid context')
         if use['coverage'] != 'direct':
             require(not use['method_uses'] and set(use['claim_refs']) <= {'land.tax.gateway', 'land.tax.method'},
                     f'{uid}: nondirect use exposes methods or governing claims')
@@ -225,7 +291,7 @@ def validate_model(scope, pilot, d, reg, registry_edges, evidence):
 
 
 def compile_data(scope, pilot, d, reg, registry_edges):
-    evidence = evidence_records(d)
+    evidence = evidence_records(d, pilot['context_evidence'])
     arcs = validate_model(scope, pilot, d, reg, registry_edges, evidence)
     origins = defaultdict(set)
     for rid, rule in d['rules'].items():
@@ -237,7 +303,7 @@ def compile_data(scope, pilot, d, reg, registry_edges):
     for key, supplements in [('conditions', conditions), ('text', texts)]:
         require(supplements.keys() == {cid for cid, c in d['claims'].items() if key not in c} and
                 all(isinstance(v, str) and v.strip() for v in supplements.values()), f'missing/extra historical {key}')
-    for cid, record in sorted(d['claims'].items()):
+    for cid, record in sorted((d['claims'] | pilot['context_claims']).items()):
         claim = deepcopy(record)
         claim['claim_id'] = cid
         if 'text' not in claim:
@@ -245,7 +311,7 @@ def compile_data(scope, pilot, d, reg, registry_edges):
         claim['conditions'] = {'summary': (record.get('conditions') or conditions[cid]),
                                'decision_branches': [list(o) for o in sorted(origins[cid])]}
         claims.append(claim)
-    public = {key: val for key, val in pilot.items() if key not in {'condition_labels', 'claim_texts'}}
+    public = {key: val for key, val in pilot.items() if key not in {'condition_labels', 'claim_texts', 'context_claims', 'context_evidence'}}
     return (public | {'page': scope['page'], 'aliases': scope['aliases'], 'claims': claims,
                      'evidence': list(evidence.values()), 'edges': arcs}, reg.skills)
 
@@ -269,6 +335,7 @@ def render(pilot, skills, pin):
              '## 목적별 비교', '',
              '같은 필지라도 의뢰를 바꿔 비교하는 표다. 같은 방법·가격·권리범위라는 뜻이 아니며 이 표가 목적을 변경하지 않는다.', '',
              '| 목적 | 범위·먼저 확인할 사실 | 시작할 스킬 | 주된 방법·대안·검토 자료 |', '|---|---|---|---|']
+    claims = {x['claim_id']: x for x in pilot['claims']}
     roles = {'primary': '주된 경로', 'conditional': '조건부', 'cross_check': '별도 비교', 'adjustment_input': '보정 자료'}
     for use in pilot['uses']:
         p = use['purpose']
@@ -283,6 +350,8 @@ def render(pilot, skills, pin):
         lines.extend(['', f'<a id="purpose-{p}"></a>', '', '### ' + use['label'], '',
                       '**같은 토지의 다른 의뢰:** ' + ', '.join(f'[{labels[u]}](#purpose-{u.split("/")[-1]})' for u in related), '',
                       '**판단·보류·참고 기록:** ' + ', '.join(f'[{c}](#{anchor(c,"claim")})' for c in use['claim_refs'])])
+        for cid in use['context_refs']:
+            lines.append(f'- [{claims[cid]["text"]}](#{anchor(cid, "claim")})')
         for x in pilot['external_checks'].get(p, ()):
             label = f'[{x["label"]}]({x["url"]})' if 'url' in x else x['label']
             lines.append(f'- 저장소 미수록 — 외부 원문/기관 확인: {label}')
