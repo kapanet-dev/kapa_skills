@@ -27,9 +27,9 @@
 
 | 공개 데이터 | 범위·단위 | 제공기관·출처 |
 |---|---|---|
-| [kapa-market-data](https://huggingface.co/datasets/pacappkor/kapa-market-data) | 서울 아파트 개별 실거래 | 국토교통부 / 공공데이터포털 |
-| [kapa-market-stats](https://huggingface.co/datasets/pacappkor/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
-| [rone-stats](https://huggingface.co/datasets/pacappkor/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
+| [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 서울 아파트 개별 실거래 | 국토교통부 / 공공데이터포털 |
+| [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
+| [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
 
 - 2025-10 서울 실거래 자료에서 일부 자치구 누락 사례가 있었다(판본별로 다름). 최신 수록 월은 잠정치다. 월간 요약을 비교할 때도 해당 판본의 수록 범위를 확인한다. **0건은 거래가 없었다는 뜻이 아니다.** 미수집·제외·조회 범위 밖인지 구분하고, 알 수 없으면 미확인으로 남긴다.
 - 주간 아파트 지수는 **토지 지가변동률이 아니다.** 거래·요약·지수를 개별 물건의 시가로 전용하지 않는다.
