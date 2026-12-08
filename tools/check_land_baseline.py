@@ -21,12 +21,10 @@ import sys
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.land_router import (Decisions as RouterDecisions, Invalid, anniversary, date_state,
-                               rule_links, scope_matches, table_data, value_at, MISSING, require, DATE_OUTCOMES)
+                               rule_links, scope_matches, table_data, value_at, MISSING, require, DATE_OUTCOMES, FIXTURE, FIXTURE_SHA256)
 
 CLONE = Path(__file__).resolve().parents[1]
-FIXTURE = CLONE / 'comparisons/fixtures/pilot-land-fixtures.json'
 PILOT = CLONE / 'docs/comparisons/land.md'
-FIXTURE_SHA256 = '903f8cd189f934ac526ec7ffb359b819ef1284925a3cd6157e2b0a70a5456ef0'
 
 PIN = '4d1412d9d9d29d06a034277097264b2c65193de5'
 def unique_keys(pairs):
@@ -140,43 +138,30 @@ def check_evidence(d):
     return precise
 
 
-def github_slug(heading):
-    return re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-')
+CLAIM_LABELS = {'law', 'pilot_policy', 'out_of_scope'}
 
 
-CLAIM_LABELS = {'law':'규정', 'pilot_policy':'파일럿 정책', 'out_of_scope':'미확인'}
-
-
-def check_documents(d, pilot, design):
-    headings = re.findall(r'^#{1,6} (.+)$', pilot, re.M)
-    links = re.findall(r'\]\(skill-links/pilot-land-comparison\.md#([^)]*)\)', design)
-    require(len(links) == 1 and sum(github_slug(h) == links[0] for h in headings) == 1,
-            'design comparison anchor missing/ambiguous')
-    require(links[0].startswith('주장별-근거표'), 'design link does not target claim table')
-    rows = re.findall(r'^\| `(land\.[^`]+)` \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|', pilot, re.M)
+def check_documents(d, pilot, entry):
+    """Bind the rendered claim rows and actual table link to the approved data."""
+    require(entry.count('](#claims)') == 1 and pilot.count('<a id="claims"></a>') == 1,
+            'comparison claim-table link missing/ambiguous')
+    rows = re.findall(r'^\| <a id="[^"]+"></a>`(land\.[^`]+)` \| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|',
+                      pilot, re.M)
     unique([r[0] for r in rows], 'duplicate claim table row')
     require({r[0] for r in rows} == d['claims'].keys(), 'table/claims differ')
-    for cid, effect, wording, references, state in rows:
+    for cid, strength, wording, references, state in rows:
         c = d['claims'][cid]
-        if 'transaction_age' in c:
-            condition = wording.split('→',1)[0].strip()
-            require(condition == c['conditions'], f'{cid}: displayed date condition differs')
-            if c['transaction_age'] == 'over-age':
-                years = d['transaction_age_contract']['years']
-                require(f'도시지역 {years["urban"]}년 초과 또는 그 밖의 지역 {years["nonurban"]}년 초과' in condition,
-                        f'{cid}: displayed regional thresholds differ')
-            else:
-                require(c['transaction_age'] == 'future' and '거래일이 기준시점 후' in condition,
-                        f'{cid}: future class condition differs')
-        kind, display_effect = effect.strip().split(' / ')
-        require((kind, display_effect) == (CLAIM_LABELS[c['kind']], c['effect'] or '—'),
-                f'{cid}: displayed claim strength differs')
-        expected_state = {'law':'원문대조·재심대기', 'pilot_policy':'정책·재심대기', 'out_of_scope':'보류'}[c['kind']]
-        if c.get('transaction_age') == 'future':
-            expected_state = '문맥 참고·재심대기'
-        require(state.strip() == expected_state, f'{cid}: displayed review state differs')
-        r = {f'[{d["evidence"][e]["source"]}] {d["evidence"][e]["locator_label"]}' for e in c['evidence_refs']}
-        require(set(references.strip().split('; ')) == r, f'{cid}: table evidence differs')
+        condition, text = (x.strip() for x in wording.split(' → ', 1))
+        require(condition and text, f'{cid}: missing condition or text')
+        if 'text' in c:
+            require(text == c['text'].replace('|', '&#124;').replace(chr(10), ' '), f'{cid}: displayed wording differs')
+        if 'conditions' in c:
+            require(condition == c['conditions'].replace('|', '&#124;').replace(chr(10), ' '), f'{cid}: condition differs')
+        require(strength.strip() == f'{c["kind"]} / {c["effect"] or "—"}' and state.strip() == c['status'],
+                f'{cid}: displayed effect or status differs')
+        refs = re.findall(r'\[([^\]]+)\]\(#(evidence-[a-z0-9-]+)\)', references)
+        require([eid for eid, _ in refs] == c['evidence_refs'] and
+                all(pilot.count(f'<a id="{anchor}"></a>') == 1 for _, anchor in refs), f'{cid}: evidence link differs')
 
 
 ABSENT = 'not_occurred'
@@ -943,6 +928,7 @@ def check_cases(d, engine):
             facts = g['common_facts'] | c['facts_patch']
             one = engine.evaluate(facts)
             oracle = engine.emitted(gid, facts, one)
+            public = {r['decision_id']: r for r in engine.decide(gid, facts)}
             require(set(ids) == oracle.keys() - OMIT.get((gid,c['id']),set()), f'{name}: missing/extra decision')
             observed = {}
             for x in decisions:
@@ -963,6 +949,7 @@ def check_cases(d, engine):
                     triples.append((cid, b['action'], b['code']))
                 unique(triples, f'{key}: duplicate action')
                 require(oracle_decision(x) == oracle[x['decision_id']], f'{key}: unexpected outcome/claim/action')
+                require(public[x['decision_id']] == (x | {'evidence': sorted(es)}), f'{key}: serialized output differs')
                 observed[engine.roots[gid][x['decision_id']]] = oracle_decision(x)
             # A legacy regression may intentionally omit a decision; do not treat omission as a kill.
             observed.update({rid: None for dec,rid in engine.roots[gid].items() if dec not in oracle})
@@ -2038,7 +2025,7 @@ def mutate(d, design, m):
         target[key] = value
         return design
     if op == 'replace_design_fragment':
-        changed, n = re.subn(r'(skill-links/pilot-land-comparison\.md#)[^)]+', lambda x:x[1]+value, design)
+        changed, n = re.subn(r'(\]\(#)claims(?=\))', lambda x:x[1]+value, design)
         require(n==1 and changed!=design, 'no-op design mutation')
         return changed
     g = next(g for g in d['pairs'] if g['id'] == m['group'])
@@ -2066,14 +2053,18 @@ def mutate(d, design, m):
     return design
 
 
-def main(*, check_page=True):
+def load_fixture():
     raw = FIXTURE.read_bytes()
     require(hashlib.sha256(raw).hexdigest() == FIXTURE_SHA256, 'approved fixture bytes changed')
-    d = json.loads(raw, object_pairs_hook=unique_keys)
+    return json.loads(raw, object_pairs_hook=unique_keys)
+
+
+def main(*, check_page=True):
+    d = load_fixture()
     require(d['schema_version'] == 9, 'unexpected pilot schema')
     require(d['skills_commit'] == PIN, 'unexpected source pin')
     p = PILOT.read_text(encoding='utf-8') if check_page else ''
-    s = '[주장별 근거표](skill-links/pilot-land-comparison.md#주장별-근거표)'
+    s = p
     engine = Decisions(d)
     class_stats, strength_kills = check_claim_strengths(d)
     fixed_cases, deletion_kills = check_fixed_combinations(d)

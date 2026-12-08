@@ -1,0 +1,23 @@
+[
+  "route_candidate:skill/00-kapa-start:skill/00-practice-standards-start",
+  "route_candidate:skill/00-kapa-start:skill/skill-reading-rules",
+  "route_candidate:skill/00-laws-start:skill/00-nlp-start",
+  "route_candidate:skill/00-laws-start:skill/00-rel-start",
+  "route_candidate:skill/00-practice-standards-start:skill/00-laws-start",
+  "route_candidate:skill/00-practice-standards-start:skill/workflow-appraisal",
+  "route_candidate:skill/00-pwa-start:skill/workflow-compensation-chain",
+  "route_candidate:skill/lookup-clause:document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+  "route_candidate:skill/lookup-clause:skill/skill-reading-rules",
+  "route_candidate:skill/workflow-appraisal:document/appraisal-practice-standards/workflows/lookup-clause/terms.md",
+  "route_candidate:skill/workflow-appraisal:document/appraisal-practice-standards/workflows/workflow-appraisal/facets.md",
+  "route_candidate:skill/workflow-compensation-chain:skill/00-lca-start",
+  "route_candidate:skill/workflow-compensation-chain:skill/00-pwa-start",
+  "route_candidate:skill/workflow-compensation-chain:skill/workflow-appraisal",
+  "route_candidate:skill/workflow-report-review:skill/workflow-appraisal",
+  "stale:laws/related-provisions/rel-fishery-mining/SKILL.md:수산업법 시행령:별표 4:별표 10",
+  "stale:laws/related-provisions/rel-fishery-mining/SKILL.md:수산업법 시행령:제69조:제55조",
+  "stale:laws/related-provisions/rel-fishery-mining/SKILL.md:수산업법:제41조:제40조",
+  "stale:laws/related-provisions/rel-fishery-mining/SKILL.md:수산업법:제47조:제48조",
+  "stale:laws/related-provisions/rel-fishery-mining/SKILL.md:수산업법:제8조:제7조",
+  "stale:laws/related-provisions/rel-movables-securities-accounting/SKILL.md:주식회사 등의 외부감사에 관한 법률:제13조:제5조"
+]

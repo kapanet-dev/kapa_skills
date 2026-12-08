@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "asset_id": "land",
+      "aliases": [
+        "토지",
+        "land"
+      ],
+      "in_scope": true,
+      "required_purposes": [
+        "general",
+        "public-acquisition",
+        "public-use",
+        "collateral",
+        "execution-auction",
+        "tax"
+      ],
+      "page": "docs/comparisons/land.md"
+    }
+  ]
+}

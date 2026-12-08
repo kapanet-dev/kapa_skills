@@ -2,6 +2,9 @@
 """Table-driven land pilot decisions for already collected, structured facts."""
 from datetime import date
 from functools import lru_cache
+import hashlib
+import json
+from pathlib import Path
 
 
 class Invalid(ValueError):
@@ -12,6 +15,9 @@ def require(condition, message):
     if not condition:
         raise Invalid(message)
 
+
+FIXTURE = Path(__file__).resolve().parents[1] / 'comparisons/fixtures/pilot-land-fixtures.json'
+FIXTURE_SHA256 = '903f8cd189f934ac526ec7ffb359b819ef1284925a3cd6157e2b0a70a5456ef0'
 
 ABSENT = 'not_occurred'
 MISSING = object()
@@ -293,6 +299,57 @@ class Decisions:
         return [self.decision_record(did, value) for did, value in
                 self.emitted(group, facts, self.evaluate(facts)).items()]
 
+    def route(self, facts, issues=()):
+        """Route one confirmed assignment; allow issue evaluation only after intake.
+
+        `decide` is the lower-level single-issue API used by the pinned fixtures.
+        Only the caller's verified facts are accepted, never free-text inference.
+        """
+        require(isinstance(facts, dict), 'facts must be an object')
+        require(isinstance(issues, (tuple, list)) and all(isinstance(g, str) for g in issues)
+                and len(issues) == len(set(issues)) and set(issues) <= self.roots.keys(), 'invalid issue groups')
+        purpose = facts.get('purpose')
+        if type(facts.get('purpose_count')) is not int or facts['purpose_count'] != 1:
+            return self.decide('report-advice-mixed', {'goal': 'sale-price-reference'})
+        if purpose in ('public-acquisition', 'public-use'):
+            gate = self.decide('compensation-entry-integration', facts)
+            if not gate or gate[0]['result'] != 'select':
+                return gate
+            # The approved acquisition example uses that exact action code. For
+            # use, this entry is routing to the shared chain, not to acquisition.
+            if purpose == 'public-use':
+                gate[0]['required_action'][0]['code'] = 'use_after_compensation_chain'
+            facts = facts | {'entry_gates': {
+                'project_law_verified': True, 'special_rule_reviewed': True,
+                'applicable_versions_reviewed_except_named_transition_under_test': True}}
+        elif purpose == 'collateral':
+            gate = self.decide('collateral-one-unknown', facts)
+            if not any(r['decision_id'] == 'collateral-entry' and r['result'] == 'select' for r in gate):
+                return gate
+        elif purpose == 'tax':
+            return self.decide('tax-one-unknown', facts)
+        elif purpose in ('execution-auction', 'compensation-litigation', 'non-compensation-litigation'):
+            gate = self.decide('court-route', facts)
+            if purpose != 'execution-auction' or not gate or gate[0]['result'] != 'select':
+                return gate
+        else:
+            intake = facts | {'goal': 'sale-price-reference'}
+            if purpose != 'general':
+                intake = {'goal': 'sale-price-reference'}
+            gate = self.decide('report-advice-mixed', intake)
+            if not gate or not any(a['code'] == 'general_land' for a in gate[0]['required_action']):
+                return gate
+        gate_groups = {'report-advice-mixed', 'court-route', 'compensation-entry-integration',
+                       'collateral-one-unknown', 'tax-one-unknown'}
+        results = {r['decision_id']: r for r in gate}
+        for group in issues:
+            require(group not in gate_groups, f'entry group is not an issue: {group}')
+            for result in self.decide(group, facts):
+                key = result['decision_id']
+                require(key not in results or results[key] == result, f'conflicting issue decisions: {key}')
+                results[key] = result
+        return list(results.values())
+
     def decision_record(self, did, value):
         result, claims, actions = value
         if result == 'forbid':
@@ -312,3 +369,15 @@ def table_data(fixture):
     return {k: fixture[k] for k in ('claims', 'rules', 'output_scopes', 'date_profiles',
                                    'transaction_age_contract', 'event_fields')} | {
         'groups': sorted({g for rule in fixture['rules'].values() for g in rule.get('emit', {})})}
+
+
+def load_fixture():
+    """Read the exact approved contract, without trusting working-tree filters."""
+    raw = FIXTURE.read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == FIXTURE_SHA256, 'approved fixture bytes changed')
+    return json.loads(raw)
+
+
+def load_land_router():
+    """Construct a land evaluator from the approved rules, not the case oracle."""
+    return Decisions(table_data(load_fixture()))
