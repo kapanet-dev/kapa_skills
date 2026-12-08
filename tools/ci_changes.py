@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-GROUPS = ('standards', 'laws', 'validation', 'tests')
+GROUPS = ('standards', 'laws', 'validation', 'tests', 'comparisons')
 
 
 def select_checks(paths, force_reason=None):
@@ -20,6 +20,19 @@ def select_checks(paths, force_reason=None):
         flags['validation'] = True
         reasons.add('changed path may be a link target')
         name = path.rsplit('/', 1)[-1]
+        if (path.startswith(('comparisons/', 'docs/comparisons/', 'sources/laws/',
+                             'sources/appraisal-practice-standards/', 'tools/laws/')) or
+                path.endswith(('/source.md', '/SKILL.md', '/relations.json')) or path in {
+                    '.gitattributes', 'mkdocs.yml', 'docs/PRACTITIONER.md', 'docs/graph.json',
+                    'docs/law-index.json', 'docs/comparison-index.json',
+                    'tools/comparisons.py', 'tools/comparisons.schema.json', 'tools/check_land_baseline.py',
+                    'tools/land_router.py', 'tools/test_comparisons.py', 'tools/ci_changes.py',
+                    'tools/ci_base.sh', 'tools/graph.py', 'tools/relations.py',
+                    'tools/relations.schema.json', 'tools/validate.py', 'tools/build_site.py',
+                    'tools/split_standard.py', '.github/workflows/ci.yml',
+                }):
+            flags['comparisons'] = True
+            reasons.add('land comparison sources, registry, links, or tests changed')
         # Shared helpers/configuration can affect both generators.
         known_tools = {
             'tools/split_standard.py', 'tools/graph.py',
@@ -31,7 +44,8 @@ def select_checks(paths, force_reason=None):
                        not (name.startswith('test_') and name.endswith('.py')))
         if (path.startswith('.github/workflows/') or
             'manifest' in name.lower() or shared_tool):
-            return dict.fromkeys(flags, True), {'workflow, manifest, or shared tool changed'}
+            flags.update({group: True for group in GROUPS if group != 'comparisons'})
+            reasons.add('workflow, manifest, or shared tool changed')
         if path.startswith('appraisal-practice-standards/') or path == 'tools/split_standard.py':
             flags['standards'] = flags['validation'] = True
             reasons.add('standard generation inputs')
