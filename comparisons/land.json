@@ -191,8 +191,8 @@
       "id": "use/land/public-use",
       "purpose": "public-use",
       "label": "공익사업 보상 — 사용",
-      "object_scope": "토지 자체 또는 지하·지상공간 사용",
-      "intake": "근거법·특례·판본 확인 후 토지 자체/공간 사용, 기간과 가격시점 사건을 확인한다.",
+      "object_scope": "토지 자체 사용 또는 지하·지상공간 사용",
+      "intake": "근거법·특례·판본 확인 후 사용 범위와 가격시점 사건을 구별한다. 공간 사용의 기간이 불명확하면 식 선택을 보류한다.",
       "coverage": "direct",
       "skill_ids": [
         "skill/workflow-compensation-chain",
@@ -216,6 +216,11 @@
       "method_uses": [
         {
           "id": "method_use/land/public-use/rental",
+          "applies_when": {
+            "scope": [
+              "whole-land"
+            ]
+          },
           "label": "임대사례비교법",
           "role": "primary",
           "claim_refs": [
@@ -224,6 +229,11 @@
         },
         {
           "id": "method_use/land/public-use/cost",
+          "applies_when": {
+            "scope": [
+              "whole-land"
+            ]
+          },
           "label": "적산법",
           "role": "conditional",
           "claim_refs": [
@@ -231,7 +241,44 @@
           ]
         },
         {
+          "id": "method_use/land/public-use/space-temporary",
+          "applies_when": {
+            "scope": [
+              "subsurface-space",
+              "aboveground-space"
+            ],
+            "duration": "temporary"
+          },
+          "label": "제30조 사용료 × 입체이용저해율",
+          "role": "primary",
+          "claim_refs": [
+            "land.use.space.temporary"
+          ]
+        },
+        {
+          "id": "method_use/land/public-use/space-permanent",
+          "applies_when": {
+            "scope": [
+              "subsurface-space",
+              "aboveground-space"
+            ],
+            "duration": "permanent"
+          },
+          "label": "제22조 토지가격 × 입체이용저해율",
+          "role": "primary",
+          "claim_refs": [
+            "land.use.space.permanent"
+          ]
+        },
+        {
           "id": "method_use/land/public-use/crosscheck",
+          "applies_when": {
+            "scope": [
+              "whole-land",
+              "subsurface-space",
+              "aboveground-space"
+            ]
+          },
           "label": "다른 방법의 사용료",
           "role": "cross_check",
           "claim_refs": [
@@ -282,6 +329,7 @@
         "land.general.sales.required",
         "land.context.market-value",
         "land.context.general-date",
+        "land.context.collateral-auction-apply",
         "land.context.collateral-auction-input"
       ],
       "method_uses": [
@@ -314,6 +362,7 @@
       "context_refs": [
         "land.context.market-value",
         "land.context.general-date",
+        "land.context.collateral-auction-apply",
         "land.context.collateral-auction-input"
       ]
     },
@@ -356,6 +405,7 @@
         "land.route.noncomp-litigation",
         "land.context.market-value",
         "land.context.general-date",
+        "land.context.collateral-auction-apply",
         "land.context.collateral-auction-input"
       ],
       "method_uses": [
@@ -388,6 +438,7 @@
       "context_refs": [
         "land.context.market-value",
         "land.context.general-date",
+        "land.context.collateral-auction-apply",
         "land.context.collateral-auction-input"
       ]
     },
@@ -944,15 +995,35 @@
         "context.general-date"
       ]
     },
+    "land.context.collateral-auction-apply": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가",
+      "text": "평가규칙 제14조제1–3항을 적용한다",
+      "status": "source_checked",
+      "evidence_refs": [
+        "collateral-gate.3"
+      ],
+      "requirement_refs": {
+        "collateral-gate.3": [
+          "제1항부터 제3항까지의 규정을 적용"
+        ]
+      }
+    },
     "land.context.collateral-auction-input": {
       "kind": "law",
       "effect": "may",
       "conditions": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가",
-      "text": "평가규칙 제14조제1–3항을 적용하며 임대료·조성비용 등은 고려할 수 있음 (독립 방법 아님)",
+      "text": "토지의 임대료·조성비용 등은 고려할 수 있다 (독립 방법 아님)",
       "status": "source_checked",
       "evidence_refs": [
         "collateral-gate.3"
-      ]
+      ],
+      "requirement_refs": {
+        "collateral-gate.3": [
+          "임대료, 조성비용 등을 고려"
+        ]
+      }
     },
     "land.context.acquisition-basis": {
       "kind": "law",

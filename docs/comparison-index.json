@@ -1536,6 +1536,25 @@
           "text": "가격시점은 협의성립 또는 수용재결 당시; 적용공시지가 선택일과 구별"
         },
         {
+          "claim_id": "land.context.collateral-auction-apply",
+          "conditions": {
+            "decision_branches": [],
+            "summary": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가"
+          },
+          "effect": "must",
+          "evidence_refs": [
+            "collateral-gate.3"
+          ],
+          "kind": "law",
+          "requirement_refs": {
+            "collateral-gate.3": [
+              "제1항부터 제3항까지의 규정을 적용"
+            ]
+          },
+          "status": "source_checked",
+          "text": "평가규칙 제14조제1–3항을 적용한다"
+        },
+        {
           "claim_id": "land.context.collateral-auction-input",
           "conditions": {
             "decision_branches": [],
@@ -1546,8 +1565,13 @@
             "collateral-gate.3"
           ],
           "kind": "law",
+          "requirement_refs": {
+            "collateral-gate.3": [
+              "임대료, 조성비용 등을 고려"
+            ]
+          },
           "status": "source_checked",
-          "text": "평가규칙 제14조제1–3항을 적용하며 임대료·조성비용 등은 고려할 수 있음 (독립 방법 아님)"
+          "text": "토지의 임대료·조성비용 등은 고려할 수 있다 (독립 방법 아님)"
         },
         {
           "claim_id": "land.context.general-date",
@@ -5526,10 +5550,15 @@
           ],
           "coverage": "direct",
           "id": "use/land/public-use",
-          "intake": "근거법·특례·판본 확인 후 토지 자체/공간 사용, 기간과 가격시점 사건을 확인한다.",
+          "intake": "근거법·특례·판본 확인 후 사용 범위와 가격시점 사건을 구별한다. 공간 사용의 기간이 불명확하면 식 선택을 보류한다.",
           "label": "공익사업 보상 — 사용",
           "method_uses": [
             {
+              "applies_when": {
+                "scope": [
+                  "whole-land"
+                ]
+              },
               "claim_refs": [
                 "land.use.rental.primary"
               ],
@@ -5538,6 +5567,11 @@
               "role": "primary"
             },
             {
+              "applies_when": {
+                "scope": [
+                  "whole-land"
+                ]
+              },
               "claim_refs": [
                 "land.use.rental.cost-eligible"
               ],
@@ -5546,6 +5580,43 @@
               "role": "conditional"
             },
             {
+              "applies_when": {
+                "duration": "temporary",
+                "scope": [
+                  "subsurface-space",
+                  "aboveground-space"
+                ]
+              },
+              "claim_refs": [
+                "land.use.space.temporary"
+              ],
+              "id": "method_use/land/public-use/space-temporary",
+              "label": "제30조 사용료 × 입체이용저해율",
+              "role": "primary"
+            },
+            {
+              "applies_when": {
+                "duration": "permanent",
+                "scope": [
+                  "subsurface-space",
+                  "aboveground-space"
+                ]
+              },
+              "claim_refs": [
+                "land.use.space.permanent"
+              ],
+              "id": "method_use/land/public-use/space-permanent",
+              "label": "제22조 토지가격 × 입체이용저해율",
+              "role": "primary"
+            },
+            {
+              "applies_when": {
+                "scope": [
+                  "whole-land",
+                  "subsurface-space",
+                  "aboveground-space"
+                ]
+              },
               "claim_refs": [
                 "land.use.crosscheck"
               ],
@@ -5554,7 +5625,7 @@
               "role": "cross_check"
             }
           ],
-          "object_scope": "토지 자체 또는 지하·지상공간 사용",
+          "object_scope": "토지 자체 사용 또는 지하·지상공간 사용",
           "purpose": "public-use",
           "skill_ids": [
             "skill/workflow-compensation-chain",
@@ -5592,11 +5663,13 @@
             "land.general.sales.required",
             "land.context.market-value",
             "land.context.general-date",
+            "land.context.collateral-auction-apply",
             "land.context.collateral-auction-input"
           ],
           "context_refs": [
             "land.context.market-value",
             "land.context.general-date",
+            "land.context.collateral-auction-apply",
             "land.context.collateral-auction-input"
           ],
           "coverage": "direct",
@@ -5666,11 +5739,13 @@
             "land.route.noncomp-litigation",
             "land.context.market-value",
             "land.context.general-date",
+            "land.context.collateral-auction-apply",
             "land.context.collateral-auction-input"
           ],
           "context_refs": [
             "land.context.market-value",
             "land.context.general-date",
+            "land.context.collateral-auction-apply",
             "land.context.collateral-auction-input"
           ],
           "coverage": "direct",
@@ -5737,7 +5812,7 @@
   "fixture_sha256": "903f8cd189f934ac526ec7ffb359b819ef1284925a3cd6157e2b0a70a5456ef0",
   "law_index_sha256": "5bf49acb049f17c47fba4cbd22c5e791b4377650033e1220423edbe1a490a110",
   "license": "AGPL-3.0-only",
-  "page_sha256": "5566033ceb704ca831308d58a82b0c33ae093ba93add695986f2d92b4d3f8731",
+  "page_sha256": "e50ef81be355539346ae0b95064442987ee5aee040821a399a68312bfa52f17c",
   "relations_sha256": "f4a4b3feb286419a5f89be4470c9e56d918516be028ffb221b26d16f1b9727db",
   "schema_version": 1,
   "source_commit": "4d1412d9d9d29d06a034277097264b2c65193de5"

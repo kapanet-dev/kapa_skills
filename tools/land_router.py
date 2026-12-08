@@ -25,6 +25,11 @@ DATE_STATES = ('before', 'pass', 'absent', 'unknown')
 ORDER_STATES = ('before', 'on', 'after', 'absent', 'unknown')
 OPS = {'and', 'or'}
 NOT = {True: False, False: True, None: None}
+COMPENSATION_GATE_FIELDS = {
+    'entry_gates.project_law_verified',
+    'entry_gates.special_rule_reviewed',
+    'entry_gates.applicable_versions_reviewed_except_named_transition_under_test',
+}
 
 
 def combine(op, values):
@@ -42,9 +47,16 @@ def anniversary(day, years):
         return day.replace(year=day.year-years, day=28)
 
 
-def scope_matches(scope, facts):
+def scope_matches(scope, facts, *, entry_verified=None):
+    def scoped_value(field):
+        # Route uses its own verified gate state. Direct fixture replay reads the
+        # pinned entry_gates slots from its supplied facts instead.
+        if entry_verified is not None and field in COMPENSATION_GATE_FIELDS:
+            return entry_verified
+        return value_at(facts, field)
+
     return all(any(type(v) is type(allowed) and v == allowed for allowed in values)
-               for field, values in scope.items() for v in (value_at(facts, field),))
+               for field, values in scope.items() for v in (scoped_value(field),))
 DATE_PROFILES = {'and', 'either', 'first'}
 DATE_OUTCOMES = {'before_effective_date', 'trigger_met', 'trigger_not_met', 'unknown'}
 
@@ -162,12 +174,12 @@ class Decisions:
             deps |= self.dependencies(source, trail+(rid,))
         return deps
 
-    def rule_value(self, spec, facts, evaluate):
+    def rule_value(self, spec, facts, evaluate, *, entry_verified=None):
         rid = spec['source']
         key = evaluate(rid)[0]
         if 'from_action' not in spec:
             return key
-        chosen = self.output(rid, key, facts, evaluate)
+        chosen = self.output(rid, key, facts, evaluate, entry_verified=entry_verified)
         codes = [code for _, action, code, _ in chosen[2] if action == spec['from_action']] if chosen else []
         require(len(codes) <= 1, f'{rid}: ambiguous upstream action')
         return codes[0] if codes else None
@@ -178,10 +190,10 @@ class Decisions:
             return None if value is None else value == value_at(facts, spec['equals_field'])
         return value in spec['in'] if 'in' in spec else value
 
-    def atom(self, spec, facts, evaluate):
+    def atom(self, spec, facts, evaluate, *, entry_verified=None):
         op = spec['op']
         if op == 'rule':
-            value = self.rule_value(spec, facts, evaluate)
+            value = self.rule_value(spec, facts, evaluate, entry_verified=entry_verified)
             return self.project_rule_value(spec, value, facts)
         value = value_at(facts, spec['field'])
         if op == 'date':
@@ -221,11 +233,12 @@ class Decisions:
             return 'over-age' if transaction < anniversary(price, years) else 'within'
         raise Invalid(f'unknown atom type {op}')
 
-    def evaluate(self, facts):
+    def evaluate(self, facts, *, entry_verified=None):
         @lru_cache(maxsize=None)
         def one(rid):
             rule = self.rules[rid]
-            atoms = {name: self.atom(spec, facts, one) for name, spec in rule['conditions'].items()}
+            atoms = {name: self.atom(spec, facts, one, entry_verified=entry_verified)
+                     for name, spec in rule['conditions'].items()}
             if 'date' in rule:
                 contract = rule['date']
                 x, y = (atoms[k] for k in contract['axes'])
@@ -243,8 +256,9 @@ class Decisions:
     def scope(self, rid, key):
         return self.scopes[self.rules[rid]['output_scope'][key]]
 
-    def output(self, rid, key, facts, one, output_override=None, scope_override=None):
-        if key is None or not scope_matches(self.scope(rid,key) if scope_override is None else scope_override, facts):
+    def output(self, rid, key, facts, one, output_override=None, scope_override=None, *, entry_verified=None):
+        if key is None or not scope_matches(self.scope(rid,key) if scope_override is None else scope_override,
+                                            facts, entry_verified=entry_verified):
             return None
         def resolve(value):
             if isinstance(value, dict):
@@ -254,7 +268,7 @@ class Decisions:
                     return v
                 if value.keys() in ({'rule'}, {'rule','from_action'}):
                     return self.rule_value({'source': value['rule']} | {k:v for k,v in value.items() if k != 'rule'},
-                                           facts, one)
+                                           facts, one, entry_verified=entry_verified)
                 return {k: resolve(v) for k,v in value.items()}
             if isinstance(value, list):
                 return [resolve(v) for v in value]
@@ -273,7 +287,7 @@ class Decisions:
             # legal exclusion. A policy non-adoption/hold is not a legal ground.
             for expr, other in rule['rows']:
                 if (other is None or other == key or rule['outputs'][other][0] != 'forbid'
-                        or not scope_matches(self.scope(rid, other), facts)
+                        or not scope_matches(self.scope(rid, other), facts, entry_verified=entry_verified)
                         or predicate(expr, one(rid)[1]) is not True):
                     continue
                 _, extra_claims, extra_actions = resolve(rule['outputs'][other])
@@ -281,9 +295,9 @@ class Decisions:
                 actions.extend(a for a in extra_actions if a not in actions)
         return result, claims, [tuple(a) for a in actions]
 
-    def emitted(self, group, facts, one):
+    def emitted(self, group, facts, one, *, entry_verified=None):
         return {dec: value for dec, rid in self.roots[group].items()
-                if (value := self.output(rid, one(rid)[0], facts, one)) is not None}
+                if (value := self.output(rid, one(rid)[0], facts, one, entry_verified=entry_verified)) is not None}
 
     def inputs(self, rid):
         out = set()
@@ -296,13 +310,22 @@ class Decisions:
         """Return typed decision records for a named pilot issue, not an appraisal."""
         require(group in self.roots, f'unknown land decision group: {group}')
         require(isinstance(facts, dict), 'facts must be an object')
+        return self._decide(group, facts)
+
+    def _decide(self, group, facts, *, entry_verified=None):
         try:
+            # Keep the ordinary decide path usable by the baseline's evaluator.
+            one = self.evaluate(facts) if entry_verified is None else self.evaluate(facts, entry_verified=entry_verified)
             return [self.decision_record(did, value) for did, value in
-                    self.emitted(group, facts, self.evaluate(facts)).items()]
+                    self.emitted(group, facts, one, entry_verified=entry_verified).items()]
         except (TypeError, OverflowError, ValueError) as exc:
             if isinstance(exc, Invalid):
                 raise
             raise Invalid('invalid structured decision fact') from exc
+
+    def _intake_hold(self, code):
+        claim = 'land.route.purpose-gate'
+        return [self.decision_record('choose-route', ('hold', [claim], [(claim, 'ask', code, {})]))]
 
     def route(self, facts, issues=()):
         """Route one confirmed assignment; allow issue evaluation only after intake.
@@ -315,7 +338,8 @@ class Decisions:
                 and len(issues) == len(set(issues)) and set(issues) <= self.roots.keys(), 'invalid issue groups')
         purpose = facts.get('purpose')
         if type(facts.get('purpose_count')) is not int or facts['purpose_count'] != 1:
-            return self.decide('report-advice-mixed', {'goal': 'sale-price-reference'})
+            return self._intake_hold('single_or_separate_assignments')
+        entry_verified = False
         if purpose in ('public-acquisition', 'public-use'):
             gate = self.decide('compensation-entry-integration', facts)
             if not gate or gate[0]['result'] != 'select':
@@ -324,9 +348,7 @@ class Decisions:
             # For use, check the shared chain without emitting that record.
             if purpose == 'public-use':
                 gate = []
-            facts = facts | {'entry_gates': {
-                'project_law_verified': True, 'special_rule_reviewed': True,
-                'applicable_versions_reviewed_except_named_transition_under_test': True}}
+            entry_verified = True
         elif purpose == 'collateral':
             gate = self.decide('collateral-one-unknown', facts)
             if not any(r['decision_id'] == 'collateral-entry' and r['result'] == 'select' for r in gate):
@@ -337,19 +359,20 @@ class Decisions:
             gate = self.decide('court-route', facts)
             if purpose != 'execution-auction' or not gate or gate[0]['result'] != 'select':
                 return gate
-        else:
-            intake = facts | {'goal': 'sale-price-reference'}
-            if purpose != 'general':
-                intake = {'goal': 'sale-price-reference'}
-            gate = self.decide('report-advice-mixed', intake)
-            if not gate or not any(a['code'] == 'general_land' for a in gate[0]['required_action']):
+        elif purpose == 'general':
+            gate = self.decide('report-advice-mixed', facts)
+            if not gate:
+                return self._intake_hold('goal')
+            if not any(a['code'] == 'general_land' for a in gate[0]['required_action']):
                 return gate
+        else:
+            return self._intake_hold('purpose')
         gate_groups = {'report-advice-mixed', 'court-route', 'compensation-entry-integration',
                        'collateral-one-unknown', 'tax-one-unknown'}
         results = {r['decision_id']: r for r in gate}
         for group in issues:
             require(group not in gate_groups, f'entry group is not an issue: {group}')
-            for result in self.decide(group, facts):
+            for result in self._decide(group, facts, entry_verified=entry_verified):
                 key = result['decision_id']
                 require(key not in results or results[key] == result, f'conflicting issue decisions: {key}')
                 results[key] = result

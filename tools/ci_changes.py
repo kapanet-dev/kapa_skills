@@ -30,6 +30,8 @@ def select_checks(paths, force_reason=None):
                     'tools/ci_base.sh', 'tools/graph.py', 'tools/relations.py',
                     'tools/relations.schema.json', 'tools/validate.py', 'tools/build_site.py',
                     'tools/split_standard.py', '.github/workflows/ci.yml',
+                    'appraisal-practice-standards/workflows/workflow-appraisal/facets.md',
+                    'appraisal-practice-standards/workflows/lookup-clause/terms.md',
                 }):
             flags['comparisons'] = True
             reasons.add('land comparison sources, registry, links, or tests changed')
@@ -72,7 +74,15 @@ def select_checks(paths, force_reason=None):
 
 
 def main():
-    event = os.environ.get('CI_EVENT', '')
+    if os.environ.get('CI_EVENT') == 'pull_request':
+        # A reachable base alone does not identify the tested PR merge tree.
+        entries = pr_diff(os.environ, ROOT)
+        flags, reasons = select_pr_checks(entries)
+        whitespace_base = (os.environ['CI_BASE'] if entries is not None else
+                           subprocess.check_output(['git', 'hash-object', '-t', 'tree', '--stdin'],
+                                                   cwd=ROOT, input=b'').decode('ascii').strip())
+        report(flags, reasons, whitespace_base)
+        return
     resolved = dict(line.split('=', 1) for line in subprocess.check_output(
         ['bash', 'tools/ci_base.sh'], cwd=ROOT, text=True).splitlines())
     base = resolved['base']
@@ -82,7 +92,7 @@ def main():
         try:
             result = subprocess.run(
                 ['git', 'diff', '--no-renames', '--name-only', '-z',
-                 f'{base}{"..." if event == "pull_request" else ".."}HEAD'],
+                 f'{base}..HEAD'],
                 cwd=ROOT, check=True, stdout=subprocess.PIPE)
             paths = result.stdout.decode('utf-8', errors='surrogateescape').split('\0')
             paths = [path for path in paths if path]
@@ -146,12 +156,16 @@ def docs_build(entries):
     return 'full'
 
 
-def pr_impact():
-    entries = pr_diff(os.environ, ROOT)
-    flags, reasons = select_checks(
+def select_pr_checks(entries):
+    return select_checks(
         [] if entries is None else [path for _, path in entries],
         'PR merge tree could not be resolved' if entries is None else None,
     )
+
+
+def pr_impact():
+    entries = pr_diff(os.environ, ROOT)
+    flags, reasons = select_pr_checks(entries)
     report(flags, reasons, '' if entries is None else os.environ['CI_BASE'])
     value = docs_build(entries)
     print(f'PR impact: docs_build={value}')

@@ -244,6 +244,22 @@
             "adjustment_input"
           ]
         },
+        "applies_when": {
+          "type": "object",
+          "properties": {
+            "scope": {
+              "type": "array",
+              "items": {
+                "enum": ["whole-land", "subsurface-space", "aboveground-space"]
+              }
+            },
+            "duration": {
+              "enum": ["temporary", "permanent"]
+            }
+          },
+          "required": ["scope"],
+          "additionalProperties": false
+        },
         "claim_refs": {
           "type": "array",
           "items": {

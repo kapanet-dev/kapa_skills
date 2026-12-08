@@ -1,11 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """Land pilot integration and generated model integrity tests."""
 import hashlib
+import re
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 from copy import deepcopy
+from unittest.mock import patch
 
 if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -35,6 +37,50 @@ class RouterTests(unittest.TestCase):
         result, = self.engine.route(facts | {'project_law_verified': True, 'purpose_count': 2},
                                     ['public-project-price-effects'])
         self.assertEqual((result['result'], result['required_action'][0]['code']), ('hold', 'single_or_separate_assignments'))
+
+    def test_unconfirmed_goal_holds_before_general_method(self):
+        facts = {'purpose': 'general', 'scope': 'land', 'purpose_count': 1,
+                 'deliverable': 'appraisal-report', 'other_main_method_exception': False}
+        for inputs in (facts, facts | {'goal': None}, facts | {'goal': 'unrecognized'}):
+            with self.subTest(inputs=inputs):
+                self.assertEqual(self.engine.decide('report-advice-mixed', inputs), [])
+                result, = self.engine.route(inputs, ['actual-price-date-adoption'])
+                self.assertEqual((result['result'], result['required_action'][0]['code']), ('hold', 'goal'))
+        inputs = facts | {'goal': 'sale-price-reference'}
+        self.assertEqual(self.engine.route(inputs), self.engine.decide('report-advice-mixed', inputs))
+        codes = {a['code'] for r in self.engine.route(inputs, ['actual-price-date-adoption'])
+                 for a in r['required_action']}
+        self.assertTrue({'general_land', 'public_land_price_standard'} <= codes)
+        advice, = self.engine.route(inputs | {'deliverable': 'advice'}, ['actual-price-date-adoption'])
+        self.assertEqual(advice['required_action'][0]['code'], 'consulting_750')
+
+    def test_route_evaluates_only_caller_facts(self):
+        common = {'scope': 'land', 'purpose_count': 1, 'other_main_method_exception': False}
+        general = {'purpose': 'general', 'deliverable': 'appraisal-report'}
+        compensation = {'project_law_verified': True, 'special_rule_reviewed': True,
+                        'applicable_versions_reviewed': True}
+        engine = load_land_router()
+        for inputs in (
+            general, general | {'goal': 'sale-price-reference'}, {'purpose_count': 2}, {},
+            compensation | {'purpose': 'public-acquisition'},
+            compensation | {'purpose': 'public-use', 'scope': 'aboveground-space', 'duration': 'temporary'},
+            compensation | {'purpose': 'public-use', 'scope': 'subsurface-space',
+                            'entry_gates': {'project_law_verified': False}},
+            {'purpose': 'execution-auction'}, {'purpose': 'tax'},
+            {'purpose': 'collateral', 'rights_review': 'known', 'institution_acceptance': 'accepted',
+             'agreement_consistent': True},
+        ):
+            facts = common | inputs
+            original = deepcopy(facts)
+            evaluate = engine.evaluate
+
+            def verify(actual, **kwargs):
+                self.assertEqual(actual, original)
+                return evaluate(actual, **kwargs)
+
+            with self.subTest(inputs=inputs), patch.object(engine, 'evaluate', side_effect=verify):
+                engine.route(facts, ['actual-price-date-adoption', 'space-duration'])
+                self.assertEqual(facts, original)
 
     def test_use_confirmation_does_not_route_to_acquisition(self):
         facts = {'purpose': 'public-use', 'scope': 'subsurface-space', 'purpose_count': 1,
@@ -136,6 +182,73 @@ class CompilerTests(unittest.TestCase):
         pilot = deepcopy(self.pilot)
         pilot['uses'][0]['skill_ids'].append('skill/nonexistent')
         with self.assertRaises(Invalid):
+            self.validate_model(pilot)
+
+    def test_public_use_methods_and_page_match_fixture_scope_outcomes(self):
+        cooked, paths = c.compile_data(self.scope, self.pilot, self.fixture, self.registry, self.edges)
+        page = c.render(cooked, paths, self.fixture['skills_commit']).decode('utf-8')
+        self.assertEqual((c.ROOT / self.scope['page']).read_bytes(), page.encode('utf-8'))
+        index_use, = [u for u in c.read(c.INDEX)['assets'][0]['uses'] if u['purpose'] == 'public-use']
+        source_use, = [u for u in self.pilot['uses'] if u['purpose'] == 'public-use']
+        self.assertEqual(index_use['method_uses'], source_use['method_uses'])
+        engine = load_land_router()
+        verified = {'project_law_verified': True, 'special_rule_reviewed': True,
+                    'applicable_versions_reviewed_except_named_transition_under_test': True}
+        base = {'purpose': 'public-use', 'entry_gates': verified}
+        roles = {'apply_method': 'primary', 'alternative_method_permitted': 'conditional',
+                 'use_formula': 'primary', 'compare_with_other_method': 'cross_check'}
+        rows = [line for line in page.splitlines() if '](#purpose-public-use) |' in line]
+        scopes = {
+            'whole-land': {None: '토지 자체 사용'},
+            'subsurface-space': {'temporary': '지하·지상공간의 한시적 사용',
+                                 'permanent': '지하·지상공간의 사실상 영구 사용'},
+            'aboveground-space': {'temporary': '지하·지상공간의 한시적 사용',
+                                  'permanent': '지하·지상공간의 사실상 영구 사용'},
+        }
+        self.assertEqual(len(rows), 3)
+        for scope, durations in scopes.items():
+            for duration, label in durations.items():
+                with self.subTest(scope=scope, duration=duration):
+                    expected = {}
+                    for rental_cases in (True, False):
+                        facts = base | {'scope': scope, 'duration': duration, 'appropriate_rental_cases': rental_cases,
+                                        'rental_comparison_unsuitable_for_land': False}
+                        for r in engine.decide('space-duration', facts):
+                            for a in r['required_action']:
+                                if a['action'] in roles:
+                                    expected[a['claim_id']] = roles[a['action']]
+                    scoped = [m for m in index_use['method_uses'] if scope in m['applies_when']['scope'] and
+                              m['applies_when'].get('duration', duration) == duration]
+                    self.assertTrue(all(len(m['claim_refs']) == 1 for m in scoped))
+                    self.assertEqual({m['claim_refs'][0]: m['role'] for m in scoped}, expected)
+                    row, = [line for line in rows if f'| {label} ·' in line]
+                    anchors = set(re.findall(r'\]\(#(claim-[a-z-]+)\)', row))
+                    self.assertEqual(anchors, {'claim-' + cid.replace('.', '-') for cid in expected})
+                    for method in scoped:
+                        cid, = method['claim_refs']
+                        if cid.startswith('land.use.space.'):
+                            self.assertEqual(method['label'], self.fixture['claims'][cid]['text'])
+                        self.assertIn('[' + method['label'] + ']', row)
+        for scope in ('subsurface-space', 'aboveground-space'):
+            hold, = [r for r in engine.decide('space-duration', base | {'scope': scope})
+                     if r['decision_id'] == 'space-formula']
+            self.assertEqual((hold['result'], hold['required_action'][0]['code']), ('hold', 'duration'))
+        self.assertIn('공간 사용의 기간이 불명확하면 식 선택을 보류한다.', page)
+
+    def test_context_claim_cannot_override_inventory_modality(self):
+        apply = 'land.context.collateral-auction-apply'
+        consider = 'land.context.collateral-auction-input'
+        claims = self.pilot['context_claims']
+        self.assertEqual(claims[apply]['evidence_refs'], claims[consider]['evidence_refs'])
+        for cid, different in ((apply, 'may'), (consider, 'must')):
+            pilot = deepcopy(self.pilot)
+            pilot['context_claims'][cid]['effect'] = different
+            with self.subTest(claim=cid), self.assertRaisesRegex(Invalid, 'effect does not match requirement modality'):
+                self.validate_model(pilot)
+        pilot = deepcopy(self.pilot)
+        pilot['context_claims'][consider]['requirement_refs']['collateral-gate.3'].extend(
+            claims[apply]['requirement_refs']['collateral-gate.3'])
+        with self.assertRaisesRegex(Invalid, 'effect does not match requirement modality'):
             self.validate_model(pilot)
 
     def test_output_determinism_with_reordered_maps_and_edges(self):

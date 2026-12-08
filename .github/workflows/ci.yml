@@ -68,6 +68,7 @@ jobs:
         env:
           CI_EVENT: ${{ github.event_name }}
           CI_BASE: ${{ github.event.pull_request.base.sha }}
+          CI_PR_HEAD: ${{ github.event.pull_request.head.sha }}
           CI_BEFORE: ${{ github.event.before }}
         run: python -I -B tools/ci_changes.py
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -113,7 +114,8 @@ jobs:
         if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
         run: python -I -B tools/validate.py
       - name: Check land comparison generation and decision baseline
-        if: (steps.changes.outputs.comparisons || needs.changes.outputs.comparisons) != 'false'
+        # The fallback may recover a missing selection, but not replace a conservative result.
+        if: (needs.changes.outputs.comparisons || steps.changes.outputs.comparisons) != 'false'
         run: |
           python -I -B tools/comparisons.py --check
           python -I -B tools/check_land_baseline.py

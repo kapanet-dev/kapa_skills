@@ -11,6 +11,10 @@ from unittest.mock import patch
 from tools import ci_changes
 
 select_checks = ci_changes.select_checks
+RELATION_NAVIGATION_PATHS = (
+    'appraisal-practice-standards/workflows/workflow-appraisal/facets.md',
+    'appraisal-practice-standards/workflows/lookup-clause/terms.md',
+)
 
 
 class ChangeSelectionTests(unittest.TestCase):
@@ -106,7 +110,8 @@ class ChangeSelectionTests(unittest.TestCase):
                 self.assertFalse(flags['comparisons'])
 
     def test_comparison_paths_select_with_pr_merge_and_local_fallback(self):
-        for path in ('comparisons/land.json', 'sources/laws/land-compensation-act/rule.addenda.txt', 'README.md'):
+        for path in ('comparisons/land.json', 'sources/laws/land-compensation-act/rule.addenda.txt',
+                     'README.md', *RELATION_NAVIGATION_PATHS):
             with self.subTest(path=path), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp)
                 (root / 'tools').mkdir()
@@ -139,3 +144,39 @@ class ChangeSelectionTests(unittest.TestCase):
                     self.assertEqual(flags['whitespace_base'], base)
                     self.assertEqual(flags['validation'], 'true')
                     self.assertEqual(flags['comparisons'], 'false' if path == 'README.md' else 'true')
+
+    def test_unverified_pr_head_cannot_downgrade_conservative_selection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'tools').mkdir()
+            # Make the old reachability-only fallback runnable in this repro.
+            (root / 'tools/ci_base.sh').write_bytes(Path(__file__).with_name('ci_base.sh').read_bytes())
+            subprocess.run(['git', 'init', '-q', str(root)], check=True)
+            subprocess.run(['git', '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
+                            'commit', '--allow-empty', '-qm', 'checkout'], cwd=root, check=True)
+            checkout = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+            empty_tree = subprocess.check_output(['git', 'hash-object', '-t', 'tree', '--stdin'],
+                                                 input='', cwd=root, text=True).strip()
+            for args, whitespace in ((['--pr-impact'], ''), ([], empty_tree)):
+                with self.subTest(args=args):
+                    output = root / ('first' if args else 'fallback')
+                    with patch.object(ci_changes, 'ROOT', root), patch.dict(os.environ, {
+                        'CI_EVENT': 'pull_request', 'CI_BASE': checkout, 'CI_PR_HEAD': 'f' * 40,
+                        'GITHUB_OUTPUT': str(output), 'GITHUB_STEP_SUMMARY': str(root / 'summary'),
+                    }):
+                        (ci_changes.pr_impact if args else ci_changes.main)()
+                    flags = dict(line.split('=') for line in output.read_text().splitlines())
+                    flags.pop('docs_build', None)
+                    self.assertEqual(flags, dict.fromkeys(ci_changes.GROUPS, 'true') |
+                                     {'whitespace_base': whitespace})
+
+    def test_workflow_honors_first_stage_comparison_selection(self):
+        workflow = (ci_changes.ROOT / '.github/workflows/ci.yml').read_text(encoding='utf-8')
+        def step(name):
+            return workflow.split(f'- name: {name}\n', 1)[1].split('\n      - ', 1)[0]
+
+        fallback = step('Select checks from changed paths')
+        comparison = step('Check land comparison generation and decision baseline')
+        self.assertIn('CI_PR_HEAD: ${{ github.event.pull_request.head.sha }}', fallback)
+        self.assertIn("if: (needs.changes.outputs.comparisons || steps.changes.outputs.comparisons) != 'false'",
+                      comparison)

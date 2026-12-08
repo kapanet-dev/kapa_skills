@@ -19,6 +19,20 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = 'docs/comparison-index.json'
 REPO = 'https://github.com/kapanet-dev/kapa_skills/blob'
 SYMMETRIC = {'same_asset_other_purpose', 'see_also'}
+# The pinned inventory identifies individual requirements by semantic tags but
+# does not encode their modality. Article 14(4) requires 적용하되 and permits
+# 고려하여 감정평가할 수 있다 in the same sentence.
+CONTEXT_REQUIREMENT_EFFECTS = {
+    'collateral-gate.3': {
+        '제1항부터 제3항까지의 규정을 적용': 'must',
+        '임대료, 조성비용 등을 고려': 'may',
+    },
+}
+PUBLIC_USE_ROWS = (
+    ('토지 자체 사용', {'whole-land'}, None),
+    ('지하·지상공간의 한시적 사용', {'subsurface-space', 'aboveground-space'}, 'temporary'),
+    ('지하·지상공간의 사실상 영구 사용', {'subsurface-space', 'aboveground-space'}, 'permanent'),
+)
 DISCLAIMER = (
     '> **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. '
     '공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.\n>\n'
@@ -198,6 +212,30 @@ def unique_index(records, key):
     return out
 
 
+def validate_context_requirements(claims, inventory):
+    expected = {(eid, tag): effect for eid, entries in CONTEXT_REQUIREMENT_EFFECTS.items()
+                for tag, effect in entries.items()}
+    for eid, entries in CONTEXT_REQUIREMENT_EFFECTS.items():
+        items = [item for row in inventory[eid] for item in row['items']]
+        require(len(items) == len(entries) and {tuple(item['semantic_tags']) for item in items} ==
+                {(tag,) for tag in entries}, f'{eid}: contextual requirement inventory changed')
+    covered = set()
+    for cid, claim in claims.items():
+        refs = claim.get('requirement_refs', {})
+        require(isinstance(refs, dict) and refs.keys() == set(claim['evidence_refs']) & CONTEXT_REQUIREMENT_EFFECTS.keys(),
+                f'{cid}: missing or unexpected inventoried requirement references')
+        for eid, tags in refs.items():
+            require(isinstance(tags, list) and tags and all(isinstance(tag, str) for tag in tags),
+                    f'{cid}: missing or invalid requirement tags')
+            for tag in tags:
+                key = (eid, tag)
+                require(key in expected and expected[key] == claim['effect'],
+                        f'{cid}: claim effect does not match requirement modality: {key}')
+                require(key not in covered, f'{cid}: duplicate contextual requirement: {key}')
+                covered.add(key)
+    require(covered == expected.keys(), 'missing contextual requirements')
+
+
 def validate_model(scope, pilot, d, reg, registry_edges, evidence):
     check_schema(scope, 'scope')
     check_schema(pilot, 'pilot')
@@ -220,10 +258,11 @@ def validate_model(scope, pilot, d, reg, registry_edges, evidence):
     require(not (supplement.keys() & d['claims'].keys()) and all(cid.startswith('land.context.') for cid in supplement),
             'documentation context must not override the approved decision claims')
     for cid, claim in supplement.items():
-        require(set(claim) == {'kind', 'effect', 'conditions', 'text', 'status', 'evidence_refs'} and
+        require(claim.keys() - {'requirement_refs'} == {'kind', 'effect', 'conditions', 'text', 'status', 'evidence_refs'} and
                 claim['kind'] == 'law' and all(isinstance(claim[k], str) and claim[k].strip() for k in ('conditions', 'text')) and
                 claim['evidence_refs'] and set(claim['evidence_refs']) <= evidence.keys(), f'{cid}: invalid context claim')
         baseline.check_claim_strength(claim, {e for e, row in evidence.items() if row['kind'] == 'source'}, cid)
+    validate_context_requirements(supplement, d['requirement_inventory']['by_evidence'])
     claims = d['claims'] | supplement
     require(set().union(*(set(u['claim_refs']) for u in uses.values())) == claims.keys(), 'page has unreferenced claims')
     for uid, use in uses.items():
@@ -236,6 +275,14 @@ def validate_model(scope, pilot, d, reg, registry_edges, evidence):
         for m in use['method_uses']:
             require(m['id'].startswith('method_' + uid + '/') and m['claim_refs'] and
                     set(m['claim_refs']) <= set(use['claim_refs']), f'{m["id"]}: method outside use or missing claims')
+            applies = m.get('applies_when')
+            if use['purpose'] == 'public-use':
+                require(applies and applies['scope'] and len(set(applies['scope'])) == len(applies['scope']),
+                        f'{m["id"]}: public-use method must have unique object scopes')
+                if 'duration' in applies:
+                    require('whole-land' not in applies['scope'], f'{m["id"]}: only space formulas depend on duration')
+            else:
+                require(applies is None, f'{m["id"]}: scoped method not implemented for this purpose')
     require(uses['use/land/tax']['coverage'] == 'gateway_only' and pilot['external_checks'].get('tax'), 'tax must be gateway only')
     for key, check in checks.items():
         require(key.startswith('check/land/') and check['allowed_values'] and
@@ -340,9 +387,14 @@ def render(pilot, skills, pin):
     for use in pilot['uses']:
         p = use['purpose']
         links = ', '.join(f'[{sid.split("/")[1]}]({local(skills[sid])})' for sid in use['skill_ids'])
-        methods = '; '.join(f'[{m["label"]}](#{anchor(m["claim_refs"][0], "claim")}) ({roles[m["role"]]})'
-                            for m in use['method_uses']) or '방법·대안·적용근거 미제공'
-        lines.append(f'| [{use["label"]}](#purpose-{p}) | {cell(use["object_scope"])} · {cell(use["intake"])} | {links} | {methods} |')
+        rows = PUBLIC_USE_ROWS if p == 'public-use' else ((use['object_scope'], None, None),)
+        for label, scopes, duration in rows:
+            methods = '; '.join(f'[{cell(m["label"])}](#{anchor(m["claim_refs"][0], "claim")}) ({roles[m["role"]]})'
+                                for m in use['method_uses'] if scopes is None or (
+                                    scopes <= set(m['applies_when']['scope']) and
+                                    m['applies_when'].get('duration', duration) == duration
+                                )) or '방법·대안·적용근거 미제공'
+            lines.append(f'| [{use["label"]}](#purpose-{p}) | {cell(label)} · {cell(use["intake"])} | {links} | {methods} |')
     labels = {u['id']: u['label'] for u in pilot['uses']}
     for use in pilot['uses']:
         p = use['purpose']
