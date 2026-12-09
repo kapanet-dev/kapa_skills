@@ -4,6 +4,8 @@
 
 **설치 없이 읽기:** [GitHub 저장소](https://github.com/kapanet-dev/kapa_skills) 또는 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 아래 스킬과 원문을 열 수 있다. 두 컬렉션의 전체 지도는 [저장소 입구](../00-kapa-start/SKILL.md)를 참고한다.
 
+[토지 목적별 비교 파일럿](comparisons/land.md)에서 같은 필지의 일반·보상·담보·경매 경로와 근거를 대조할 수 있다.
+
 ## 내 업무에서 첫 원문까지
 
 아래 업무별 출발점은 **일반 관행(검증 필요)**에 따른 예시다. 오른쪽은 먼저 대조할 원문이지, 사건에 적용되는 규정의 전체 목록이 아니다.
@@ -27,9 +29,9 @@
 
 | 공개 데이터 | 범위·단위 | 제공기관·출처 |
 |---|---|---|
-| [kapa-market-data](https://huggingface.co/datasets/pacappkor/kapa-market-data) | 서울 아파트 개별 실거래 | 국토교통부 / 공공데이터포털 |
-| [kapa-market-stats](https://huggingface.co/datasets/pacappkor/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
-| [rone-stats](https://huggingface.co/datasets/pacappkor/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
+| [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 서울 아파트 개별 실거래 | 국토교통부 / 공공데이터포털 |
+| [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
+| [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
 
 - 2025-10 서울 실거래 자료에서 일부 자치구 누락 사례가 있었다(판본별로 다름). 최신 수록 월은 잠정치다. 월간 요약을 비교할 때도 해당 판본의 수록 범위를 확인한다. **0건은 거래가 없었다는 뜻이 아니다.** 미수집·제외·조회 범위 밖인지 구분하고, 알 수 없으면 미확인으로 남긴다.
 - 주간 아파트 지수는 **토지 지가변동률이 아니다.** 거래·요약·지수를 개별 물건의 시가로 전용하지 않는다.

@@ -1,0 +1,1091 @@
+{
+  "asset_id": "land",
+  "uses": [
+    {
+      "id": "use/land/general",
+      "purpose": "general",
+      "label": "일반 시가",
+      "object_scope": "일반 토지의 감정평가서",
+      "intake": "다른 목적 특칙이나 상담만을 위한 의뢰가 아닌지 확인한다.",
+      "coverage": "direct",
+      "skill_ids": [
+        "skill/asset-land",
+        "skill/workflow-appraisal"
+      ],
+      "claim_refs": [
+        "land.general.actual.adequacy-gate",
+        "land.general.actual.date-gate",
+        "land.general.actual.eligible",
+        "land.general.actual.future-date",
+        "land.general.actual.inadequate",
+        "land.general.actual.outside-window",
+        "land.general.actual.report-gate",
+        "land.general.actual.unreported",
+        "land.general.crosscheck",
+        "land.general.crosscheck.allocation-ineligible",
+        "land.general.crosscheck.case-gate",
+        "land.general.crosscheck.future-date",
+        "land.general.crosscheck.normal-ineligible",
+        "land.general.crosscheck.omission-record",
+        "land.general.crosscheck.sales-evidence",
+        "land.general.crosscheck.same-method",
+        "land.general.crosscheck.site-ineligible",
+        "land.general.crosscheck.special-reason-absent",
+        "land.general.crosscheck.unreported",
+        "land.general.primary-method.gate",
+        "land.general.public-price.default",
+        "land.general.sales.required",
+        "land.route.consulting",
+        "land.route.general",
+        "land.route.purpose-gate",
+        "land.context.market-value",
+        "land.context.general-date"
+      ],
+      "method_uses": [
+        {
+          "id": "method_use/land/general/public-price",
+          "label": "공시지가기준법",
+          "role": "primary",
+          "claim_refs": [
+            "land.general.public-price.default"
+          ]
+        },
+        {
+          "id": "method_use/land/general/sales",
+          "label": "거래사례비교법",
+          "role": "conditional",
+          "claim_refs": [
+            "land.general.actual.eligible",
+            "land.general.sales.required"
+          ]
+        },
+        {
+          "id": "method_use/land/general/crosscheck",
+          "label": "다른 방식 시산가액",
+          "role": "cross_check",
+          "claim_refs": [
+            "land.general.crosscheck"
+          ]
+        }
+      ],
+      "context_refs": [
+        "land.context.market-value",
+        "land.context.general-date"
+      ]
+    },
+    {
+      "id": "use/land/public-acquisition",
+      "purpose": "public-acquisition",
+      "label": "공익사업 보상 — 취득",
+      "object_scope": "협의·수용재결 취득 토지; 정착물의 의뢰 포함 여부는 별도 확인",
+      "intake": "근거법·특례·판본, 사업인정 단계와 정착물 및 권리 범위를 확인한다.",
+      "coverage": "direct",
+      "skill_ids": [
+        "skill/workflow-compensation-chain",
+        "skill/overlay-compensation-land-acquisition",
+        "skill/lca-compensation-principles",
+        "skill/lca-land-compensation"
+      ],
+      "claim_refs": [
+        "land.acquire.adjustment.case-gate",
+        "land.acquire.adjustment.exclude-same-project-case",
+        "land.acquire.adjustment.ineligible-case",
+        "land.acquire.adjustment.other-project-case",
+        "land.acquire.alternative.adoption-guidance",
+        "land.acquire.alternative.eligible",
+        "land.acquire.alternative.gate",
+        "land.acquire.alternative.not-eligible",
+        "land.acquire.alternative.record",
+        "land.acquire.building.1989-status-gate",
+        "land.acquire.building.area-cap-2013",
+        "land.acquire.building.area-cap-gate",
+        "land.acquire.building.legal-deeming-1989",
+        "land.acquire.building.no-1989-deeming",
+        "land.acquire.building.non-unpermitted",
+        "land.acquire.building.ordinary-state",
+        "land.acquire.building.permit-gate",
+        "land.acquire.building.use-change-2012",
+        "land.acquire.building.use-change-gate",
+        "land.acquire.building.use-change-version-trigger",
+        "land.acquire.crosscheck",
+        "land.acquire.index.fact-gate",
+        "land.acquire.index.local-fallback",
+        "land.acquire.index.local-zone",
+        "land.acquire.index.nearby",
+        "land.acquire.index.version-gate",
+        "land.acquire.index.version-trigger",
+        "land.acquire.price-date",
+        "land.acquire.publication.act70-post-gate",
+        "land.acquire.publication.act70-post-trigger",
+        "land.acquire.publication.act70-pre-gate",
+        "land.acquire.publication.act70-pre-trigger",
+        "land.acquire.publication.act70-stage",
+        "land.acquire.publication.added-parcel",
+        "land.acquire.publication.decree38-gate",
+        "land.acquire.publication.decree38-trigger",
+        "land.acquire.publication.metrics-gate",
+        "land.acquire.publication.notice-cause-gate",
+        "land.acquire.publication.original-parcel",
+        "land.acquire.publication.override",
+        "land.acquire.publication.post",
+        "land.acquire.publication.pre",
+        "land.acquire.publication.subdivision",
+        "land.acquire.publication.version-gate",
+        "land.acquire.restriction.direct",
+        "land.acquire.restriction.gate",
+        "land.acquire.restriction.ordinary",
+        "land.acquire.restriction.zoning-current",
+        "land.acquire.restriction.zoning-pre-change",
+        "land.acquire.unit.condo-building-method",
+        "land.acquire.unit.condo-object-gate",
+        "land.acquire.unit.joint-and-record",
+        "land.acquire.unit.land-only",
+        "land.acquire.unit.scope-gate",
+        "land.acquire.unit.separate",
+        "land.acquire.use-state.1989",
+        "land.acquire.use-state.1995",
+        "land.acquire.use-state.1995-gate",
+        "land.acquire.use-state.illegal-default",
+        "land.acquire.use-state.unpaid-fallback",
+        "land.acquire.use-state.unpaid-former",
+        "land.route.compensation-project-law-confirmed",
+        "land.route.compensation-project-law-gate",
+        "land.context.acquisition-basis",
+        "land.context.acquisition-date"
+      ],
+      "method_uses": [
+        {
+          "id": "method_use/land/public-acquisition/publication",
+          "label": "보상에 쓸 공시지가 선택",
+          "role": "primary",
+          "claim_refs": [
+            "land.acquire.publication.pre",
+            "land.acquire.publication.post",
+            "land.acquire.publication.override"
+          ]
+        },
+        {
+          "id": "method_use/land/public-acquisition/crosscheck",
+          "label": "다른 방법의 가격과 비교·검토",
+          "role": "cross_check",
+          "claim_refs": [
+            "land.acquire.crosscheck"
+          ]
+        },
+        {
+          "id": "method_use/land/public-acquisition/adjustment",
+          "label": "보정 참작 사례",
+          "role": "adjustment_input",
+          "claim_refs": [
+            "land.acquire.adjustment.other-project-case",
+            "land.acquire.adjustment.exclude-same-project-case"
+          ]
+        }
+      ],
+      "context_refs": [
+        "land.context.acquisition-basis",
+        "land.context.acquisition-date"
+      ]
+    },
+    {
+      "id": "use/land/public-use",
+      "purpose": "public-use",
+      "label": "공익사업 보상 — 사용",
+      "object_scope": "토지 자체 사용 또는 지하·지상공간 사용",
+      "intake": "근거법·특례·판본 확인 후 사용 범위와 가격시점 사건을 구별한다. 공간 사용의 기간이 불명확하면 식 선택을 보류한다.",
+      "coverage": "direct",
+      "skill_ids": [
+        "skill/workflow-compensation-chain",
+        "skill/overlay-compensation-land-use",
+        "skill/lca-compensation-principles",
+        "skill/lca-land-compensation"
+      ],
+      "claim_refs": [
+        "land.route.compensation-project-law-gate",
+        "land.use.crosscheck",
+        "land.use.price-date",
+        "land.use.price-date-gate",
+        "land.use.rental.cost-eligible",
+        "land.use.rental.method-gate",
+        "land.use.rental.primary",
+        "land.use.rental.unpaid-check",
+        "land.use.space.gate",
+        "land.use.space.permanent",
+        "land.use.space.temporary"
+      ],
+      "method_uses": [
+        {
+          "id": "method_use/land/public-use/rental",
+          "applies_when": {
+            "scope": [
+              "whole-land"
+            ]
+          },
+          "label": "임대사례비교법",
+          "role": "primary",
+          "claim_refs": [
+            "land.use.rental.primary"
+          ]
+        },
+        {
+          "id": "method_use/land/public-use/cost",
+          "applies_when": {
+            "scope": [
+              "whole-land"
+            ]
+          },
+          "label": "적산법",
+          "role": "conditional",
+          "claim_refs": [
+            "land.use.rental.cost-eligible"
+          ]
+        },
+        {
+          "id": "method_use/land/public-use/space-temporary",
+          "applies_when": {
+            "scope": [
+              "subsurface-space",
+              "aboveground-space"
+            ],
+            "duration": "temporary"
+          },
+          "label": "제30조 사용료 × 입체이용저해율",
+          "role": "primary",
+          "claim_refs": [
+            "land.use.space.temporary"
+          ]
+        },
+        {
+          "id": "method_use/land/public-use/space-permanent",
+          "applies_when": {
+            "scope": [
+              "subsurface-space",
+              "aboveground-space"
+            ],
+            "duration": "permanent"
+          },
+          "label": "제22조 토지가격 × 입체이용저해율",
+          "role": "primary",
+          "claim_refs": [
+            "land.use.space.permanent"
+          ]
+        },
+        {
+          "id": "method_use/land/public-use/crosscheck",
+          "applies_when": {
+            "scope": [
+              "whole-land",
+              "subsurface-space",
+              "aboveground-space"
+            ]
+          },
+          "label": "다른 방법의 사용료",
+          "role": "cross_check",
+          "claim_refs": [
+            "land.use.crosscheck"
+          ]
+        }
+      ],
+      "context_refs": [
+        "land.use.price-date"
+      ]
+    },
+    {
+      "id": "use/land/collateral",
+      "purpose": "collateral",
+      "label": "담보",
+      "object_scope": "대출의 담보물건인 토지",
+      "intake": "권리·처분 제한, 기관 인수 및 조건, 협약의 정합성을 확인한다.",
+      "coverage": "direct",
+      "skill_ids": [
+        "skill/overlay-collateral",
+        "skill/asset-land"
+      ],
+      "claim_refs": [
+        "land.collateral.agreement.limit",
+        "land.collateral.gate",
+        "land.collateral.gate-cleared",
+        "land.general.actual.adequacy-gate",
+        "land.general.actual.date-gate",
+        "land.general.actual.eligible",
+        "land.general.actual.future-date",
+        "land.general.actual.inadequate",
+        "land.general.actual.outside-window",
+        "land.general.actual.report-gate",
+        "land.general.actual.unreported",
+        "land.general.crosscheck",
+        "land.general.crosscheck.allocation-ineligible",
+        "land.general.crosscheck.case-gate",
+        "land.general.crosscheck.future-date",
+        "land.general.crosscheck.normal-ineligible",
+        "land.general.crosscheck.omission-record",
+        "land.general.crosscheck.sales-evidence",
+        "land.general.crosscheck.same-method",
+        "land.general.crosscheck.site-ineligible",
+        "land.general.crosscheck.special-reason-absent",
+        "land.general.crosscheck.unreported",
+        "land.general.primary-method.gate",
+        "land.general.public-price.default",
+        "land.general.sales.required",
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-apply",
+        "land.context.collateral-auction-input"
+      ],
+      "method_uses": [
+        {
+          "id": "method_use/land/collateral/public-price",
+          "label": "공시지가기준법",
+          "role": "primary",
+          "claim_refs": [
+            "land.general.public-price.default"
+          ]
+        },
+        {
+          "id": "method_use/land/collateral/sales",
+          "label": "거래사례비교법",
+          "role": "conditional",
+          "claim_refs": [
+            "land.general.actual.eligible",
+            "land.general.sales.required"
+          ]
+        },
+        {
+          "id": "method_use/land/collateral/crosscheck",
+          "label": "다른 방식 시산가액",
+          "role": "cross_check",
+          "claim_refs": [
+            "land.general.crosscheck"
+          ]
+        }
+      ],
+      "context_refs": [
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-apply",
+        "land.context.collateral-auction-input"
+      ]
+    },
+    {
+      "id": "use/land/execution-auction",
+      "purpose": "execution-auction",
+      "label": "경매",
+      "object_scope": "집행법원 의뢰의 토지",
+      "intake": "집행경매·보상 관련 소송·보상 외 소송을 구별한다.",
+      "coverage": "direct",
+      "skill_ids": [
+        "skill/overlay-auction",
+        "skill/asset-land"
+      ],
+      "claim_refs": [
+        "land.general.actual.adequacy-gate",
+        "land.general.actual.date-gate",
+        "land.general.actual.eligible",
+        "land.general.actual.future-date",
+        "land.general.actual.inadequate",
+        "land.general.actual.outside-window",
+        "land.general.actual.report-gate",
+        "land.general.actual.unreported",
+        "land.general.crosscheck",
+        "land.general.crosscheck.allocation-ineligible",
+        "land.general.crosscheck.case-gate",
+        "land.general.crosscheck.future-date",
+        "land.general.crosscheck.normal-ineligible",
+        "land.general.crosscheck.omission-record",
+        "land.general.crosscheck.sales-evidence",
+        "land.general.crosscheck.same-method",
+        "land.general.crosscheck.site-ineligible",
+        "land.general.crosscheck.special-reason-absent",
+        "land.general.crosscheck.unreported",
+        "land.general.primary-method.gate",
+        "land.general.public-price.default",
+        "land.general.sales.required",
+        "land.route.auction",
+        "land.route.compensation-litigation",
+        "land.route.noncomp-litigation",
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-apply",
+        "land.context.collateral-auction-input"
+      ],
+      "method_uses": [
+        {
+          "id": "method_use/land/execution-auction/public-price",
+          "label": "공시지가기준법",
+          "role": "primary",
+          "claim_refs": [
+            "land.general.public-price.default"
+          ]
+        },
+        {
+          "id": "method_use/land/execution-auction/sales",
+          "label": "거래사례비교법",
+          "role": "conditional",
+          "claim_refs": [
+            "land.general.actual.eligible",
+            "land.general.sales.required"
+          ]
+        },
+        {
+          "id": "method_use/land/execution-auction/crosscheck",
+          "label": "다른 방식 시산가액",
+          "role": "cross_check",
+          "claim_refs": [
+            "land.general.crosscheck"
+          ]
+        }
+      ],
+      "context_refs": [
+        "land.context.market-value",
+        "land.context.general-date",
+        "land.context.collateral-auction-apply",
+        "land.context.collateral-auction-input"
+      ]
+    },
+    {
+      "id": "use/land/tax",
+      "purpose": "tax",
+      "label": "과세 — 확인 경로만",
+      "object_scope": "세무 의뢰에서의 토지 공시 자료",
+      "intake": "세목·적용일·산출물을 확인한다. 해당 세법의 방법·인정요건은 원문 확인 전까지 보류한다.",
+      "coverage": "gateway_only",
+      "skill_ids": [
+        "skill/pda-individual-land-price"
+      ],
+      "claim_refs": [
+        "land.tax.gateway",
+        "land.tax.method"
+      ],
+      "method_uses": [],
+      "context_refs": [
+        "land.tax.gateway",
+        "land.tax.method"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "check/land/purpose",
+      "question": "하나의 목적 또는 목적별로 분리된 의뢰인가?",
+      "fact_key": "purpose_count",
+      "allowed_values": [
+        1
+      ],
+      "unknown_action": "hold",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ]
+    },
+    {
+      "id": "check/land/project-law",
+      "question": "공익사업의 근거법을 확인했는가?",
+      "fact_key": "project_law_verified",
+      "allowed_values": [
+        true
+      ],
+      "unknown_action": "hold",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ]
+    },
+    {
+      "id": "check/land/project-special-rule",
+      "question": "근거법 특례 및 확인된 판본을 대조했는가?",
+      "fact_key": "special_rule_reviewed",
+      "allowed_values": [
+        true
+      ],
+      "unknown_action": "hold",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ]
+    },
+    {
+      "id": "check/land/project-version",
+      "question": "현재 의뢰에 적용할 법령 판본·부칙을 대조했는가?",
+      "fact_key": "applicable_versions_reviewed",
+      "allowed_values": [
+        true
+      ],
+      "unknown_action": "hold",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ]
+    },
+    {
+      "id": "check/land/collateral-rights",
+      "question": "권리와 처분 제한을 대조했는가?",
+      "fact_key": "rights_review",
+      "allowed_values": [
+        "known"
+      ],
+      "unknown_action": "hold",
+      "claim_refs": [
+        "land.collateral.gate"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/general",
+      "to": "use/land/public-acquisition",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/general",
+      "to": "use/land/public-use",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/collateral",
+      "to": "use/land/general",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/execution-auction",
+      "to": "use/land/general",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/general",
+      "to": "use/land/tax",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/public-acquisition",
+      "to": "use/land/public-use",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/collateral",
+      "to": "use/land/public-acquisition",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/execution-auction",
+      "to": "use/land/public-acquisition",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/public-acquisition",
+      "to": "use/land/tax",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/collateral",
+      "to": "use/land/public-use",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/execution-auction",
+      "to": "use/land/public-use",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/public-use",
+      "to": "use/land/tax",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/collateral",
+      "to": "use/land/execution-auction",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/collateral",
+      "to": "use/land/tax",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "same_asset_other_purpose",
+      "from": "use/land/execution-auction",
+      "to": "use/land/tax",
+      "claim_refs": [],
+      "status": "candidate"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/general/public-price",
+      "to": "law/006140@254883#a14",
+      "claim_refs": [
+        "land.general.public-price.default"
+      ],
+      "status": "source_checked",
+      "role": "primary"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/general/sales",
+      "to": "law/006140@254883#a14",
+      "claim_refs": [
+        "land.general.sales.required"
+      ],
+      "status": "source_checked",
+      "role": "exception"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/general/crosscheck",
+      "to": "law/006140@254883#a12",
+      "claim_refs": [
+        "land.general.crosscheck"
+      ],
+      "status": "source_checked",
+      "role": "cross_check"
+    },
+    {
+      "type": "alternative_method",
+      "from": "method_use/land/general/public-price",
+      "to": "method_use/land/general/sales",
+      "claim_refs": [
+        "land.general.actual.eligible"
+      ],
+      "status": "source_checked"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/collateral/public-price",
+      "to": "law/006140@254883#a14",
+      "claim_refs": [
+        "land.general.public-price.default"
+      ],
+      "status": "source_checked",
+      "role": "primary"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/collateral/sales",
+      "to": "law/006140@254883#a14",
+      "claim_refs": [
+        "land.general.sales.required"
+      ],
+      "status": "source_checked",
+      "role": "exception"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/collateral/crosscheck",
+      "to": "law/006140@254883#a12",
+      "claim_refs": [
+        "land.general.crosscheck"
+      ],
+      "status": "source_checked",
+      "role": "cross_check"
+    },
+    {
+      "type": "alternative_method",
+      "from": "method_use/land/collateral/public-price",
+      "to": "method_use/land/collateral/sales",
+      "claim_refs": [
+        "land.general.actual.eligible"
+      ],
+      "status": "source_checked"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/execution-auction/public-price",
+      "to": "law/006140@254883#a14",
+      "claim_refs": [
+        "land.general.public-price.default"
+      ],
+      "status": "source_checked",
+      "role": "primary"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/execution-auction/sales",
+      "to": "law/006140@254883#a14",
+      "claim_refs": [
+        "land.general.sales.required"
+      ],
+      "status": "source_checked",
+      "role": "exception"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/execution-auction/crosscheck",
+      "to": "law/006140@254883#a12",
+      "claim_refs": [
+        "land.general.crosscheck"
+      ],
+      "status": "source_checked",
+      "role": "cross_check"
+    },
+    {
+      "type": "alternative_method",
+      "from": "method_use/land/execution-auction/public-price",
+      "to": "method_use/land/execution-auction/sales",
+      "claim_refs": [
+        "land.general.actual.eligible"
+      ],
+      "status": "source_checked"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/public-acquisition/crosscheck",
+      "to": "law/009471@261727#a18",
+      "claim_refs": [
+        "land.acquire.crosscheck"
+      ],
+      "status": "source_checked",
+      "role": "cross_check"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/public-use/crosscheck",
+      "to": "law/009471@261727#a18",
+      "claim_refs": [
+        "land.use.crosscheck"
+      ],
+      "status": "source_checked",
+      "role": "cross_check"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/public-use/rental",
+      "to": "law/009471@261727#a30",
+      "claim_refs": [
+        "land.use.rental.primary"
+      ],
+      "status": "source_checked",
+      "role": "primary"
+    },
+    {
+      "type": "governed_by",
+      "from": "method_use/land/public-use/cost",
+      "to": "law/009471@261727#a30",
+      "claim_refs": [
+        "land.use.rental.cost-eligible"
+      ],
+      "status": "source_checked",
+      "role": "exception"
+    },
+    {
+      "type": "alternative_method",
+      "from": "method_use/land/public-use/rental",
+      "to": "method_use/land/public-use/cost",
+      "claim_refs": [
+        "land.use.rental.cost-eligible"
+      ],
+      "status": "source_checked"
+    },
+    {
+      "type": "reference",
+      "from": "use/land/tax",
+      "to": "law/001827@219361#a10",
+      "claim_refs": [
+        "land.tax.gateway"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/general",
+      "to": "check/land/purpose",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/public-acquisition",
+      "to": "check/land/purpose",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/public-use",
+      "to": "check/land/purpose",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/collateral",
+      "to": "check/land/purpose",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/execution-auction",
+      "to": "check/land/purpose",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/tax",
+      "to": "check/land/purpose",
+      "claim_refs": [
+        "land.route.purpose-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/public-acquisition",
+      "to": "check/land/project-version",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/public-use",
+      "to": "check/land/project-version",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "check/land/project-version",
+      "to": "check/land/project-special-rule",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "check/land/project-special-rule",
+      "to": "check/land/project-law",
+      "claim_refs": [
+        "land.route.compensation-project-law-gate"
+      ],
+      "status": "candidate"
+    },
+    {
+      "type": "prerequisite",
+      "from": "use/land/collateral",
+      "to": "check/land/collateral-rights",
+      "claim_refs": [
+        "land.collateral.gate"
+      ],
+      "status": "candidate"
+    }
+  ],
+  "relation_refs": [
+    {
+      "type": "overrides",
+      "from": "law/009295@289333#a70-p5",
+      "to": "law/009295@289333#a70-p3"
+    },
+    {
+      "type": "overrides",
+      "from": "law/009295@289333#a70-p5",
+      "to": "law/009295@289333#a70-p4"
+    }
+  ],
+  "fixture": "comparisons/fixtures/pilot-land-fixtures.json",
+  "review": {
+    "baseline": "r12-approved",
+    "legal_verified": false
+  },
+  "entrypoints": [
+    "appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md",
+    "docs/PRACTITIONER.md"
+  ],
+  "external_checks": {
+    "collateral": [
+      {
+        "label": "인수기준·협약: 의뢰 기관에 확인"
+      }
+    ],
+    "execution-auction": [
+      {
+        "label": "민사집행법 제97조",
+        "url": "https://www.law.go.kr/법령/민사집행법/제97조"
+      },
+      {
+        "label": "민사집행규칙 제51조",
+        "url": "https://www.law.go.kr/법령/민사집행규칙/제51조"
+      }
+    ],
+    "tax": [
+      {
+        "label": "지방세법",
+        "url": "https://www.law.go.kr/법령/지방세법"
+      },
+      {
+        "label": "상속세 및 증여세법",
+        "url": "https://www.law.go.kr/법령/상속세및증여세법"
+      }
+    ]
+  },
+  "condition_labels": {
+    "land.general.actual.unreported": "신고된 실제 거래가격이 아님",
+    "land.general.actual.report-gate": "거래신고 미확인",
+    "land.general.actual.date-gate": "거래일·기준시점 또는 지역 미확인",
+    "land.use.rental.method-gate": "적정 임대사례 또는 토지 특성상 적합성 불명",
+    "land.acquire.alternative.gate": "규칙 방법의 현저한 부적정 요인 미확인",
+    "land.acquire.adjustment.case-gate": "동일 사업 여부 또는 타 사업 사례 요건 미확인",
+    "land.acquire.index.fact-gate": "제37조 적용례 통과, 지표 발표 또는 제2항 대체조건 미확인"
+  },
+  "claim_texts": {
+    "land.general.actual.unreported": "적정 실거래 기준으로 채택하지 않음",
+    "land.general.actual.report-gate": "실거래 기준 판단 보류",
+    "land.general.actual.date-gate": "실거래 기준 판단 보류",
+    "land.use.rental.method-gate": "방법 단정 보류",
+    "land.acquire.publication.notice-cause-gate": "사실 확인 전 적용 보류",
+    "land.acquire.alternative.gate": "대체 허용을 보류",
+    "land.acquire.adjustment.case-gate": "보정 항목 선택 보류",
+    "land.acquire.restriction.gate": "사실 확인 전 적용 보류",
+    "land.acquire.index.fact-gate": "지표를 자동 선택하지 않음"
+  },
+  "context_claims": {
+    "land.context.market-value": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "다른 법령의 특례와 평가규칙 제5조제2항 예외 없음",
+      "text": "시장가치를 기준으로 결정",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.market-value"
+      ]
+    },
+    "land.context.general-date": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "다른 특칙이 없고 기준시점을 미리 정하지 않음",
+      "text": "가격조사를 마친 날을 기준시점으로 사용",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.general-date"
+      ]
+    },
+    "land.context.collateral-auction-apply": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가",
+      "text": "평가규칙 제14조제1–3항을 적용한다",
+      "status": "source_checked",
+      "evidence_refs": [
+        "collateral-gate.3"
+      ],
+      "requirement_refs": {
+        "collateral-gate.3": [
+          "제1항부터 제3항까지의 규정을 적용"
+        ]
+      }
+    },
+    "land.context.collateral-auction-input": {
+      "kind": "law",
+      "effect": "may",
+      "conditions": "감정평가법 제3조제2항에 따른 담보 또는 경매 토지 평가",
+      "text": "토지의 임대료·조성비용 등은 고려할 수 있다 (독립 방법 아님)",
+      "status": "source_checked",
+      "evidence_refs": [
+        "collateral-gate.3"
+      ],
+      "requirement_refs": {
+        "collateral-gate.3": [
+          "임대료, 조성비용 등을 고려"
+        ]
+      }
+    },
+    "land.context.acquisition-basis": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "협의 또는 재결로 취득하는 토지",
+      "text": "공시지가 기준으로 법 제70조제1항의 요소를 고려한 적정가격",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.acquisition-basis"
+      ]
+    },
+    "land.context.acquisition-date": {
+      "kind": "law",
+      "effect": "must",
+      "conditions": "공익사업으로 취득하는 토지",
+      "text": "가격시점은 협의성립 또는 수용재결 당시; 적용공시지가 선택일과 구별",
+      "status": "source_checked",
+      "evidence_refs": [
+        "context.compensation-date"
+      ]
+    }
+  },
+  "context_evidence": {
+    "context.market-value": {
+      "source": "R1",
+      "label": "평가규칙 제5조제1항",
+      "scope": {
+        "heading": "### 제5조(시장가치기준 원칙)",
+        "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」"
+      },
+      "line": 67,
+      "quote": "① 대상물건에 대한 감정평가액은 시장가치를 기준으로 결정한다."
+    },
+    "context.general-date": {
+      "source": "R1",
+      "label": "평가규칙 제9조제2항",
+      "scope": {
+        "heading": "### 제9조(기본적 사항의 확정)",
+        "instrument": "## 평가규칙 — 「감정평가에 관한 규칙」"
+      },
+      "line": 149,
+      "quote": "② 기준시점은 대상물건의 가격조사를 완료한 날짜로 한다. 다만, 기준시점을 미리 정하였을 때에는 그 날짜에 가격조사가 가능한 경우에만 기준시점으로 할 수 있다."
+    },
+    "context.acquisition-basis": {
+      "source": "B2",
+      "label": "법 제70조제1항",
+      "scope": {
+        "heading": "### 제70조(취득하는 토지의 보상)",
+        "instrument": "## 법 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」"
+      },
+      "line": 15,
+      "quote": "① 협의나 재결에 의하여 취득하는 토지에 대하여는 「부동산 가격공시에 관한 법률」 에 따른 공시지가를 기준으로 하여 보상하되, 그 공시기준일부터 가격시점까지의 관계 법령에 따른 그 토지의 이용계획, 해당 공익사업으로 인한 지가의 영향을 받지 아니하는 지역의 대통령령 으로 정하는 지가변동률, 생산자물가상승률( 「한국은행법」 제86조 에 따라 한국은행이 조사ㆍ발표하는 생산자물가지수에 따라 산정된 비율을 말한다)과 그 밖에 그 토지의 위치ㆍ형상ㆍ환경ㆍ이용상황 등을 고려하여 평가한 적정가격으로 보상하여야 한다. <개정 2016. 1. 19.>"
+    },
+    "context.compensation-date": {
+      "source": "B1",
+      "label": "법 제67조제1항",
+      "scope": {
+        "heading": "### 제67조(보상액의 가격시점 등)",
+        "instrument": "## 법 — 「공익사업을 위한 토지 등의 취득 및 보상에 관한 법률」"
+      },
+      "line": 119,
+      "quote": "① 보상액의 산정은 협의에 의한 경우에는 협의 성립 당시의 가격을, 재결에 의한 경우에는 수용 또는 사용의 재결 당시의 가격을 기준으로 한다."
+    }
+  }
+}

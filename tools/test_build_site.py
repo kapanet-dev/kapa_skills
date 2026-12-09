@@ -208,7 +208,8 @@ class SiteTests(unittest.TestCase):
 
     def test_top_nav_has_practitioner_guide(self):
         config = yaml.safe_load((site.ROOT / 'mkdocs.yml').read_text(encoding='utf-8'))
-        self.assertIn({'실무자 안내': 'docs/PRACTITIONER.md'}, config['nav'])
+        self.assertIn({'실무자 안내': [{'시작 안내': 'docs/PRACTITIONER.md'},
+                                      {'토지 목적별 비교': 'docs/comparisons/land.md'}]}, config['nav'])
 
     def test_staging_strict_and_related(self):
         with tempfile.TemporaryDirectory() as tmp:

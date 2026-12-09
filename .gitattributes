@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.gif binary
+
+# Preserve the independently approved fixture bytes, including CRLF.
+comparisons/fixtures/pilot-land-fixtures.json -text whitespace=cr-at-eol

@@ -1,5 +1,9 @@
 # kapa_skills
 
+> **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
+>
+> *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
+
 [스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md)
 
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
@@ -251,7 +255,7 @@ python -I tools/validate.py                # 검증 (오류 0 이어야 함)
 
 ## 공개 정책과 이용 시 주의사항
 
-2026-11-11 정책에 따라 GitHub 저장소는 공개할 수 있다. HF 시장 데이터셋 `pacappkor/kapa-market-data`는 공개이며, HF staging 데이터셋은 비공개로 유지한다. 인증정보는 어떤 저장소에도 두지 않는다. 외부 자료의 라이선스와 재배포 제한은 계속 지킨다.
+2026-11-11 정책에 따라 GitHub 저장소는 공개할 수 있다. HF 시장 데이터셋 `kapanet-dev/kapa-market-data`는 공개이며, HF staging 데이터셋은 비공개로 유지한다. 인증정보는 어떤 저장소에도 두지 않는다. 외부 자료의 라이선스와 재배포 제한은 계속 지킨다.
 
 공개는 법적 정확성·최신성 또는 공식답안 지위를 보증하지 않는다. 적용 시점의 원문과 관계법규를 직접 확인한다. 보안 취약점은 [보안 정책](SECURITY.md)에 따라 비공개로 신고한다.
 
@@ -267,9 +271,23 @@ GitHub의 **Code → Codespaces**에서 작업 공간을 만들면 문서 빌드
 
 - [GitHub Actions CI](.github/workflows/ci.yml)는 모든 PR, `main` 푸시, 수동 실행에서 Python 3.12로 오프라인 검증을 수행한다.
 - 한 작업에서 PR 변경 경로에 따라 실무기준·법령·구조 검증·도구 테스트를 선택한다. `LICENSE` 같은 비 Markdown 링크 대상까지 모든 경로 변경은 구조·링크 검증, `tools/` 변경은 전체 단위 테스트 대상이며, 생성기 사이에 공유하는 원문·색인 입력은 관련 검사를 함께 실행한다. 법령 색인 생성기가 있으면 `build_index.py --check`도 실행한다.
-- PR 은 존재하는 기준 SHA, 일반 푸시는 조상인 `before` 를 사용한다. 강제 푸시는 공통 조상을 사용하되 전체 검사한다. 수동 실행·기준 누락·공통 조상 없음·변경 조회 실패도 전체 검사한다. 공백 검사는 같은 기준을 사용하며 기준이 없으면 빈 트리, 수동 실행에 부모가 있으면 `HEAD^`, 부모 없는 HEAD 는 항상 빈 트리와 비교한다. 선택 결과와 이유는 실행 요약에 남긴다.
+- PR은 이벤트의 기준 SHA와 헤드 SHA가 체크아웃된 병합 커밋의 두 부모와 정확히 일치할 때만 변경 경로를 사용한다. 일치하지 않으면 전체 검사하고 공백은 빈 트리와 비교한다. 일반 푸시는 조상인 `before`를 사용한다. 강제 푸시는 공통 조상을 사용하되 전체 검사한다. 수동 실행·기준 누락·공통 조상 없음·변경 조회 실패도 전체 검사한다. 공백 검사는 같은 기준을 사용하며 기준이 없으면 빈 트리, 수동 실행에 부모가 있으면 `HEAD^`, 부모 없는 HEAD 는 항상 빈 트리와 비교한다. 선택 결과와 이유는 실행 요약에 남긴다.
 - 공백 검사는 일반 변경 비교와 빈 트리 비교 모두에서 기계 생성 원문인 `**/source.md`와 `sources/laws/*/annex/*.txt`를 제외한다. 원문 공백은 보존하고 생성물은 생성기 `--check` 단계로 검증한다. 사람이 작성하는 파일(`annex-md/*.md`, `SKILL.md` 포함)은 두 비교 모두 공백 검사 대상이다.
 - 현행 고시·법령 조회는 네트워크와 인증이 필요하므로 CI에서 실행하지 않는다. 비밀정보와 정기 실행 없이, 개정 확인은 사용자 요청에 따라 갱신 절차에서 수행한다.
+
+### 토지 비교 파일럿
+
+[토지 목적별 비교](docs/comparisons/land.md)는 같은 토지에 대한 여러 의뢰를 구별한다.
+결정표·검증 fixture의 r12 승인본은 Git에 바이트 그대로 저장된다. 원문은 승인본에 기록된 Git 커밋을 읽으므로, 확인 또는 재생성은 그 커밋이 있는 전체 체크아웃에서 한다.
+
+```sh
+python -I -B tools/comparisons.py --check
+python -I -B tools/check_land_baseline.py
+python -I -B tools/comparison_tests.py
+```
+
+비교 문서와 인덱스는 `python -I -B tools/comparisons.py`로 함께 재생성한다. 합성 사례 기대값을 결정 결과에서 다시 만들지 않는다.
+CI는 관련 경로가 바뀌거나 판정할 수 없을 때만 비교 검사 단계를 실행하며 기존 필수 job은 계속 보고한다.
 
 ### 표준 테스트 탐색과 위협 모델
 
