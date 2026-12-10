@@ -4,7 +4,9 @@
 >
 > *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
 
-[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md)
+[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [kapanet-dev 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+
+이 저장소는 **법령·실무기준과 실무자 업무 안내**를 담당합니다. AI 클라이언트에 연결하는 설치·문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
 
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_skills)

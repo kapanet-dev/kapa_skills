@@ -44,4 +44,4 @@
 
   확인하지 못한 범위나 판본은 그 이유와 함께 남긴다.
 
-**설치해서 사용:** 문서 읽기 외에 에이전트에서 검색·원문 조회를 연결하려면 [kapa_mcp](https://github.com/kapanet-dev/kapa_mcp)의 설치 안내를 참고한다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.
+**설치해서 사용:** 문서 읽기 외에 에이전트에서 검색·원문 조회를 연결하려면 [kapa_mcp 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)를 따른다(Claude Code와 Codex는 각각 별도 절차). 서울 아파트 거래 조회 `kapa-data`는 선택이며 `kapa`와 별도로 등록하고([kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)), 조회 0건과 ACTIVE 스냅샷 부재·손상을 구별해 읽는다. 역할별 시작 경로와 공지는 [kapanet-dev 허브](https://kapanet-dev.github.io/)에 있다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.

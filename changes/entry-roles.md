@@ -1,0 +1,1 @@
+- README와 실무자 안내를 법령·실무기준 담당으로 역할을 정리하고, 설치·문제 해결은 kapa_mcp 안내, 선택 거래 조회 `kapa-data`는 kapa_runtime, 역할별 시작·공지는 kapanet-dev 허브로 연결했다. 문서만 변경.
