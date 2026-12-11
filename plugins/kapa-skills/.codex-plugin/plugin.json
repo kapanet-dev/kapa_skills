@@ -1,6 +1,6 @@
 {
   "name": "kapa",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "KAPA 원문 읽기 스킬만 제공한다. MCP 서버는 등록하지 않는다",
   "author": {
     "name": "kapanet-dev"

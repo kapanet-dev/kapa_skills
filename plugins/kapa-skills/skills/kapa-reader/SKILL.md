@@ -13,12 +13,12 @@ description: KAPA 감정평가 스킬·관계법령·실무기준 원문을 이 
 
 ## 읽는 방법
 
-이 플러그인 판(`plugin-v0.2.0`)에 고정된 원문을 읽는다. 움직이는 기본 브랜치 대신 아래 주소를 쓴다.
+이 플러그인 판(`plugin-v0.2.1`)에 고정된 원문을 읽는다. 움직이는 기본 브랜치 대신 아래 주소를 쓴다.
 
-1. 읽기 규칙을 먼저 따른다: [skill-reading-rules](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.0/rules/skill-reading-rules/SKILL.md). 원문 확인, 인용 형식, 규범 우선순위, 판본 규칙이 여기에만 있다.
-2. 저장소 입구에서 작업 갈래를 고른다: [00-kapa-start](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.0/00-kapa-start/SKILL.md).
-   - 실무기준: [00-practice-standards-start](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.0/appraisal-practice-standards/00-practice-standards-start/SKILL.md)
-   - 관계법령: [00-laws-start](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.0/laws/00-laws-start/SKILL.md)
+1. 읽기 규칙을 먼저 따른다: [skill-reading-rules](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.1/rules/skill-reading-rules/SKILL.md). 원문 확인, 인용 형식, 규범 우선순위, 판본 규칙이 여기에만 있다.
+2. 저장소 입구에서 작업 갈래를 고른다: [00-kapa-start](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.1/00-kapa-start/SKILL.md).
+   - 실무기준: [00-practice-standards-start](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.1/appraisal-practice-standards/00-practice-standards-start/SKILL.md)
+   - 관계법령: [00-laws-start](https://github.com/kapanet-dev/kapa_skills/blob/plugin-v0.2.1/laws/00-laws-start/SKILL.md)
 3. 판단하거나 인용하기 전에 해당 스킬 폴더의 `source.md` 원문을 확인한다. 찾지 못한 원문과 확인하지 못한 판본은 그대로 보고한다.
 
 ## Claude Code의 kapa MCP

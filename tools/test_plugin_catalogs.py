@@ -79,8 +79,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(lock['tag'], 'plugin-v' + lock['packages']['codex/kapa']['version'])
 
     def test_skill_links_are_pinned_to_the_release_tag(self):
-        self.edit('packaging/skills/kapa-reader/SKILL.md', 'blob/plugin-v0.2.0/00-kapa-start', 'blob/main/00-kapa-start')
-        self.assertIn('kapa-reader: link pinned to main, expected plugin-v0.2.0', P.build(self.root)[1])
+        self.edit('packaging/skills/kapa-reader/SKILL.md', 'blob/plugin-v0.2.1/00-kapa-start', 'blob/main/00-kapa-start')
+        self.assertIn('kapa-reader: link pinned to main, expected plugin-v0.2.1', P.build(self.root)[1])
 
     def test_packaged_skill_gets_full_skill_checks(self):
         self.edit('packaging/skills/kapa-reader/SKILL.md', '## 언제 읽나', '## 언제 읽나\n\nTODO 와 git 명령')
@@ -107,16 +107,16 @@ class CatalogTests(unittest.TestCase):
         self.edit('packaging/skills/kapa-reader/SKILL.md', '# kapa-reader', '# kapa-reader 입구')
         P.write(self.root)
         new = json.loads((self.root / P.LOCK).read_text(encoding='utf-8'))
-        self.assertEqual(sorted(P.bump_errors(old, new)), ['claude-code/kapa: package changed without a version bump (0.2.0)',
-                                                          'codex/kapa: package changed without a version bump (0.2.0)'])
-        self.catalog(lambda c: c['release'].update(version='0.2.1'))
-        self.assertIn('kapa-reader: link pinned to plugin-v0.2.0, expected plugin-v0.2.1', P.write(self.root))
+        self.assertEqual(sorted(P.bump_errors(old, new)), ['claude-code/kapa: package changed without a version bump (0.2.1)',
+                                                          'codex/kapa: package changed without a version bump (0.2.1)'])
+        self.catalog(lambda c: c['release'].update(version='0.2.2'))
+        self.assertIn('kapa-reader: link pinned to plugin-v0.2.1, expected plugin-v0.2.2', P.write(self.root))
         path = self.root / 'packaging/skills/kapa-reader/SKILL.md'
-        path.write_text(path.read_text(encoding='utf-8').replace('plugin-v0.2.0', 'plugin-v0.2.1'), encoding='utf-8', newline='\n')
+        path.write_text(path.read_text(encoding='utf-8').replace('plugin-v0.2.1', 'plugin-v0.2.2'), encoding='utf-8', newline='\n')
         self.assertEqual(P.write(self.root), [])
         self.assertEqual(P.bump_errors(old, json.loads((self.root / P.LOCK).read_text(encoding='utf-8'))), [])
         self.assertEqual(P.bump_errors(json.loads((self.root / P.LOCK).read_text(encoding='utf-8')), old)[0],
-                         'claude-code/kapa: version decreased 0.2.1 -> 0.2.0')
+                         'claude-code/kapa: version decreased 0.2.2 -> 0.2.1')
 
 
 class BootstrapTests(unittest.TestCase):

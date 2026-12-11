@@ -7,7 +7,7 @@
     "description": "비공식 KAPA 감정평가 스킬과 로컬 MCP 플러그인 카탈로그 (Q-Net·국토교통부·한국감정평가사협회와 무관)"
   },
   "release": {
-    "version": "0.2.0",
+    "version": "0.2.1",
     "tag_prefix": "plugin-v"
   },
   "plugins": [
@@ -31,9 +31,9 @@
   "runtime": {
     "release": {
       "repo": "kapanet-dev/kapa_mcp",
-      "tag": "v0.3.0",
-      "commit": "f4617b097d2e9cbac56a0fa80f6189e3e8718564"
+      "tag": "v0.3.1",
+      "commit": "4bd4f0bb4ee558eb32a9942ad816e3bcc9d81c90"
     },
-    "payload_sha256": "0bce35ed56d39c90aca03967460e6656443b6f2bb9e10dfc877108834b31f1c6"
+    "payload_sha256": "182c5508e1c9fee0f63299f72c87096e2de33bb4cf2bfb07a7faa5cae347fa3a"
   }
 }
