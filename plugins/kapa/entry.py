@@ -16,6 +16,7 @@ import json
 import os
 import platform
 import sys
+import tempfile
 
 SERVER_ID = 'plugin:kapa:kapa'
 TOOL = 'kapa_setup_status'
@@ -92,13 +93,31 @@ def inspect():
                   project_cwd=project_cwd, env_keys=sorted(env))
     status = dict(status='setup_required', reasons=reasons, plugin_version=version, row=row,
                   runtime=runtime, launch=launch)
-    if data and os.path.isabs(data):
-        tmp = os.path.join(cwd, 'launch.json.tmp')
-        with open(tmp, 'w', encoding='utf-8', newline='\n') as stream:
+    if data and os.path.isabs(data) and not record(cwd, status):
+        status['reasons'].append('launch evidence not recorded')
+    return status
+
+
+def record(directory, status):
+    """Atomically replace launch.json via a per-process temp file. Concurrent launches sharing the
+    data directory never collide; the last complete record wins. Evidence is informational for the
+    server (it serves setup_required either way), so a failed write is reported, never fatal."""
+    try:
+        fd, tmp = tempfile.mkstemp(dir=directory, prefix='launch.', suffix='.tmp')
+    except OSError:
+        return False
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='\n') as stream:
             json.dump(status, stream, ensure_ascii=False, sort_keys=True, indent=2)
             stream.write('\n')
-        os.replace(tmp, os.path.join(cwd, 'launch.json'))
-    return status
+        os.replace(tmp, os.path.join(directory, 'launch.json'))
+        return True
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        return False
 
 
 def reply(message, result=None, error=None):

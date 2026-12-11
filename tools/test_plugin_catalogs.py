@@ -122,6 +122,37 @@ class CatalogTests(unittest.TestCase):
 class BootstrapTests(unittest.TestCase):
     """The generated entry over a real stdio pipe: setup_required, launch evidence, no download."""
 
+    def test_concurrent_launches_share_the_data_directory(self):
+        """Several launches at once (same CLAUDE_PLUGIN_DATA) all serve; one complete record remains."""
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        base = Path(tmp.name).resolve()
+        root, data = base / 'plugin', base / 'data'
+        shutil.copytree(P.ROOT / 'plugins/kapa', root)
+        env = {k: v for k, v in os.environ.items() if k in ('SYSTEMROOT', 'PATH', 'TEMP', 'TMP')}
+        env.update(CLAUDE_PLUGIN_ROOT=str(root), CLAUDE_PLUGIN_DATA=str(data))
+        call = {'jsonrpc': '2.0', 'id': 1, 'method': 'tools/call', 'params': {'name': 'kapa_setup_status', 'arguments': {}}}
+        procs = [subprocess.Popen([sys.executable, '-I', '-B', str(root / 'entry.py')], cwd=base, env=env, text=True,
+                                  encoding='utf-8', stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                 for _ in range(8)]
+        for proc in procs:
+            out, err = proc.communicate(json.dumps(call) + '\n', timeout=60)
+            self.assertEqual(proc.returncode, 0, err)
+            self.assertEqual(json.loads(out)['result']['structuredContent']['status'], 'setup_required')
+        self.assertEqual(sorted(p.name for p in data.iterdir()), ['launch.json'])  # no stray temp files
+        self.assertEqual(json.loads((data / 'launch.json').read_text(encoding='utf-8'))['status'], 'setup_required')
+
+    def test_unwritable_evidence_is_reported_not_fatal(self):
+        sys.path.insert(0, str(P.ROOT / 'plugins/kapa'))
+        self.addCleanup(sys.path.remove, str(P.ROOT / 'plugins/kapa'))
+        import entry
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        missing = Path(tmp.name) / 'gone'
+        self.assertFalse(entry.record(str(missing), {'status': 'setup_required'}))
+        self.assertTrue(entry.record(tmp.name, {'status': 'setup_required'}))
+        self.assertEqual(sorted(p.name for p in Path(tmp.name).iterdir()), ['launch.json'])
+
     def run_entry(self, flags=('-I', '-B')):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
