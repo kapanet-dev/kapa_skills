@@ -1,37 +1,37 @@
 {
   "schema": 1,
-  "tag": "plugin-v0.2.0",
+  "tag": "plugin-v0.2.1",
   "runtime": {
     "release": {
       "repo": "kapanet-dev/kapa_mcp",
-      "tag": "v0.3.0",
-      "commit": "f4617b097d2e9cbac56a0fa80f6189e3e8718564"
+      "tag": "v0.3.1",
+      "commit": "4bd4f0bb4ee558eb32a9942ad816e3bcc9d81c90"
     },
-    "payload_sha256": "0bce35ed56d39c90aca03967460e6656443b6f2bb9e10dfc877108834b31f1c6"
+    "payload_sha256": "182c5508e1c9fee0f63299f72c87096e2de33bb4cf2bfb07a7faa5cae347fa3a"
   },
   "packages": {
     "claude-code/kapa": {
       "name": "kapa",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "root": "plugins/kapa",
       "files": {
-        ".claude-plugin/plugin.json": "3ad14236f4d459d851ecf20271e268f29a1c3e2425d9ae5eb138984f1d322412",
+        ".claude-plugin/plugin.json": "944411f1219f210a5eef9246bdb576e6259dc672d516eecd6f3398fa64eb394b",
         ".mcp.json": "c38041400c33fa024475eb136ce800206f2a36deb2f6a9d79174f73827daaebd",
         "entry.py": "edf12e062a9fadcc76e02bdf61aa9694336f3cd0ee1a068d4f74cb330248d967",
-        "runtime.json": "1feb826bd6a1dcd316e9356570d50cd390189cf6915f4afa7353459e7926cd38",
-        "skills/kapa-reader/SKILL.md": "3da7c5928162417e2f4df9019fc8bb578e55856f45e4cf8c7c929ffdd5ba8b80"
+        "runtime.json": "fc9ade2bab6c33fd1075726653ebc19e6376fd0dd88a8497693512c17b6be8ae",
+        "skills/kapa-reader/SKILL.md": "d5b7e19452c41b4236b961990278911efa4cef213c7f5408fb328bd1fa6a9cb6"
       },
-      "sha256": "470ff0b7a1cef547daba29794057c100c21ec62f4257f1ba4e4ea53548a0fcf7"
+      "sha256": "3cb043cb313b3cf0fd4458f85e1c194ec3d7759bc27799d09b73a01e651091b9"
     },
     "codex/kapa": {
       "name": "kapa",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "root": "plugins/kapa-skills",
       "files": {
-        ".codex-plugin/plugin.json": "a711f62447a99516ffe293c660801a4aad7bee1f31ca71cb067d85f1690da35a",
-        "skills/kapa-reader/SKILL.md": "3da7c5928162417e2f4df9019fc8bb578e55856f45e4cf8c7c929ffdd5ba8b80"
+        ".codex-plugin/plugin.json": "72ade8897a5de54705b03515467a58cb15e86a0ce845c25da9a766cdb9e6db91",
+        "skills/kapa-reader/SKILL.md": "d5b7e19452c41b4236b961990278911efa4cef213c7f5408fb328bd1fa6a9cb6"
       },
-      "sha256": "b14144abb74d2ccec41a036f684a241baa22c2b6f3a254fa9cf7e5b3c1d747f8"
+      "sha256": "0c1349c6ff165bd5824ff8bc4c3fea08cc7745f4703dd7cafe10229f0f66076b"
     }
   }
 }
