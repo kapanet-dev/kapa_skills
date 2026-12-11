@@ -196,7 +196,7 @@ cd "$HOME" && repo="$HOME/KAPA-local/kapa_skills"
 if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 ```
 
-## 플러그인으로 설치 (Claude Code · Codex, 출시 전 미리보기)
+## 플러그인으로 설치 (Claude Code · Codex)
 
 이 저장소는 두 호스트의 플러그인 카탈로그도 제공한다. 플러그인은 `plugin-v<판>` 태그로 고정해 설치한다. 아래 예시의 `0.2.2`는 현재 발행된 판이며, 새 판은 [릴리스 페이지](https://github.com/kapanet-dev/kapa_skills/releases)에 적힌 시험된 판만 쓴다. 두 카탈로그와 `plugins/` 사본은 [`packaging/`](https://github.com/kapanet-dev/kapa_skills/blob/main/packaging/README.md)의 승인 원본에서 생성된다. 지원 표시는 실제 호스트 시험(U4)을 통과한 OS·호스트 판에만 한다.
 
