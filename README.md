@@ -198,28 +198,83 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 
 ## 플러그인으로 설치 (Claude Code · Codex, 출시 전 미리보기)
 
-이 저장소는 두 호스트의 플러그인 카탈로그도 제공한다. **아직 시험·발행된 `plugin-v*` 태그가 없으므로** 아래 기본 명령은 `main`의 미리보기판을 받는다. 발행 후에는 그 태그로 고정한 명령만 쓴다. 두 카탈로그와 `plugins/` 사본은 [`packaging/`](https://github.com/kapanet-dev/kapa_skills/blob/main/packaging/README.md)의 승인 원본에서 생성된다.
+이 저장소는 두 호스트의 플러그인 카탈로그도 제공한다. 플러그인은 `plugin-v<판>` 태그로 고정해 설치한다. 아래 예시의 `0.2.2`는 현재 발행된 판이며, 새 판은 [릴리스 페이지](https://github.com/kapanet-dev/kapa_skills/releases)에 적힌 시험된 판만 쓴다. 두 카탈로그와 `plugins/` 사본은 [`packaging/`](https://github.com/kapanet-dev/kapa_skills/blob/main/packaging/README.md)의 승인 원본에서 생성된다. 지원 표시는 실제 호스트 시험(U4)을 통과한 OS·호스트 판에만 한다.
 
 - Claude Code (`kapa@kapanet`): `kapa-reader` 스킬 + 로컬 MCP 서버 하나(`plugin:kapa:kapa`). 이 판의 MCP는 준비 상태만 알려 주는 `kapa_setup_status` 도구 하나를 열고 `setup_required`를 반환한다. 시험 자료·원본을 내려받지 않는다. 기존 수동 `kapa` 등록은 그대로 둔다.
 - Codex (`kapa@kapanet`): `kapa-reader` 스킬만. MCP 서버를 등록하지 않는다.
 
-Claude Code — Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`):
+### Claude Code 설치
+
+Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`):
 
 ```powershell
+$ver = '0.2.2'
 $py = & py -3.12 -I -c "import sys; print(sys.executable)"; if ($LASTEXITCODE -or -not $py) { throw 'Python 3.12가 필요합니다' }
-claude plugin marketplace add kapanet-dev/kapa_skills
+claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver"
 claude plugin install kapa@kapanet --config "python=$py"
+claude plugin list
 ```
 
-Claude Code — macOS/Linux:
+macOS/Linux:
 
 ```bash
-py="$(python3.12 -I -c 'import sys; print(sys.executable)')" && claude plugin marketplace add kapanet-dev/kapa_skills && claude plugin install kapa@kapanet --config "python=$py"
+ver=0.2.2
+py="$(python3.12 -I -c 'import sys; print(sys.executable)')" && claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver" && claude plugin install kapa@kapanet --config "python=$py"
+claude plugin list
 ```
 
-새 세션에서 `claude mcp list`에 `plugin:kapa:kapa`가 하나만 보이면 된다. 갱신은 `claude plugin marketplace update kapanet` 후 `claude plugin update kapa@kapanet`, 제거는 `claude plugin uninstall kapa@kapanet`이다.
+`claude plugin list`의 `kapa@kapanet`이 `Version: 0.2.2`, `Status: ✔ enabled`이고, 새 세션에서 `claude mcp list`에 `plugin:kapa:kapa`가 하나만 보이면 된다. 제거는 `claude plugin uninstall kapa@kapanet`이다.
 
-Codex (모든 OS):
+### Claude Code 갱신 (이미 설치한 사용자)
+
+`marketplace add`는 마켓을 사용자 설정(`settings.json`)의 `extraKnownMarketplaces.kapanet`에 **선언**한다. 선언된 GitHub 마켓은 다른 태그로 다시 추가할 수 없고(`Cannot add marketplace "kapanet": its source doesn't match its extraKnownMarketplaces entry`), `claude plugin marketplace remove kapanet`은 설치된 플러그인과 그 설정(`python`)·데이터까지 지우므로 **쓰지 않는다**. 대신 선언의 `ref`만 새 태그로 옮긴 뒤, 같은 출처로 마켓을 다시 추가하고 플러그인을 갱신한다. 설정 파일은 `settings.json.bak`으로 먼저 백업한다. `ref`를 옮긴 뒤 다시 추가하기 전까지는 `kapa@kapanet`이 `failed to load`로 보이는데, 다음 명령이 바로 해결한다. `claude plugin marketplace update kapanet`만으로는 옮겨지지 않는다.
+
+Windows PowerShell (`$ver`에 옮길 판을 넣는다):
+
+```powershell
+$ver = '0.2.2'
+$f = Join-Path $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$env:USERPROFILE\.claude" }) 'settings.json'
+Copy-Item $f "$f.bak"
+$s = [IO.File]::ReadAllText($f) | ConvertFrom-Json
+$m = $s.extraKnownMarketplaces.kapanet.source
+if ($m.source -ne 'github' -or $m.repo -ne 'kapanet-dev/kapa_skills') { throw 'kapanet 마켓 선언을 찾지 못했습니다' }
+$m | Add-Member -Force NoteProperty ref "plugin-v$ver"
+[IO.File]::WriteAllText($f, ($s | ConvertTo-Json -Depth 32), (New-Object Text.UTF8Encoding $false))
+claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver"
+claude plugin update kapa@kapanet
+claude plugin marketplace list
+claude plugin list
+```
+
+macOS/Linux:
+
+```bash
+ver=0.2.2
+f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
+cp "$f" "$f.bak"
+python3.12 -I - "$f" "plugin-v$ver" <<'EOF'
+import json, sys
+f, ref = sys.argv[1:]
+with open(f, encoding='utf-8') as h:
+    s = json.load(h)
+m = s.get('extraKnownMarketplaces', {}).get('kapanet', {}).get('source', {})
+if m.get('source') != 'github' or m.get('repo') != 'kapanet-dev/kapa_skills':
+    sys.exit('kapanet 마켓 선언을 찾지 못했습니다')
+m['ref'] = ref
+with open(f, 'w', encoding='utf-8') as h:
+    h.write(json.dumps(s, ensure_ascii=False, indent=2) + '\n')
+EOF
+claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver"
+claude plugin update kapa@kapanet
+claude plugin marketplace list
+claude plugin list
+```
+
+확인: `claude plugin update`가 `Plugin "kapa" updated from <이전 판> to 0.2.2`(이미 같은 판이면 최신이라는 안내)를 출력하고, `claude plugin marketplace list`의 `kapanet`이 `Source: GitHub (kapanet-dev/kapa_skills@plugin-v0.2.2)`, `claude plugin list`의 `kapa@kapanet`이 `Version: 0.2.2`, `Status: ✔ enabled`이면 된다. 플러그인 설정(`python`)은 그대로 남는다. 새 세션을 열어야 적용된다. 되돌리기도 같은 절차에 낮은 판을 넣으면 된다. 태그 없이 `kapanet-dev/kapa_skills`로 미리보기판을 설치했던 사용자도 이 절차로 태그에 고정된다.
+
+### Codex
+
+모든 OS:
 
 ```bash
 codex plugin marketplace add kapanet-dev/kapa_skills
@@ -227,9 +282,7 @@ codex plugin add kapa@kapanet
 codex plugin list --json
 ```
 
-갱신은 `codex plugin marketplace upgrade kapanet` 후 `codex plugin add kapa@kapanet`, 제거는 `codex plugin remove kapa@kapanet`이다.
-
-**판 고정과 되돌리기(태그 발행 후).** Claude는 같은 이름으로 다시 추가하면 출처가 바뀌므로 `claude plugin marketplace add 'kapanet-dev/kapa_skills#plugin-vX.Y.Z'` 뒤 `claude plugin update kapa@kapanet`를 실행한다(`marketplace remove`는 플러그인과 설정을 함께 지우므로 쓰지 않는다). Codex는 `codex plugin marketplace remove kapanet` → `codex plugin marketplace add kapanet-dev/kapa_skills --ref plugin-vX.Y.Z` → `codex plugin add kapa@kapanet` 순서다. `X.Y.Z`에는 릴리스 페이지에 적힌 시험된 판만 넣는다. 지원 표시는 실제 호스트 시험(U4)을 통과한 OS·호스트 판에만 한다.
+갱신은 `codex plugin marketplace upgrade kapanet` 후 `codex plugin add kapa@kapanet`, 제거는 `codex plugin remove kapa@kapanet`이다. 판 고정·되돌리기는 `codex plugin marketplace remove kapanet` → `codex plugin marketplace add kapanet-dev/kapa_skills --ref plugin-v<판>` → `codex plugin add kapa@kapanet` 순서다(Codex에는 위 Claude 선언 제약이 없다).
 
 ## 구조
 

@@ -1,0 +1,1 @@
+- README의 Claude Code 플러그인 설치·갱신 안내를 `plugin-v<판>` 태그 고정 기준으로 정리했다. 선언된 GitHub 마켓은 다른 태그로 다시 추가할 수 없고 `marketplace remove`는 플러그인 설정·데이터를 지우므로, 설정의 선언 `ref`만 옮긴 뒤 다시 추가하고 `claude plugin update`하는 복사·붙여넣기 절차(PowerShell·bash)와 확인 방법을 실었다. 문서만 변경.
