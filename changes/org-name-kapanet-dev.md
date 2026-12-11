@@ -1,0 +1,1 @@
+- NOTICE의 저작권자 표기를 기관명 KAPANET-DEV로 바꿉니다.
