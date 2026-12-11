@@ -1,0 +1,1 @@
+- Claude Code·Codex 플러그인 카탈로그 두 개와 `plugins/kapa`(스킬+로컬 MCP 부트스트랩)·`plugins/kapa-skills`(스킬만) 사본을 `packaging/` 승인 원본 하나에서 생성하고 해시·판으로 검사하도록 했다.

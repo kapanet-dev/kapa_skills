@@ -1,0 +1,20 @@
+{
+  "name": "kapa",
+  "version": "0.2.1",
+  "description": "KAPA 원문 읽기 스킬과 로컬 kapa MCP 부트스트랩. 자료 준비는 별도 동의 전에는 내려받지 않는다",
+  "author": {
+    "name": "kapanet-dev"
+  },
+  "homepage": "https://github.com/kapanet-dev/kapa_skills",
+  "repository": "https://github.com/kapanet-dev/kapa_skills",
+  "license": "AGPL-3.0-only",
+  "userConfig": {
+    "python": {
+      "type": "string",
+      "title": "Python 3.12",
+      "description": "Absolute path of a Python 3.12 interpreter (no PATH search)",
+      "required": true,
+      "sensitive": false
+    }
+  }
+}

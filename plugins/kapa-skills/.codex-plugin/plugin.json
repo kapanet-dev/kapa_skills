@@ -1,0 +1,18 @@
+{
+  "name": "kapa",
+  "version": "0.2.1",
+  "description": "KAPA 원문 읽기 스킬만 제공한다. MCP 서버는 등록하지 않는다",
+  "author": {
+    "name": "kapanet-dev"
+  },
+  "homepage": "https://github.com/kapanet-dev/kapa_skills",
+  "repository": "https://github.com/kapanet-dev/kapa_skills",
+  "license": "AGPL-3.0-only",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "KAPA",
+    "shortDescription": "KAPA 원문 읽기 스킬만 제공한다. MCP 서버는 등록하지 않는다",
+    "developerName": "kapanet-dev",
+    "category": "Productivity"
+  }
+}

@@ -4,7 +4,9 @@
 >
 > *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
 
-[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md)
+[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [kapanet-dev 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+
+이 저장소는 **법령·실무기준과 실무자 업무 안내**를 담당합니다. AI 클라이언트에 연결하는 설치·문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
 
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_skills)
@@ -194,6 +196,41 @@ cd "$HOME" && repo="$HOME/KAPA-local/kapa_skills"
 if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 ```
 
+## 플러그인으로 설치 (Claude Code · Codex, 출시 전 미리보기)
+
+이 저장소는 두 호스트의 플러그인 카탈로그도 제공한다. **아직 시험·발행된 `plugin-v*` 태그가 없으므로** 아래 기본 명령은 `main`의 미리보기판을 받는다. 발행 후에는 그 태그로 고정한 명령만 쓴다. 두 카탈로그와 `plugins/` 사본은 [`packaging/`](https://github.com/kapanet-dev/kapa_skills/blob/main/packaging/README.md)의 승인 원본에서 생성된다.
+
+- Claude Code (`kapa@kapanet`): `kapa-reader` 스킬 + 로컬 MCP 서버 하나(`plugin:kapa:kapa`). 이 판의 MCP는 준비 상태만 알려 주는 `kapa_setup_status` 도구 하나를 열고 `setup_required`를 반환한다. 시험 자료·원본을 내려받지 않는다. 기존 수동 `kapa` 등록은 그대로 둔다.
+- Codex (`kapa@kapanet`): `kapa-reader` 스킬만. MCP 서버를 등록하지 않는다.
+
+Claude Code — Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`):
+
+```powershell
+$py = & py -3.12 -I -c "import sys; print(sys.executable)"; if ($LASTEXITCODE -or -not $py) { throw 'Python 3.12가 필요합니다' }
+claude plugin marketplace add kapanet-dev/kapa_skills
+claude plugin install kapa@kapanet --config "python=$py"
+```
+
+Claude Code — macOS/Linux:
+
+```bash
+py="$(python3.12 -I -c 'import sys; print(sys.executable)')" && claude plugin marketplace add kapanet-dev/kapa_skills && claude plugin install kapa@kapanet --config "python=$py"
+```
+
+새 세션에서 `claude mcp list`에 `plugin:kapa:kapa`가 하나만 보이면 된다. 갱신은 `claude plugin marketplace update kapanet` 후 `claude plugin update kapa@kapanet`, 제거는 `claude plugin uninstall kapa@kapanet`이다.
+
+Codex (모든 OS):
+
+```bash
+codex plugin marketplace add kapanet-dev/kapa_skills
+codex plugin add kapa@kapanet
+codex plugin list --json
+```
+
+갱신은 `codex plugin marketplace upgrade kapanet` 후 `codex plugin add kapa@kapanet`, 제거는 `codex plugin remove kapa@kapanet`이다.
+
+**판 고정과 되돌리기(태그 발행 후).** Claude는 같은 이름으로 다시 추가하면 출처가 바뀌므로 `claude plugin marketplace add 'kapanet-dev/kapa_skills#plugin-vX.Y.Z'` 뒤 `claude plugin update kapa@kapanet`를 실행한다(`marketplace remove`는 플러그인과 설정을 함께 지우므로 쓰지 않는다). Codex는 `codex plugin marketplace remove kapanet` → `codex plugin marketplace add kapanet-dev/kapa_skills --ref plugin-vX.Y.Z` → `codex plugin add kapa@kapanet` 순서다. `X.Y.Z`에는 릴리스 페이지에 적힌 시험된 판만 넣는다. 지원 표시는 실제 호스트 시험(U4)을 통과한 OS·호스트 판에만 한다.
+
 ## 구조
 
 ```text
@@ -207,6 +244,8 @@ appraisal-practice-standards/
 ├── foundations/  foundation-*     기반: 공통 [100]~[500]
 ├── assets/       asset-*          기반: 물건 [600] — real-estate · industrial · movables([640] 의제부동산+[670-1] 동산) · intangibles · income-and-loss
 └── overlays/     overlay-*        특칙: purpose/ 목적별 [700] · compensation/ 보상평가 [800]
+packaging/                         플러그인 승인 원본(카탈로그 행·kapa-reader·부트스트랩). 정본 스킬과 별도 구획
+plugins/ · .claude-plugin/ · .agents/plugins/   packaging/에서 생성한 설치 사본·두 카탈로그(직접 수정 금지)
 ```
 
 - 폴더는 실무기준의 장 순서가 아니라 **에이전트가 규정을 쌓아 쓰는 방식**으로 나눴다.

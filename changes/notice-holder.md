@@ -1,0 +1,1 @@
+- NOTICE의 저작권자 표기를 현재 GitHub·Hugging Face 계정 이름(kapanet-dev)으로 바꿉니다.

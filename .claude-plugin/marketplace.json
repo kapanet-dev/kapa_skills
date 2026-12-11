@@ -1,0 +1,20 @@
+{
+  "name": "kapanet",
+  "owner": {
+    "name": "kapanet-dev"
+  },
+  "description": "비공식 KAPA 감정평가 스킬과 로컬 MCP 플러그인 카탈로그 (Q-Net·국토교통부·한국감정평가사협회와 무관)",
+  "plugins": [
+    {
+      "name": "kapa",
+      "source": "./plugins/kapa",
+      "description": "KAPA 원문 읽기 스킬과 로컬 kapa MCP 부트스트랩. 자료 준비는 별도 동의 전에는 내려받지 않는다",
+      "version": "0.2.1",
+      "author": {
+        "name": "kapanet-dev"
+      },
+      "license": "AGPL-3.0-only",
+      "category": "productivity"
+    }
+  ]
+}

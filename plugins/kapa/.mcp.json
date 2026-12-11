@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kapa": {
+      "command": "${user_config.python}",
+      "args": [
+        "-I",
+        "-B",
+        "${CLAUDE_PLUGIN_ROOT}/entry.py"
+      ]
+    }
+  }
+}
