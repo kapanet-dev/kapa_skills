@@ -2,8 +2,8 @@
   "schema": 1,
   "release": {
     "repo": "kapanet-dev/kapa_mcp",
-    "tag": "v0.3.1",
-    "commit": "4bd4f0bb4ee558eb32a9942ad816e3bcc9d81c90"
+    "tag": "v0.3.2",
+    "commit": "19f2724cb9f788826067f2dc16a97d79c613b449"
   },
-  "payload_sha256": "182c5508e1c9fee0f63299f72c87096e2de33bb4cf2bfb07a7faa5cae347fa3a"
+  "payload_sha256": "7dca77b2bd74c7619e61b0217df7c2199cdf71affa6df135a51303d038456f90"
 }
