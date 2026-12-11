@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "marketplace": {
+    "name": "kapanet",
+    "display_name": "KAPA",
+    "owner": "kapanet-dev",
+    "description": "비공식 KAPA 감정평가 스킬과 로컬 MCP 플러그인 카탈로그 (Q-Net·국토교통부·한국감정평가사협회와 무관)"
+  },
+  "release": {
+    "version": "0.1.0",
+    "tag_prefix": "plugin-v"
+  },
+  "plugins": [
+    {
+      "host": "claude-code",
+      "name": "kapa",
+      "root": "plugins/kapa",
+      "description": "KAPA 원문 읽기 스킬과 로컬 kapa MCP 부트스트랩. 자료 준비는 별도 동의 전에는 내려받지 않는다",
+      "skills": ["kapa-reader"],
+      "mcp": true
+    },
+    {
+      "host": "codex",
+      "name": "kapa",
+      "root": "plugins/kapa-skills",
+      "description": "KAPA 원문 읽기 스킬만 제공한다. MCP 서버는 등록하지 않는다",
+      "skills": ["kapa-reader"],
+      "mcp": false
+    }
+  ],
+  "runtime": {
+    "release": null,
+    "payload_sha256": null
+  }
+}

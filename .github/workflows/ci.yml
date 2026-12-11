@@ -113,6 +113,12 @@ jobs:
       - name: Validate repository
         if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
         run: python -I -B tools/validate.py
+      - name: Check plugin catalogs and package version bumps
+        if: (steps.changes.outputs.validation || needs.changes.outputs.validation) != 'false'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python -I -B tools/plugin_catalogs.py --check ${BASE_SHA:+--base "$BASE_SHA"}
       - name: Check land comparison generation and decision baseline
         # The fallback may recover a missing selection, but not replace a conservative result.
         if: (needs.changes.outputs.comparisons || steps.changes.outputs.comparisons) != 'false'

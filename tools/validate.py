@@ -11,6 +11,7 @@ usage: python -I tools/validate.py
   - 상대 링크(](...)) 대상 파일이 실제로 있음
   - rules/: 읽기 규칙(skill-reading-rules)과 갱신 절차(skill-update-maintenance)의 분리.
     갱신 명령·절차는 갱신 스킬에만, 입구·AGENTS·CLAUDE 는 읽기 규칙을 가리킨다
+  - 플러그인 패키징(packaging/ → 두 카탈로그·plugins/): tools/plugin_catalogs.py --check
   - laws: tools/laws/build_laws.py --check (조문 배정·생성물 최신·요약의 조문 인용 누락)
   - appraisal-practice-standards: 입구(00-practice-standards-start)와 workflows/ 가 모든 스킬을 언급하고,
     tools/split_standard.py --check 가 통과함(원문 배정·생성 블록 최신)
@@ -22,7 +23,47 @@ from markdown_prose import original_text, prose_parts
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUILD_DIRS = {'.site-src', 'site', '.venv-docs'}
-SKIP = {'.git', 'sources', 'tools', '.github'} | BUILD_DIRS
+# packaging/(승인 원본)과 plugins/(생성 사본)는 플러그인 패키징 구획이다. 정본 스킬 그래프·사이트에서는 빼고,
+# tools/plugin_catalogs.py 가 같은 스킬 검사(check_skill·갱신 용어)와 사본 바이트 일치를 따로 검사한다.
+PACKAGING = {'packaging', 'plugins'}
+SKIP = {'.git', 'sources', 'tools', '.github'} | BUILD_DIRS | PACKAGING
+
+def skill_files(root):
+    return sorted(p for p in root.rglob('SKILL.md') if not SKIP & set(p.relative_to(root).parts))
+
+def check_skill(f, root, errors, names):
+    """Full per-skill checks; also applied to packaged plugin skills (tools/plugin_catalogs.py)."""
+    rel = f.relative_to(root).as_posix()
+    t = f.read_text(encoding='utf-8')
+    fm = frontmatter(t)
+    if fm is None:
+        errors.append(f'{rel}: frontmatter 없음'); return
+    name, desc = fm.get('name', ''), fm.get('description', '')
+    if name != f.parent.name:
+        errors.append(f'{rel}: name({name}) != 폴더 이름({f.parent.name})')
+    if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name):
+        errors.append(f'{rel}: name 형식 위반 ({name})')
+    if name in names:
+        errors.append(f'{rel}: name 중복 ({names[name]})')
+    names[name] = rel
+    if not desc or desc == 'TODO' or len(desc) > 140:
+        errors.append(f'{rel}: description 누락/TODO/140자 초과 ({len(desc)}자)')
+    if re.search(r'\bTODO\b', t):
+        errors.append(f'{rel}: TODO 남음')
+    for anc in f.parent.parents:
+        if anc == root:
+            break
+        if (anc / 'SKILL.md').exists():
+            errors.append(f'{rel}: 상위 폴더 {anc.relative_to(root).as_posix()} 도 스킬 (leaf rule 위반)')
+
+def check_maintenance_terms(f, root, errors):
+    """갱신 절차 용어 금지(check_rules 와 같은 규칙)를 스킬 폴더의 모든 Markdown 에 적용한다."""
+    for md in sorted(f.parent.rglob('*.md')):
+        t = md.read_text(encoding='utf-8')
+        m = MAINT.search(t)
+        if m:
+            line = t.count('\n', 0, m.start()) + 1
+            errors.append(f'{md.relative_to(root).as_posix()}:{line}: 갱신 절차 내용({m.group(0)!r})은 skill-update-maintenance 에만 둔다')
 
 def frontmatter(t):
     m = re.match(r'^---\n(.*?)\n---\n', t, re.S)
@@ -80,31 +121,10 @@ def check_rules(skills, errors):
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     errors = []
-    skills = sorted(p for p in ROOT.rglob('SKILL.md') if not SKIP & set(p.relative_to(ROOT).parts))
+    skills = skill_files(ROOT)
     names = {}
     for f in skills:
-        rel = f.relative_to(ROOT).as_posix()
-        t = f.read_text(encoding='utf-8')
-        fm = frontmatter(t)
-        if fm is None:
-            errors.append(f'{rel}: frontmatter 없음'); continue
-        name, desc = fm.get('name', ''), fm.get('description', '')
-        if name != f.parent.name:
-            errors.append(f'{rel}: name({name}) != 폴더 이름({f.parent.name})')
-        if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', name):
-            errors.append(f'{rel}: name 형식 위반 ({name})')
-        if name in names:
-            errors.append(f'{rel}: name 중복 ({names[name]})')
-        names[name] = rel
-        if not desc or desc == 'TODO' or len(desc) > 140:
-            errors.append(f'{rel}: description 누락/TODO/140자 초과 ({len(desc)}자)')
-        if re.search(r'\bTODO\b', t):
-            errors.append(f'{rel}: TODO 남음')
-        for anc in f.parent.parents:
-            if anc == ROOT:
-                break
-            if (anc / 'SKILL.md').exists():
-                errors.append(f'{rel}: 상위 폴더 {anc.relative_to(ROOT).as_posix()} 도 스킬 (leaf rule 위반)')
+        check_skill(f, ROOT, errors, names)
     for md in sorted(ROOT.rglob('*.md')):
         if ({'.git'} | BUILD_DIRS) & set(md.relative_to(ROOT).parts):
             continue
@@ -149,6 +169,10 @@ def main():
         print(r.stdout, end='')
     if r.returncode:
         errors.append('relations.py --check 실패' + (': ' + r.stderr.strip() if r.stderr else ''))
+    r = subprocess.run([sys.executable, '-I', '-B', str(ROOT / 'tools/plugin_catalogs.py'), '--check'],
+                       capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        errors.append('plugin_catalogs.py --check 실패: ' + '; '.join(l for l in r.stdout.splitlines() if l.startswith('ERROR'))[:2000])
     print(f'skills: {len(skills)}  errors: {len(errors)}')
     for e in errors:
         print('ERROR', e)
