@@ -198,7 +198,7 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 
 ## 플러그인으로 설치 (Claude Code · Codex, 출시 전 미리보기)
 
-이 저장소는 두 호스트의 플러그인 카탈로그도 제공한다. **아직 시험·발행된 `plugin-v*` 태그가 없으므로** 아래 기본 명령은 `main`의 미리보기판을 받는다. 발행 후에는 그 태그로 고정한 명령만 쓴다. 두 카탈로그와 `plugins/` 사본은 [`packaging/`](packaging/README.md)의 승인 원본에서 생성된다.
+이 저장소는 두 호스트의 플러그인 카탈로그도 제공한다. **아직 시험·발행된 `plugin-v*` 태그가 없으므로** 아래 기본 명령은 `main`의 미리보기판을 받는다. 발행 후에는 그 태그로 고정한 명령만 쓴다. 두 카탈로그와 `plugins/` 사본은 [`packaging/`](https://github.com/kapanet-dev/kapa_skills/blob/main/packaging/README.md)의 승인 원본에서 생성된다.
 
 - Claude Code (`kapa@kapanet`): `kapa-reader` 스킬 + 로컬 MCP 서버 하나(`plugin:kapa:kapa`). 이 판의 MCP는 준비 상태만 알려 주는 `kapa_setup_status` 도구 하나를 열고 `setup_required`를 반환한다. 시험 자료·원본을 내려받지 않는다. 기존 수동 `kapa` 등록은 그대로 둔다.
 - Codex (`kapa@kapanet`): `kapa-reader` 스킬만. MCP 서버를 등록하지 않는다.
