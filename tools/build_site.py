@@ -230,7 +230,8 @@ def build(root=ROOT, output=None, strict=False):
         raise ValueError('staging directory must not be a symlink')
     tracked = tracked_files(root)
     markdown = sorted(p for p in tracked if p.suffix.lower() == '.md'
-                      and not any(part.startswith('.') for part in p.parts))
+                      and not any(part.startswith('.') for part in p.parts)
+                      and p.parts[0] not in {'packaging', 'plugins'})  # plugin packaging partition
     pages = {p: p.with_name('overview.md') if p.name == 'README.md' else p for p in markdown}
     directories = {Path('.')}
     for p in markdown:
