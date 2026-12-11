@@ -79,8 +79,8 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(lock['tag'], 'plugin-v' + lock['packages']['codex/kapa']['version'])
 
     def test_skill_links_are_pinned_to_the_release_tag(self):
-        self.edit('packaging/skills/kapa-reader/SKILL.md', 'blob/plugin-v0.1.0/00-kapa-start', 'blob/main/00-kapa-start')
-        self.assertIn('kapa-reader: link pinned to main, expected plugin-v0.1.0', P.build(self.root)[1])
+        self.edit('packaging/skills/kapa-reader/SKILL.md', 'blob/plugin-v0.2.0/00-kapa-start', 'blob/main/00-kapa-start')
+        self.assertIn('kapa-reader: link pinned to main, expected plugin-v0.2.0', P.build(self.root)[1])
 
     def test_packaged_skill_gets_full_skill_checks(self):
         self.edit('packaging/skills/kapa-reader/SKILL.md', '## 언제 읽나', '## 언제 읽나\n\nTODO 와 git 명령')
@@ -97,7 +97,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIn("bootstrap must not import ['urllib']", P.build(self.root)[1])
 
     def test_runtime_pin_is_complete_or_absent(self):
-        self.catalog(lambda c: c['runtime'].update(payload_sha256='0' * 64))
+        self.catalog(lambda c: c['runtime'].update(release=None))
         self.assertIn('runtime fields', P.build(self.root)[1])
         self.catalog(lambda c: c['runtime'].update(release=dict(repo='kapanet-dev/kapa_mcp', tag='v0.3.0', commit='main')))
         self.assertIn('runtime release identity', P.build(self.root)[1])
@@ -107,16 +107,16 @@ class CatalogTests(unittest.TestCase):
         self.edit('packaging/skills/kapa-reader/SKILL.md', '# kapa-reader', '# kapa-reader 입구')
         P.write(self.root)
         new = json.loads((self.root / P.LOCK).read_text(encoding='utf-8'))
-        self.assertEqual(sorted(P.bump_errors(old, new)), ['claude-code/kapa: package changed without a version bump (0.1.0)',
-                                                          'codex/kapa: package changed without a version bump (0.1.0)'])
-        self.catalog(lambda c: c['release'].update(version='0.1.1'))
-        self.assertIn('kapa-reader: link pinned to plugin-v0.1.0, expected plugin-v0.1.1', P.write(self.root))
+        self.assertEqual(sorted(P.bump_errors(old, new)), ['claude-code/kapa: package changed without a version bump (0.2.0)',
+                                                          'codex/kapa: package changed without a version bump (0.2.0)'])
+        self.catalog(lambda c: c['release'].update(version='0.2.1'))
+        self.assertIn('kapa-reader: link pinned to plugin-v0.2.0, expected plugin-v0.2.1', P.write(self.root))
         path = self.root / 'packaging/skills/kapa-reader/SKILL.md'
-        path.write_text(path.read_text(encoding='utf-8').replace('plugin-v0.1.0', 'plugin-v0.1.1'), encoding='utf-8', newline='\n')
+        path.write_text(path.read_text(encoding='utf-8').replace('plugin-v0.2.0', 'plugin-v0.2.1'), encoding='utf-8', newline='\n')
         self.assertEqual(P.write(self.root), [])
         self.assertEqual(P.bump_errors(old, json.loads((self.root / P.LOCK).read_text(encoding='utf-8'))), [])
         self.assertEqual(P.bump_errors(json.loads((self.root / P.LOCK).read_text(encoding='utf-8')), old)[0],
-                         'claude-code/kapa: version decreased 0.1.1 -> 0.1.0')
+                         'claude-code/kapa: version decreased 0.2.1 -> 0.2.0')
 
 
 class BootstrapTests(unittest.TestCase):
@@ -189,7 +189,8 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn('KAPA_TRANSPORT', launch['env_keys'])
         self.assertEqual(launch['entry_sha256'], P.sha((root / 'entry.py').read_bytes()))
         if sys.version_info[:2] == (3, 12):
-            self.assertEqual(status['reasons'], ['this plugin version pins no approved runtime'])
+            self.assertEqual(status['reasons'], ['runtime preparation is not available in this plugin version; '
+                                                 'no data is downloaded without separate consent'])
         # Nothing but the launch record is written: no slot, no download.
         self.assertEqual(sorted(p.name for p in data.iterdir()), ['launch.json'])
         self.assertEqual(json.loads((data / 'launch.json').read_text(encoding='utf-8')), status)

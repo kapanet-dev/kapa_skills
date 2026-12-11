@@ -1,33 +1,37 @@
 {
   "schema": 1,
-  "tag": "plugin-v0.1.0",
+  "tag": "plugin-v0.2.0",
   "runtime": {
-    "release": null,
-    "payload_sha256": null
+    "release": {
+      "repo": "kapanet-dev/kapa_mcp",
+      "tag": "v0.3.0",
+      "commit": "f4617b097d2e9cbac56a0fa80f6189e3e8718564"
+    },
+    "payload_sha256": "0bce35ed56d39c90aca03967460e6656443b6f2bb9e10dfc877108834b31f1c6"
   },
   "packages": {
     "claude-code/kapa": {
       "name": "kapa",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "root": "plugins/kapa",
       "files": {
-        ".claude-plugin/plugin.json": "b78671dcf3673a795b6160bc7debbbea338cf4df874c50b1c82737834b720653",
+        ".claude-plugin/plugin.json": "3ad14236f4d459d851ecf20271e268f29a1c3e2425d9ae5eb138984f1d322412",
         ".mcp.json": "c38041400c33fa024475eb136ce800206f2a36deb2f6a9d79174f73827daaebd",
         "entry.py": "edf12e062a9fadcc76e02bdf61aa9694336f3cd0ee1a068d4f74cb330248d967",
-        "runtime.json": "6774cc920d10362386e403a6cd91972643ac350aab0c80302f93c8999f5de3ed",
-        "skills/kapa-reader/SKILL.md": "819a565b2f3f6d5fed84106f942e8aa88e8c74b87e7c4d9370d94d2f3cad9736"
+        "runtime.json": "1feb826bd6a1dcd316e9356570d50cd390189cf6915f4afa7353459e7926cd38",
+        "skills/kapa-reader/SKILL.md": "3da7c5928162417e2f4df9019fc8bb578e55856f45e4cf8c7c929ffdd5ba8b80"
       },
-      "sha256": "87fe274aeb5a407346f6189ae4878b58f51a01d362dac71eafdd22d200f75a66"
+      "sha256": "470ff0b7a1cef547daba29794057c100c21ec62f4257f1ba4e4ea53548a0fcf7"
     },
     "codex/kapa": {
       "name": "kapa",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "root": "plugins/kapa-skills",
       "files": {
-        ".codex-plugin/plugin.json": "900ce7be814270baa64acb6e87ded841e025279f230b5d7e270cc013d6da9d8e",
-        "skills/kapa-reader/SKILL.md": "819a565b2f3f6d5fed84106f942e8aa88e8c74b87e7c4d9370d94d2f3cad9736"
+        ".codex-plugin/plugin.json": "a711f62447a99516ffe293c660801a4aad7bee1f31ca71cb067d85f1690da35a",
+        "skills/kapa-reader/SKILL.md": "3da7c5928162417e2f4df9019fc8bb578e55856f45e4cf8c7c929ffdd5ba8b80"
       },
-      "sha256": "6b00fda95d02e6177ea41c127a0688590ce25e5e5c622106925300d7fa470952"
+      "sha256": "b14144abb74d2ccec41a036f684a241baa22c2b6f3a254fa9cf7e5b3c1d747f8"
     }
   }
 }
