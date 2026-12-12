@@ -4,8 +4,10 @@
 
 An interrupted write run resumes: documents finished in that run are recorded in
 sources/laws/.fetch_versions.partial.json (local, git-ignored) with the manifest identity and
-the sha256 of the written history, and are skipped on the next run while both still match.
-A run without failures removes the journal; --force ignores it and fetches every document.
+the sha256 of the written history, and are not requested again while both still match; their
+date-dependent statuses are recomputed offline for the resume date (classify). The journal keeps
+the union of selected collections and is removed only after a run without failures leaves every
+document in that scope done; --force ignores it and fetches every document.
 """
 import argparse, datetime, html, json, pathlib, re, sys, time, urllib.parse
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -81,6 +83,11 @@ def parse_history(page, name, seq, today=None, anchor_ef=None, title_resolver=No
         versions.append(dict(lsiSeq=s, efYd=ef, ancYd=anc, ancNo=no,
                              name=name if same else shown, kind=kind,
                              status='past' if same else 'predecessor'))
+    return classify(versions, name, seq, today, anchor_ef)
+
+
+def classify(versions, name, seq, today, anchor_ef=None):
+    """Order rows and assign date-dependent statuses; rows start as past/predecessor."""
     anchor = [v for v in versions if v['lsiSeq'] == seq
               and (v['efYd'] == anchor_ef if anchor_ef is not None else v['efYd'] <= today)]
     if not anchor or not any(v['name'] == name for v in anchor):
@@ -126,12 +133,17 @@ def main():
     failures, changed, count, scheduled = [], [], 0, 0
     title_requests = 0
     journal_path = SRC / JOURNAL_NAME
-    journal = dict(started=korea_today().isoformat(), done={})
+    selected = sorted(args.collections or known)
+    journal = dict(started=korea_today().isoformat(), scope=selected, done={})
     if not args.check and not args.force:
         try:
             loaded = json.loads(journal_path.read_text(encoding='utf-8'))
             if isinstance(loaded, dict) and isinstance(loaded.get('done'), dict):
                 journal = loaded
+                old_scope = loaded.get('scope')
+                # A journal without a scope predates scoping; keep it until a full run finishes.
+                old_scope = old_scope if isinstance(old_scope, list) else sorted(known)
+                journal['scope'] = sorted((set(old_scope) & known) | set(selected))
                 print(f"resuming run started {journal.get('started')}: {len(journal['done'])} documents done "
                       '(--force to restart)', flush=True)
         except (OSError, ValueError):
@@ -162,11 +174,37 @@ def main():
                 meta = man[key]
                 path = SRC / c['id'] / 'versions' / f"{d['level']}.json"
                 rec = finished(key, meta, path)
+                versions = None
                 if rec:
-                    if rec.get('changed'):
+                    # Reuse the fetched rows, but classify them for today: a resume on a later
+                    # date must not keep statuses that a scheduled amendment or repeal changed.
+                    try:
+                        stored = json.loads(path.read_text(encoding='utf-8'))
+                        rows = [dict(v, status='past' if norm(v['name']) == norm(d['name']) else 'predecessor')
+                                for v in stored['versions']]
+                        versions = classify(rows, d['name'], meta['lsiSeq'],
+                                            korea_today().strftime('%Y%m%d'), meta['efYd'])
+                    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                        versions = None
+                if versions is not None:
+                    result = dict(lsId=stored['lsId'], name=d['name'], fetched=korea_today().isoformat(),
+                                  versions=versions)
+                    text = json.dumps(result, ensure_ascii=False, indent=1) + '\n'
+                    moved = versions != stored['versions']
+                    if text.encode('utf-8') != path.read_bytes():
+                        wbytes(path, text)
+                    if rec.get('changed') or moved:
                         changed.append(key)
+                        print(f'CHANGED {key}')
+                    for v in versions:
+                        if v['status'] == 'scheduled':
+                            scheduled += 1
+                            print(f'SCHEDULED {key} {v["lsiSeq"]} 공포 {v["ancYd"]} 시행 {v["efYd"]} — 부칙·경과조치 확인 필요')
+                    journal['done'][key] = dict(rec, sha256=sha256(text.encode('utf-8')),
+                                                changed=bool(rec.get('changed') or moved))
+                    wbytes(journal_path, json.dumps(journal, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
                     count += 1
-                    print(f'SKIP {key}: done in this run', flush=True)
+                    print(f'SKIP {key}: done in this run; statuses reclassified for today', flush=True)
                     continue
                 # Read identifiers from the actual body, never infer lsId from lsiSeq.
                 page = lawgo.fetch_body(meta['lsiSeq'], meta['efYd'])
@@ -208,7 +246,9 @@ def main():
             except Exception as exc:
                 failures.append(key)
                 print(f'FAIL {key}: {exc}', flush=True)
-    if not args.check and not failures and journal_path.exists():
+    scope_keys = {f"{c['id']}/{d['level']}" for c in CAT['collections'] if c['id'] in journal.get('scope', ())
+                  for d in c['docs']}
+    if not args.check and not failures and journal_path.exists() and scope_keys <= set(journal['done']):
         journal_path.unlink()
     print(f'live title requests: {title_requests}')
     print(f'documents: {count}; changed: {len(changed)}; failures: {len(failures)}')

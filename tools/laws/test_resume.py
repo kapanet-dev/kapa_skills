@@ -181,14 +181,29 @@ class FetchLawsResumeTest(unittest.TestCase):
         self.assertEqual(tree(self.full), self.expected)
 
 
-def history_item(seq, name):
-    return (f"<li><a onclick=\"lsViewLsHst2('{seq}', '20200101', '00100', '20200101', 'N', '0', '일부개정')\">"
+def history_item(seq, name, anc='20200101', ef='20200101', kind='일부개정'):
+    return (f"<li><a onclick=\"lsViewLsHst2('{seq}', '{anc}', '00100', '{ef}', 'N', '0', '{kind}')\">"
             f"<b>1. {name}</b></a></li>")
 
 
+OTHER = dict(id='other', docs=[dict(level='act', name='다른 법', label='법')])
+CAT2 = dict(collections=[*CAT['collections'], OTHER])
+SEQ_NAME = {'1': '시험 법', '2': '시험 법 시행령', '3': '시험 법 시행규칙', '4': '다른 법'}
+# The act's lineage has a repeal promulgated 2026-12-01 that takes effect on 2026-12-13.
+REPEAL = history_item('9', '시험 법', anc='20261201', ef='20261213', kind='폐지')
+
+
+def write_manifest(src, cat):
+    seqs = iter('1234')
+    man = {f"{c['id']}/{d['level']}": dict(lsiSeq=next(seqs), efYd='20200101')
+           for c in cat['collections'] for d in c['docs']}
+    (src / 'manifest.json').write_text(json.dumps(man), encoding='utf-8')
+
+
 class FakeHistory:
-    def __init__(self, kill_after=None):
+    def __init__(self, kill_after=None, extra=None):
         self.kill_after = kill_after
+        self.extra = extra or {}
         self.bodies, self.histories = [], []
 
     def fetch_body(self, seq, ef):
@@ -200,15 +215,14 @@ class FakeHistory:
             raise Killed
         seq = urllib.parse.parse_qs(data.decode())['lsiSeq'][0]
         self.histories.append(seq)
-        name = {d['name']: d for d in DOCS}
-        return history_item(seq, [n for n, s in zip(name, ('1', '2', '3')) if s == seq][0]).encode()
+        return (self.extra.get(seq, '') + history_item(seq, SEQ_NAME[seq])).encode()
 
 
-def run_versions(src, fake, *flags):
+def run_versions(src, fake, *flags, today=datetime.date(2026, 12, 12), cat=CAT):
     output = Output()
     with patch.object(fetch_versions, 'SRC', src), patch.object(fetch_versions, 'MAN', src / 'manifest.json'), \
-         patch.object(fetch_versions, 'CAT', CAT), \
-         patch.object(fetch_versions, 'korea_today', return_value=datetime.date(2026, 12, 12)), \
+         patch.object(fetch_versions, 'CAT', cat), \
+         patch.object(fetch_versions, 'korea_today', return_value=today), \
          patch.object(fetch_versions.time, 'sleep'), \
          patch.object(lawgo, 'fetch_body', side_effect=fake.fetch_body), patch.object(lawgo, 'verify_body'), \
          patch.object(lawgo, 'hidden', return_value='009471'), patch.object(lawgo, '_get', side_effect=fake.get), \
@@ -224,8 +238,7 @@ class FetchVersionsResumeTest(unittest.TestCase):
         for name in ('full', 'src'):
             src = pathlib.Path(self.tmp.name) / name
             src.mkdir()
-            man = {f"test/{d['level']}": dict(lsiSeq=s, efYd='20200101') for d, s in zip(DOCS, '123')}
-            (src / 'manifest.json').write_text(json.dumps(man), encoding='utf-8')
+            write_manifest(src, CAT)
             self.dirs.append(src)
         self.full, self.src = self.dirs
         code, _ = run_versions(self.full, FakeHistory())
@@ -263,6 +276,52 @@ class FetchVersionsResumeTest(unittest.TestCase):
         self.assertEqual(run_versions(self.full, forced, '--force')[0], 0)
         self.assertEqual(forced.bodies, ['1', '2', '3'])
         self.assertEqual(tree(self.full), self.expected)
+
+    def test_resume_on_later_date_reclassifies_statuses_offline(self):
+        """Killed on 12-12, resumed on 12-13 after a repeal took effect (Codex P2 on PR #70)."""
+        later = datetime.date(2026, 12, 13)
+        expected_dir = pathlib.Path(self.tmp.name) / 'later'
+        expected_dir.mkdir()
+        write_manifest(expected_dir, CAT)
+        self.assertEqual(run_versions(expected_dir, FakeHistory(extra={'1': REPEAL}), today=later)[0], 0)
+        expected = tree(expected_dir)
+        statuses = [v['status'] for v in json.loads(expected['test/versions/act.json'])['versions']]
+        self.assertEqual(statuses, ['repealed', 'past'])
+        with self.assertRaises(Killed):
+            run_versions(self.src, FakeHistory(kill_after=1, extra={'1': REPEAL}))
+        before = json.loads((self.src / 'test/versions/act.json').read_bytes())
+        self.assertEqual([v['status'] for v in before['versions']], ['scheduled', 'current'])
+        rerun = FakeHistory(extra={'1': REPEAL})
+        code, out = run_versions(self.src, rerun, today=later)
+        self.assertEqual(code, 0)
+        self.assertEqual(rerun.histories, ['2', '3'])  # the act is reused, not requested
+        self.assertIn('SKIP test/act', out)
+        self.assertEqual(tree(self.src), expected)
+        self.assertFalse((self.src / fetch_versions.JOURNAL_NAME).exists())
+
+    def test_subset_run_keeps_journal_for_unfinished_scope(self):
+        """A one-collection run must not erase an unfinished full run's records (Codex P2 on PR #70)."""
+        full = pathlib.Path(self.tmp.name) / 'full2'
+        full.mkdir()
+        write_manifest(full, CAT2)
+        self.assertEqual(run_versions(full, FakeHistory(), cat=CAT2)[0], 0)
+        expected = tree(full)
+        src = pathlib.Path(self.tmp.name) / 'src2'
+        src.mkdir()
+        write_manifest(src, CAT2)
+        with self.assertRaises(Killed):
+            run_versions(src, FakeHistory(kill_after=2), cat=CAT2)
+        only = FakeHistory()
+        self.assertEqual(run_versions(src, only, 'other', cat=CAT2)[0], 0)
+        self.assertEqual(only.histories, ['4'])
+        journal = json.loads((src / fetch_versions.JOURNAL_NAME).read_bytes())
+        self.assertEqual(sorted(journal['done']), ['other/act', 'test/act', 'test/decree'])
+        self.assertEqual(journal['scope'], ['other', 'test'])
+        rest = FakeHistory()
+        self.assertEqual(run_versions(src, rest, cat=CAT2)[0], 0)
+        self.assertEqual(rest.histories, ['3'])
+        self.assertFalse((src / fetch_versions.JOURNAL_NAME).exists())
+        self.assertEqual(tree(src), expected)
 
     def test_check_mode_ignores_journal(self):
         with self.assertRaises(Killed):
