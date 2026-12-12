@@ -3,3 +3,7 @@ __pycache__/
 .site-src/
 site/
 .venv-docs/
+# fetch_laws / fetch_versions 재개 기록(로컬 전용)
+sources/laws/.fetch_laws.state.json
+sources/laws/.fetch_versions.partial.json
+sources/laws/**/.*.tmp
