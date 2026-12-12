@@ -51,9 +51,9 @@ laws/
 
 | 명령 | 하는 일 |
 |---|---|
-| `python -I tools/laws/fetch_laws.py [컬렉션…]` | 현행 법령 수집 → `sources/laws/` (조문 JSON, 부칙, 별표 텍스트, manifest) |
+| `python -I tools/laws/fetch_laws.py [컬렉션…] [--force]` | 현행 법령 수집 → `sources/laws/` (조문 JSON, 부칙, 별표 텍스트, manifest). 중단 후 다시 실행하면 같은 판본·해시가 맞는 본문·별표는 다시 받지 않는다(`--force`: 전부 다시 받기) |
 | `python -I tools/laws/fetch_laws.py --check` | 수집하지 않고 현행 판본과 manifest 비교(바뀐 법령 보고) |
-| `python -I tools/laws/fetch_versions.py [컬렉션…] [--check]` | 연혁 목록 수집·manifest 법령ID 보강 / 미시행 개정과 목록 변화 확인(쓰기 없음) |
+| `python -I tools/laws/fetch_versions.py [컬렉션…] [--check] [--force]` | 연혁 목록 수집·manifest 법령ID 보강 / 미시행 개정과 목록 변화 확인(쓰기 없음). 중단된 수집은 끝낸 법령을 건너뛰고 이어 간다(`--force`: 처음부터) |
 | `python -I tools/laws/fetch_version.py <컬렉션> <level> (<lsiSeq> [--ef YYYY-MM-DD] 또는 --at YYYY-MM-DD)` | 필요한 과거 시행 판본 본문·부칙 저장. 중복 lsiSeq 는 시행일 필수([판본 식별](../docs/LAW-VERSIONS.md)) |
 | `python -I tools/laws/build_index.py [--check]` | `docs/law-index.json` 법령·현행 조문·실무기준 조항 색인 생성 / 최신 검사 |
 | `python -I tools/laws/diff_laws.py [--markdown]` | 기준 커밋 대비 조문 단위 변경 목록(신설·삭제·내용 변경 등과 영향 스킬) |
@@ -63,6 +63,8 @@ laws/
 | `python -I tools/graph.py [--check] [--json]` | 저장소 전체 인용 그래프 → 각 스킬의 "들어오는 연결" 블록, `docs/graph.json` |
 | `python -I tools/laws/annex_prep.py <작업폴더> [컬렉션…]` | 별표 가공 준비: 수록 별표의 원본 PDF 를 페이지 이미지로 렌더링하고 작업 목록 생성. 가공본은 `sources/laws/<컬렉션>/annex-md/` (원본 PDF 번호 기록, 개정 시 검사가 알림) |
 | `python -I tools/laws/draft_topics.py <컬렉션>` | 새 컬렉션의 배정표 초안(법의 장·절 기준, 하위 법령은 인용·장 이름으로 연결) |
+
+수집 도구는 파일을 임시 파일+교체로 원자적으로 쓰고 manifest 를 법령 하나마다 갱신한다. 재개 기록은 로컬 전용 파일 `sources/laws/.fetch_laws.state.json`(판본 식별자·파일 sha256)과 `sources/laws/.fetch_versions.partial.json`(실패 없이 끝나면 삭제)이며 git 에 올리지 않는다. 현행 판본 확인(`fetch_laws`)은 매번 하고, manifest 의 `fetched` 는 그 확인일이다. 판본 번호가 같은데 원문이나 파서가 바뀐 경우처럼 저장본을 믿을 수 없으면 `--force` 로 다시 받는다.
 
 ## 출처와 이용 조건
 
