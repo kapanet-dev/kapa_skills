@@ -51,5 +51,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 ## 면책
 
+> **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
+>
+> *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
+
 `SKILL.md` 의 요약·확인사항, 입구 스킬, 별표 가공본은 원문을 찾아 읽기 위한 보조 자료다. 원문(실무기준 고시, 국가법령정보센터의 법령·별표 원본)과 다르면 원문이 우선한다.
 관계법령은 수집 시점의 현행본이며 B·C층은 일부 조문만 수록한다. 법적 판단은 해당 시점의 원문으로 확인한다.
