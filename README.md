@@ -205,14 +205,16 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 
 ### Claude Code 설치
 
-Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`):
+Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`. uv 등으로 설치해 `py -3.12`가 찾지 못하는 Python 3.12라면 둘째 줄을 `$py = 'C:\...\python.exe'`(그 Python의 절대 경로)로 바꾼다. 블록 전체를 한 번에 붙여 넣는다. 확인이 실패하면 뒤 명령은 실행되지 않는다):
 
 ```powershell
-$ver = '0.2.2'
+& {
+$ErrorActionPreference = 'Stop'; $ver = '0.2.2'
 $py = & py -3.12 -I -c "import sys; print(sys.executable)"; if ($LASTEXITCODE -or -not $py) { throw 'Python 3.12가 필요합니다' }
 claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver"
 claude plugin install kapa@kapanet --config "python=$py"
 claude plugin list
+}
 ```
 
 macOS/Linux:
@@ -229,10 +231,11 @@ claude plugin list
 
 `marketplace add`는 마켓을 사용자 설정(`settings.json`)의 `extraKnownMarketplaces.kapanet`에 **선언**한다. 선언된 GitHub 마켓은 다른 태그로 다시 추가할 수 없고(`Cannot add marketplace "kapanet": its source doesn't match its extraKnownMarketplaces entry`), `claude plugin marketplace remove kapanet`은 설치된 플러그인과 그 설정(`python`)·데이터까지 지우므로 **쓰지 않는다**. 대신 선언의 `ref`만 새 태그로 옮긴 뒤, 같은 출처로 마켓을 다시 추가하고 플러그인을 갱신한다. 설정 파일은 `settings.json.bak`으로 먼저 백업한다. `ref`를 옮긴 뒤 다시 추가하기 전까지는 `kapa@kapanet`이 `failed to load`로 보이는데, 다음 명령이 바로 해결한다. `claude plugin marketplace update kapanet`만으로는 옮겨지지 않는다.
 
-Windows PowerShell (`$ver`에 옮길 판을 넣는다):
+Windows PowerShell (`$ver`에 옮길 판을 넣는다. 블록 전체를 한 번에 붙여 넣는다. 선언을 찾지 못하면 설정을 바꾸지 않고 멈춘다):
 
 ```powershell
-$ver = '0.2.2'
+& {
+$ErrorActionPreference = 'Stop'; $ver = '0.2.2'
 $f = Join-Path $(if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$env:USERPROFILE\.claude" }) 'settings.json'
 Copy-Item $f "$f.bak"
 $s = [IO.File]::ReadAllText($f) | ConvertFrom-Json
@@ -244,11 +247,14 @@ claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver"
 claude plugin update kapa@kapanet
 claude plugin marketplace list
 claude plugin list
+}
 ```
 
-macOS/Linux:
+macOS/Linux (블록 전체를 한 번에 붙여 넣는다. 어느 단계든 실패하면 멈춘다):
 
 ```bash
+(
+set -eu
 ver=0.2.2
 f="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
 cp "$f" "$f.bak"
@@ -268,21 +274,22 @@ claude plugin marketplace add "kapanet-dev/kapa_skills#plugin-v$ver"
 claude plugin update kapa@kapanet
 claude plugin marketplace list
 claude plugin list
+)
 ```
 
-확인: `claude plugin update`가 `Plugin "kapa" updated from <이전 판> to 0.2.2`(이미 같은 판이면 최신이라는 안내)를 출력하고, `claude plugin marketplace list`의 `kapanet`이 `Source: GitHub (kapanet-dev/kapa_skills@plugin-v0.2.2)`, `claude plugin list`의 `kapa@kapanet`이 `Version: 0.2.2`, `Status: ✔ enabled`이면 된다. 플러그인 설정(`python`)은 그대로 남는다. 새 세션을 열어야 적용된다. 되돌리기도 같은 절차에 낮은 판을 넣으면 된다. 태그 없이 `kapanet-dev/kapa_skills`로 미리보기판을 설치했던 사용자도 이 절차로 태그에 고정된다.
+확인: `claude plugin update`가 `Plugin "kapa" updated from <이전 판> to 0.2.2`(이미 같은 판이면 최신이라는 안내)를 출력하고, `claude plugin marketplace list`의 `kapanet`이 `Source: GitHub (kapanet-dev/kapa_skills@plugin-v0.2.2)`, `claude plugin list`의 `kapa@kapanet`이 `Version: 0.2.2`, `Status: ✔ enabled`이면 된다. 플러그인 설정(`python`)은 그대로 남는다. 새 세션을 열어야 적용된다. 되돌리기도 같은 절차에 낮은 판을 넣으면 된다. 단, [릴리스 페이지](https://github.com/kapanet-dev/kapa_skills/releases)에 `plugin-v<판>` 태그로 발행된 판만 넣을 수 있다(없는 태그는 `Remote branch plugin-v… not found`로 실패한다). 태그 없이 `kapanet-dev/kapa_skills`로 미리보기판을 설치했던 사용자도 이 절차로 태그에 고정된다.
 
 ### Codex
 
 모든 OS:
 
 ```bash
-codex plugin marketplace add kapanet-dev/kapa_skills
+codex plugin marketplace add kapanet-dev/kapa_skills --ref plugin-v0.2.2
 codex plugin add kapa@kapanet
 codex plugin list --json
 ```
 
-갱신은 `codex plugin marketplace upgrade kapanet` 후 `codex plugin add kapa@kapanet`, 제거는 `codex plugin remove kapa@kapanet`이다. 판 고정·되돌리기는 `codex plugin marketplace remove kapanet` → `codex plugin marketplace add kapanet-dev/kapa_skills --ref plugin-v<판>` → `codex plugin add kapa@kapanet` 순서다(Codex에는 위 Claude 선언 제약이 없다).
+`codex plugin list --json`의 `kapa@kapanet`이 `"version": "0.2.2"`, `"enabled": true`이면 된다. 태그에 고정된 마켓은 `codex plugin marketplace upgrade kapanet`으로 다른 판으로 옮겨지지 않는다. 갱신·되돌리기는 `codex plugin marketplace remove kapanet` → `codex plugin marketplace add kapanet-dev/kapa_skills --ref plugin-v<판>` → `codex plugin add kapa@kapanet` 순서다(Codex에는 위 Claude 선언 제약이 없다). 제거는 `codex plugin remove kapa@kapanet`이다.
 
 ## 구조
 

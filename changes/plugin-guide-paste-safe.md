@@ -1,0 +1,1 @@
+- README 플러그인 설치·갱신 블록을 붙여넣기에 안전하게 고쳤다. PowerShell 블록은 `& { … }`와 `$ErrorActionPreference = 'Stop'`, bash 갱신 블록은 `( set -eu … )`로 감싸 확인이 실패하면 뒤 명령(마켓 추가·설정 기록)이 실행되지 않는다. `py -3.12`가 찾지 못하는 uv 설치 Python 안내, 되돌리기는 발행된 `plugin-v<판>` 태그만 가능하다는 안내를 더했고, Codex 설치도 `--ref plugin-v0.2.2`로 고정했다. 임시 HOME에서 Claude Code 2.1.347·Codex 0.177.4로 재시험. 문서만 변경.
