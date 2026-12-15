@@ -205,7 +205,7 @@ if [ -d "$repo" ] && [ ! -e "$repo.saved" ]; then mv "$repo" "$repo.saved"; fi
 
 ### Claude Code 설치
 
-Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`. uv 등으로 설치해 `py -3.12`가 찾지 못하는 Python 3.12라면 둘째 줄을 `$py = 'C:\...\python.exe'`(그 Python의 절대 경로)로 바꾼다. 블록 전체를 한 번에 붙여 넣는다. 확인이 실패하면 뒤 명령은 실행되지 않는다):
+Windows PowerShell (Python 3.12의 **절대 경로**를 플러그인 설정으로 넘긴다. PATH 검색은 쓰지 않는다. Python 3.12가 없으면 먼저 `winget install --exact --id Python.Python.3.12 --source winget`. uv 등으로 설치해 `py -3.12`가 찾지 못하는 Python 3.12라면 `$py = & py -3.12`로 시작하는 줄 전체를 `$py = 'C:\...\python.exe'`(그 Python의 절대 경로)로 바꾼다. `$ErrorActionPreference`·`$ver` 줄은 그대로 둔다. 블록 전체를 한 번에 붙여 넣는다. 확인이 실패하면 뒤 명령은 실행되지 않는다):
 
 ```powershell
 & {
