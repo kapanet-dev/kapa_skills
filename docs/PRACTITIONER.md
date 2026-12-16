@@ -25,11 +25,13 @@
 
 ## 시장자료: 무엇을 보여 주는가
 
-서울 아파트 실거래를 조회해 채택·배제 사유를 남기려면 [거래사례 비교표 안내](PRACTITIONER-COMPARABLES.md)를 참고한다.
+실거래와 통계는 전국을 대상으로 서울부터 수집했다. 부산 아파트 거래를 찾을 때는 먼저 해당 판본의 시군구와 계약월을 확인한다. 전국 집계만으로 부산의 값을 대신할 수 없다.
+
+현재 비교표가 지원하는 서울 아파트 실거래를 조회해 채택·배제 사유를 남기려면 [거래사례 비교표 안내](PRACTITIONER-COMPARABLES.md)를 참고한다.
 
 | 공개 데이터 | 범위·단위 | 제공기관·출처 |
 |---|---|---|
-| [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 서울 아파트 개별 실거래 | 국토교통부 / 공공데이터포털 |
+| [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 아파트 개별 실거래(지역·기간은 판본별 확인) | 국토교통부 / 공공데이터포털 |
 | [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
 | [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
 
