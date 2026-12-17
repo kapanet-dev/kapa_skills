@@ -151,7 +151,7 @@ def _text(fragment):
     s = H.unescape(re.sub(r'<[^>]+>', ' ', s))
     return re.sub(r'\s+', ' ', s).strip()
 
-ART = re.compile(r'^제(\d+)조(?:의(\d+))?\s*(?:\(([^)]*(?:\([^)]*\)[^)]*)*)\))?\s*(.*)$')
+ART = re.compile(r'^제(\d+)조(?:의(\d+))?\s*(?:\(([^)]*)\))?\s*(.*)$')
 
 def parse(page):
     """→ dict(headings=[{key, level, title, before}], articles=[{key, no, title, lines, deleted, path}], annexes=[...], addenda=str)"""
