@@ -1,10 +1,10 @@
-# kapa_skills
+# KAPANET-DEV 감정평가 스킬 (kapa_skills)
 
 > **비공식 프로젝트입니다.** 한국산업인력공단(Q-Net), 국토교통부, 한국감정평가사협회와 무관하며, 이들 기관의 승인·후원을 받지 않았습니다. 공식 정답·법령 해석·감정평가 결과를 보증하지 않으니 중요한 판단은 원문과 공식 자료로 확인하세요.
 >
 > *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
 
-[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [kapanet-dev 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
 
 이 저장소는 **법령·실무기준과 실무자 업무 안내**를 담당합니다. AI 클라이언트에 연결하는 설치·문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
 
@@ -358,7 +358,7 @@ python -I tools/validate.py                # 검증 (오류 0 이어야 함)
 
 공개는 법적 정확성·최신성 또는 공식답안 지위를 보증하지 않는다. 적용 시점의 원문과 관계법규를 직접 확인한다. 보안 취약점은 [보안 정책](SECURITY.md)에 따라 비공개로 신고한다.
 
-상단 배지는 GitHub 저장소 traffic views와 clone 수를 나타내며 외부 방문 추적 픽셀은 사용하지 않는다. `uniques`는 일별 합계로, 평생 중복 제거한 사용자 수가 아니다. 일일 집계는 [traffic 워크플로](.github/workflows/traffic.yml)가 main을 동기화한 `traffic` 브랜치에 보존한다. 첫 성공 실행 전에는 배지가 없거나 오류로 보일 수 있다. 운영자는 중앙 `kapanet-dev/.github` 공개, 제한된 `TRAFFIC_TOKEN` Actions secret(Administration 읽기 전용), `contents: write` 허용 및 traffic 브랜치의 정상 push 허용을 확인해야 한다. 집계 데이터는 main에서 편집하거나 역병합하지 않는다.
+상단 배지는 GitHub 저장소 traffic views와 clone 수를 나타내며 외부 방문 추적 픽셀은 사용하지 않는다. `uniques`는 일별 합계로, 평생 중복 제거한 사용자 수가 아니다. 일일 집계는 [traffic 워크플로](.github/workflows/traffic.yml)가 main을 동기화한 `traffic` 브랜치에 보존한다. 첫 성공 실행 전에는 배지가 없거나 오류로 보일 수 있다. KAPANET-DEV 운영자는 중앙 `kapanet-dev/.github` 공개, 제한된 `TRAFFIC_TOKEN` Actions secret(Administration 읽기 전용), `contents: write` 허용 및 traffic 브랜치의 정상 push 허용을 확인해야 한다. 집계 데이터는 main에서 편집하거나 역병합하지 않는다.
 
 ## Codespaces
 
