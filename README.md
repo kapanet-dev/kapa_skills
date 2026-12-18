@@ -16,7 +16,7 @@
 | 컬렉션 | 내용 | 입구 |
 |---|---|---|
 | [appraisal-practice-standards](appraisal-practice-standards/README.md) | 「감정평가 실무기준」(국토교통부고시 제2023-522호) [100]–[900] 전 조항. 입구 1 + 작업 절차 4 + 내용 스킬 41 | [00-practice-standards-start](appraisal-practice-standards/00-practice-standards-start/SKILL.md) |
-| [laws](laws/README.md) | 관계법령. A층(전문): 토지보상법, 감정평가법·감정평가에 관한 규칙, 부동산공시법, 국토계획법, 도시정비법. B층: 실무기준·토지보상법 시행규칙이 인용한 다른 법령 조항. 주제 스킬 80 + 입구 | [00-laws-start](laws/00-laws-start/SKILL.md) |
+| [laws](laws/README.md) | 관계법령. A층은 주요 법령의 전 조문, B층은 실무기준과 토지보상법 시행규칙 제5장이 조문 번호로 인용한 다른 법령의 조항과 별표, C층은 토지보상법 별표에 열거된 공익사업 근거법 중 A층에 없는 법률에서 토지보상법을 언급한 조문을 수록한다. [수용·보상 절차 안내](laws/workflow-compensation-chain/SKILL.md)는 공익사업 근거법에서 토지보상법과 실무기준으로 이어지는 검토 순서를 설명한다. | [00-laws-start](laws/00-laws-start/SKILL.md) |
 
 ## 분류와 색인 관리
 
