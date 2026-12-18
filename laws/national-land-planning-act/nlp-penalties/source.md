@@ -6,7 +6,7 @@
 
 ## 법 — 「국토의 계획 및 이용에 관한 법률」
 
-공포 2026. 3. 5. 제21447호 · 시행 2026. 7. 1. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=284013&efYd=20260701>
+공포 2026. 6. 16. 제21812호 · 시행 2026. 12. 17. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286981&efYd=20261217>
 
 <!-- 제12장 벌칙 -->
 

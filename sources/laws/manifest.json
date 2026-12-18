@@ -49,15 +49,15 @@
  },
  "land-compensation-act/act": {
   "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률",
-  "lsiSeq": "289333",
-  "ancNo": "21901",
-  "ancYd": "20260908",
-  "efYd": "20260908",
-  "fetched": "2026-11-08",
-  "articles": 108,
+  "lsId": "009295",
+  "lsiSeq": "286797",
+  "ancNo": "21810",
+  "ancYd": "20260616",
+  "efYd": "20261217",
+  "fetched": "2026-12-18",
+  "articles": 109,
   "annexes": 1,
-  "sha256": "da81368268dfa4ca",
-  "lsId": "009295"
+  "sha256": "ed87f3e779dc0e9f"
  },
  "land-compensation-act/decree": {
   "name": "공익사업을 위한 토지 등의 취득 및 보상에 관한 법률 시행령",
@@ -85,15 +85,15 @@
  },
  "national-land-planning-act/act": {
   "name": "국토의 계획 및 이용에 관한 법률",
-  "lsiSeq": "284013",
-  "ancNo": "21447",
-  "ancYd": "20260305",
-  "efYd": "20260701",
-  "fetched": "2026-11-08",
-  "articles": 182,
+  "lsId": "009294",
+  "lsiSeq": "286981",
+  "ancNo": "21812",
+  "ancYd": "20260616",
+  "efYd": "20261217",
+  "fetched": "2026-12-18",
+  "articles": 183,
   "annexes": 0,
-  "sha256": "3f8b263db332e193",
-  "lsId": "009294"
+  "sha256": "0116899ab362d4d7"
  },
  "national-land-planning-act/decree": {
   "name": "국토의 계획 및 이용에 관한 법률 시행령",
