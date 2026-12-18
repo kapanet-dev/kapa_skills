@@ -429,6 +429,22 @@ N은 1 이상이어야 하며, 0이면 OK 줄에
   - 실무기준 개정과 관계법령 내용 변경은 MINOR 를 올린다. 법령의 개정 표시만 바뀌면 PATCH 다.
   - CHANGELOG 각 버전에 근거 고시 번호(실무기준)와 법령별 판본 변화(관계법령)를 기록한다.
 
+## Python 전체 검사
+
+저장소 루트의 Python 3.12 가상환경에서 다음 명령을 실행합니다. 기존 CI의 검증 작업도 변경 경로와 관계없이 한 번 실행합니다.
+
+```sh
+python -m pip install ruff==0.14.10
+python -I -B tools/check_python.py
+```
+
+검사기는 Git이 추적하는 모든 `.py`와 `.pyi`를 NUL 구분으로 찾아 작업 트리의 내용을 검사합니다. 새 파일은 먼저 `git add`로 등록하세요. lint와 포맷 검사 모두 `--isolated --target-version py312`를 사용하며 파일을 수정하지 않습니다.
+
+- [부트스트랩 원본과 생성 사본](packaging/README.md)인 `packaging/bootstrap/entry.py`와 `plugins/kapa/entry.py`는 배포 패키지의 바이트를 보존하기 위해 포맷에서만 제외합니다. 두 파일 모두 lint를 실행하고 `packaging/packages.lock.json`의 SHA-256과 대조합니다.
+- 법령·실무기준 원문, 생성된 스킬 본문과 색인, 승인된 비교 자료는 Python 파일이 아니므로 대상에 포함되지 않습니다. 생성 도구와 테스트 코드는 포함합니다. 현재 추적 중인 외부 Python 원문은 없습니다.
+
+수기 파일을 수정할 때는 `python -m ruff check --isolated --target-version py312 --fix --no-unsafe-fixes 경로`와 `python -m ruff format --isolated --target-version py312 경로`를 사용한 뒤 전체 검사를 다시 실행합니다.
+
 ## 라이선스와 출처
 
 법령 원문은 국가법령정보센터(law.go.kr) 현행 법령이며 「저작권법」 제7조에 따라 보호받지 않는다.
