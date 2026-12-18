@@ -5330,13 +5330,13 @@
       "page": "docs/comparisons/land.md",
       "relation_refs": [
         {
-          "from": "law/009295@289333#a70-p5",
-          "to": "law/009295@289333#a70-p3",
+          "from": "law/009295@286797#a70-p5",
+          "to": "law/009295@286797#a70-p3",
           "type": "overrides"
         },
         {
-          "from": "law/009295@289333#a70-p5",
-          "to": "law/009295@289333#a70-p4",
+          "from": "law/009295@286797#a70-p5",
+          "to": "law/009295@286797#a70-p4",
           "type": "overrides"
         }
       ],
@@ -5810,10 +5810,10 @@
     }
   ],
   "fixture_sha256": "903f8cd189f934ac526ec7ffb359b819ef1284925a3cd6157e2b0a70a5456ef0",
-  "law_index_sha256": "5bf49acb049f17c47fba4cbd22c5e791b4377650033e1220423edbe1a490a110",
+  "law_index_sha256": "054e37491b940fec4f3c4e2c75d6ac30ff7b4a0f12bb6940985420f5a55708e1",
   "license": "AGPL-3.0-only",
   "page_sha256": "e50ef81be355539346ae0b95064442987ee5aee040821a399a68312bfa52f17c",
-  "relations_sha256": "f4a4b3feb286419a5f89be4470c9e56d918516be028ffb221b26d16f1b9727db",
+  "relations_sha256": "d648ce755f13d6a678f0d24fc1cf52b5257dd66dbc39c0a9d76275bcded724ba",
   "schema_version": 1,
   "source_commit": "4d1412d9d9d29d06a034277097264b2c65193de5"
 }

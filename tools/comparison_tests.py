@@ -17,6 +17,44 @@ from tools import check_land_baseline as baseline
 from tools.land_router import FIXTURE, FIXTURE_SHA256, Invalid, load_land_router
 
 
+class EditionTests(unittest.TestCase):
+    def test_current_and_pinned_tampering(self):
+        data = baseline.load_fixture()
+        current = c.read("docs/law-index.json")["laws"]["009295"]["current"]
+        for key in sorted(c.ACT_EXCERPTS | {"AA"}):
+            path = data["sources"][key]
+            old = baseline.blob(path)
+            live = (c.ROOT / path).read_text(encoding="utf-8")
+            entries = [
+                entry
+                for eid, ev in data["evidence"].items()
+                if ev["source"] == key
+                for entry in data["requirement_inventory"]["by_evidence"][eid]
+            ]
+            self.assertTrue(entries)
+            c.verify_counterpart(key, old, live, current, entries)
+            for frozen, active, edition in [
+                (old + "!", live, current),
+                (old, live + "!", current),
+                (old, old, current),
+                (old, live, dict(current, efYd="20270617")),
+                (old, live, dict(current, lsiSeq="289333")),
+            ]:
+                with self.subTest(key=key, edition=edition), self.assertRaises(Invalid):
+                    c.verify_counterpart(key, frozen, active, edition, entries)
+            if key == "AA":
+                self.assertEqual(len(entries), 3)
+                for field in ("quote", "addendum"):
+                    bad = deepcopy(entries)
+                    bad[0][field] += "!"
+                    with self.assertRaises(Invalid):
+                        c.verify_counterpart(key, old, live, current, bad)
+
+    def test_unrelated_source_still_requires_exact_text(self):
+        with self.assertRaises(Invalid):
+            c.verify_counterpart("DA", "same", "changed", {}, [])
+
+
 class RouterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

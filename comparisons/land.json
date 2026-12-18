@@ -909,13 +909,13 @@
   "relation_refs": [
     {
       "type": "overrides",
-      "from": "law/009295@289333#a70-p5",
-      "to": "law/009295@289333#a70-p3"
+      "from": "law/009295@286797#a70-p5",
+      "to": "law/009295@286797#a70-p3"
     },
     {
       "type": "overrides",
-      "from": "law/009295@289333#a70-p5",
-      "to": "law/009295@289333#a70-p4"
+      "from": "law/009295@286797#a70-p5",
+      "to": "law/009295@286797#a70-p4"
     }
   ],
   "fixture": "comparisons/fixtures/pilot-land-fixtures.json",
