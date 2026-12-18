@@ -176,4 +176,4 @@ jobs:
       - if: env.SKIP_DOCS != 'true'
         run: python -I -B tools/build_site.py --strict
       - if: env.SKIP_DOCS != 'true'
-        run: mkdocs build --strict
+        run: python -m tools.zensical_pilot build

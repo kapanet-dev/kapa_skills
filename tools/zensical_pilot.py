@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Compare local builds of committed HEAD in a disposable clone."""
+"""Build the Pages site or compare both engines in a disposable clone."""
 
 import re
 import subprocess
@@ -34,7 +34,7 @@ def links(html):
     return [unescape(url) for url in HREF.findall(html) if "/edit/main/" in url]
 
 
-def compare(root):
+def finalize(root, compare=False):
     baseline = root / "baseline"
     candidate = root / "site"
     repo = yaml.safe_load((root / "mkdocs.yml").read_text("utf8"))["repo_url"]
@@ -52,14 +52,20 @@ def compare(root):
         output = candidate / page
         original = output.read_text("utf8")
         result = adapt(original, meta, repo)
-        expected = links((baseline / page).read_text("utf8"))
+        expected = links(original)
+        if len(expected) != 1:
+            raise ValueError(f"{page}: expected one source action")
+        target = edit_url(meta, repo, expected[0])
+        expected = [target] if target else []
+        if compare:
+            expected = links((baseline / page).read_text("utf8"))
         if links(result) != expected:
             raise ValueError(f"{page}: {links(result)} != {expected}")
         hidden += not expected
         if result != original:
             changed += 1
             output.write_text(result, encoding="utf8")
-    for directory in (baseline, candidate):
+    for directory in [baseline, candidate] if compare else [candidate]:
         actual = {p.relative_to(directory) for p in directory.rglob("index.html")}
         if not pages or pages != actual:
             raise ValueError(f"{directory}: page mismatch {pages ^ actual}")
@@ -69,6 +75,9 @@ def compare(root):
 
 
 def main():
+    if sys.argv[1:] == ["build"]:
+        build(ROOT)
+        return
     root = Path(tempfile.mkdtemp(prefix="skills-pilot-"))
     print(root, flush=True)
 
@@ -78,17 +87,25 @@ def main():
     run("git", "clone", "--quiet", "--no-local", "--depth=1", str(ROOT), ".")
     run(sys.executable, "tools/build_site.py", "--strict")
     run(sys.executable, "-m", "mkdocs", "build", "--strict", "-d", "baseline")
-    run(
-        sys.executable,
-        "-m",
-        "zensical",
-        "build",
-        "--clean",
-        "--strict",
-        "-f",
-        "mkdocs.yml",
+    build(root, compare=True)
+
+
+def build(root, compare=False):
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "zensical",
+            "build",
+            "--clean",
+            "--strict",
+            "-f",
+            "mkdocs.yml",
+        ],
+        cwd=root,
+        check=True,
     )
-    compare(root)
+    finalize(root, compare)
 
 
 if __name__ == "__main__":
