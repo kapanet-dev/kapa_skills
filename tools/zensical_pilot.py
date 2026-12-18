@@ -74,7 +74,29 @@ def finalize(root, compare=False):
     )
 
 
+def preview():
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+    subprocess.run(
+        [sys.executable, "-I", "-B", "tools/build_site.py", "--strict"],
+        cwd=ROOT,
+        check=True,
+    )
+    build(ROOT)
+    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT / "site"))
+    with ThreadingHTTPServer(("127.0.0.1", 8000), handler) as server:
+        print("http://127.0.0.1:8000/", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
 def main():
+    if sys.argv[1:] == ["preview"]:
+        preview()
+        return
     if sys.argv[1:] == ["build"]:
         build(ROOT)
         return
