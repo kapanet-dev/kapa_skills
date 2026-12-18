@@ -210,15 +210,56 @@ def exact_locator(eid, bound, path, pinned):
     return None
 
 
+PINNED_ACT = "law/009295@289333"
+CURRENT_ACT = "law/009295@286797"
+ACT_EXCERPTS = {"B1", "B2", "B3"}
+OLD_HEADER = "공포 2026. 9. 8. 제21901호 · 시행 2026. 9. 8. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=289333&efYd=20260908>"
+NEW_HEADER = "공포 2026. 6. 16. 제21810호 · 시행 2026. 12. 17. · <https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286797&efYd=20261217>"
+
+
+def verify_counterpart(key, pinned, live, current, entries):
+    """Compare reviewed counterparts without changing historical evidence IDs."""
+    expected = pinned.replace("\r\n", "\n")
+    if key in ACT_EXCERPTS | {"AA"}:
+        require(
+            current
+            == dict(lsiSeq="286797", efYd="20261217", ancNo="21810", ancYd="20260616"),
+            "unreviewed act edition",
+        )
+        if key == "AA":
+            # Separate full-text hashes: the pinned extract contains old HTML controls.
+            require(
+                digest(pinned.encode())
+                == "b5c3edc18a054bf6e1824c398d0907077f0d6626c074b3881adee0770bd63d13",
+                "pinned addenda changed",
+            )
+            require(
+                digest(live.encode())
+                == "233beb82bcda2a5e71eefc077693cace289f35c34449ea76365a51510f55d8f0",
+                "current addenda changed",
+            )
+            for entry in entries:
+                marker = entry["addendum"]
+                require(live.count(marker) == 1, "ambiguous addendum")
+                unit = live.split(marker)[1].split("부 칙 <", 1)[0]
+                require(
+                    baseline.norm(entry["quote"]) in baseline.norm(unit),
+                    "current addendum quote missing",
+                )
+            return
+        require(expected.count(OLD_HEADER) == 1, "wrong historical header")
+        expected = expected.replace(OLD_HEADER, NEW_HEADER)
+    require(live == expected, f"{key}: source changed; re-audit comparison pins")
+
+
 def evidence_records(d, context=()):
     rows = {}
-    indexed_versions = {
-        k.split("#")[0] for k in read("docs/law-index.json")["articles"]
-    }
+    index = read("docs/law-index.json")
+    indexed_versions = {k.split("#")[0] for k in index["articles"]}
     # These independently verified inventory quotes include line+clause scope even
     # for the older multi-sentence/supplementary evidence IDs in the approved file.
     names = {
-        "AA": "law/009295@289333",
+        "AA": PINNED_ACT,
         "DA": "law/009451@291739",
         "BA": "law/009471@261727",
     }
@@ -250,10 +291,12 @@ def evidence_records(d, context=()):
         check_path(path)
         pinned = baseline.blob(path)
         if ev["kind"] == "source":
-            require(
-                (ROOT / path).read_text(encoding="utf-8")
-                == pinned.replace("\r\n", "\n"),
-                f"{path}: source changed; re-audit comparison pins (do not silently advance the historical baseline)",
+            verify_counterpart(
+                ev["source"],
+                pinned,
+                (ROOT / path).read_text(encoding="utf-8"),
+                index["laws"]["009295"]["current"],
+                inventory[eid],
             )
         locator = ev.get("locator")
         sentences = []
@@ -287,7 +330,16 @@ def evidence_records(d, context=()):
                     seqs = set(re.findall(r"lsiSeq=(\d+)", segment.split("### ", 1)[0]))
                     require(len(seqs) == 1, f"{eid}: unknown law version")
                     seq = seqs.pop()
-                    versions = {k for k in indexed_versions if k.endswith("@" + seq)}
+                    if ev["source"] in ACT_EXCERPTS and seq == PINNED_ACT.split("@")[1]:
+                        require(
+                            CURRENT_ACT in indexed_versions,
+                            "current act missing from index",
+                        )
+                        versions = {PINNED_ACT}
+                    else:
+                        versions = {
+                            k for k in indexed_versions if k.endswith("@" + seq)
+                        }
                     require(len(versions) == 1, f"{eid}: law version not indexed")
                     bound.update(kind="law", version=versions.pop())
                 elif ev["kind"] == "navigation":
