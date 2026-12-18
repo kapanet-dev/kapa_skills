@@ -92,7 +92,7 @@ description: 「토지보상법」 법 제40–48조·영: 보상금 지급·공
 
 **laws/land-compensation-act**
 - [lca-general](../lca-general/SKILL.md) — `법 제40조`
-- [lca-objection-litigation](../lca-objection-litigation/SKILL.md) — `법 제40조`, `법 제44조`
+- [lca-objection-litigation](../lca-objection-litigation/SKILL.md) — `법 제40조`, `법 제43조`, `법 제44조`
 - [lca-penalties](../lca-penalties/SKILL.md) — `법 제43조`
 
 **laws/public-works-acts**
