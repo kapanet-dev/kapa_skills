@@ -6,7 +6,7 @@
 
 [스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
 
-이 저장소는 **법령·실무기준과 실무자 업무 안내**를 담당합니다. AI 클라이언트에 연결하는 설치·문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
+**법령·실무기준을 읽고 업무 순서를 정할 때**는 [실무자 시작 안내](docs/PRACTITIONER.md)를 따른다. 검색·원문 조회를 연결할 때는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 설치·문제 해결과 도구별 입력·결과를 확인한다. 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 확인한다.
 
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_skills)
@@ -25,7 +25,7 @@
 | 내 업무 | 첫 스킬 | 확인할 원문 |
 |---|---|---|
 | 감정평가 | [workflow-appraisal](appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md) | [실무기준 원문](appraisal-practice-standards/foundations/foundation-engagement/source.md) [300-3]·[300-4], 해당 물건의 실무기준 |
-| 서울 아파트 거래사례 정리 | [거래사례 비교표 안내](docs/PRACTITIONER-COMPARABLES.md) | [구분소유 부동산 실무기준 원문](appraisal-practice-standards/assets/real-estate/asset-condominium/source.md) [610-3.1] |
+| 거래사례 정리(현재 비교표는 서울 아파트용) | [거래사례 비교표 안내](docs/PRACTITIONER-COMPARABLES.md) | [구분소유 부동산 실무기준 원문](appraisal-practice-standards/assets/real-estate/asset-condominium/source.md) [610-3.1] |
 | 보상평가 | [workflow-compensation-chain](laws/workflow-compensation-chain/SKILL.md) | 사업별 근거법, [토지보상법 제67조·제68조](laws/land-compensation-act/lca-compensation-principles/source.md), 보상 유형별 실무기준 |
 | 담보평가 | [overlay-collateral](appraisal-practice-standards/overlays/purpose/overlay-collateral/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-collateral/source.md) [710], 의뢰서 |
 | 경매평가 | [overlay-auction](appraisal-practice-standards/overlays/purpose/overlay-auction/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-auction/source.md) [720], 법원 의뢰서·기록 |
@@ -37,12 +37,8 @@
 - **읽기 규칙** [skill-reading-rules](rules/skill-reading-rules/SKILL.md): 스킬을 읽고 답하는 모든 작업. 파일을 고치지 않는다.
 - **갱신 절차** [skill-update-maintenance](rules/skill-update-maintenance/SKILL.md): 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시받았을 때만 쓴다.
 
-1. **입구를 읽는다**: 감정평가 업무는 `appraisal-practice-standards/00-practice-standards-start/SKILL.md`, 법령 조문은 `laws/00-laws-start/SKILL.md`.
-   실무기준 입구는 작업 유형을 가려 작업 절차 스킬(`workflows/`)로 넘어간다.
-   - 평가 수행 → `workflow-appraisal`
-   - 조항·개념 질의 → `lookup-clause`
-   - 감정평가서 검토 → `workflow-report-review`
-   - 수임 판단 → `workflow-engagement-check`
+1. [저장소 입구](00-kapa-start/SKILL.md)에서 실무기준 업무와 법령 조문 질의를 구분한다. 설치 없이 읽을 때는 [실무기준 입구](appraisal-practice-standards/00-practice-standards-start/SKILL.md) 또는 [관계법령 입구](laws/00-laws-start/SKILL.md)의 안내를 따른다.
+   MCP를 연결했다면 서버가 제시한 후보가 의뢰 목적과 물건에 맞는지 확인한다. 예를 들어 기존 평가서의 누락 사항을 찾는 의뢰라면 [평가서 검토](appraisal-practice-standards/workflows/workflow-report-review/SKILL.md)에서 검토 항목을 정한다.
 2. 작업 절차 스킬이 가리키는 내용 스킬의 `SKILL.md` 를 읽는다. 요약, 확인사항, 함께 읽을 스킬, 참조 관계가 들어 있다.
 3. 판단하거나 인용하기 전에 같은 폴더의 `source.md` 에서 원문을 확인한다. 근거는 실무기준 표기(예: `[610-1.5.2.1-①]`) 또는 조문 표기(예: `토지보상법 시행규칙 제22조`)로 단다.
 4. 실무기준이 "감정평가관계법규에 따로 정한 것"으로 넘기는 내용은 `laws/` 의 법령 스킬로 확인한다. 실무기준 스킬의 "참조 관계"에 인용 조문 링크가 있다.

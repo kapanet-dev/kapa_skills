@@ -14,6 +14,20 @@ LINKED = ['rules/skill-reading-rules/SKILL.md', '00-kapa-start/SKILL.md',
           'appraisal-practice-standards/00-practice-standards-start/SKILL.md', 'laws/00-laws-start/SKILL.md']
 
 
+class ReaderGuideTests(unittest.TestCase):
+    def test_standalone_paths_and_optional_server(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ('README.md', 'docs/PRACTITIONER.md'):
+            page = root / name
+            guide = page.read_text(encoding='utf-8')
+            with self.subTest(page=name):
+                self.assertIn('https://kapanet-dev.github.io/kapa_mcp/', guide)
+                for target in LINKED[:2]:
+                    link = ('' if page.parent == root else '../') + target
+                    self.assertIn(f'({link})', guide)
+                    self.assertTrue((page.parent / link).is_file())
+
+
 class CatalogTests(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
