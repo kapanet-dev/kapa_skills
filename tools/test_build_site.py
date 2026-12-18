@@ -20,6 +20,10 @@ from mkdocs.utils.meta import get_data
 
 
 class SiteTests(unittest.TestCase):
+    def test_network_hub_home_link(self):
+        template = (site.ROOT / "site-overrides/main.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="https://kapanet-dev.github.io/">허브 홈</a>', template)
+
     def test_front_matter_yaml(self):
         valid = [
             "---\ntitle:\tGuide\n---\nBody\n",
