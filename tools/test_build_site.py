@@ -392,11 +392,11 @@ class PagesWorkflowTests(unittest.TestCase):
         self.assertIn("group: pages", workflow)
         self.assertIn("branches: [main]", workflow)
         self.assertIn("workflow_dispatch:", workflow)
-        self.assertIn("mkdocs build --strict", build)
+        self.assertIn("python -m tools.zensical_pilot build", build)
         ci = (root / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         self.assertIn("  offline-checks:", ci)
         self.assertIn("  docs-build:", ci)
-        self.assertIn("mkdocs build --strict", ci)
+        self.assertIn("python -m tools.zensical_pilot build", ci)
 
 
 if __name__ == "__main__":
