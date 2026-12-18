@@ -6,7 +6,7 @@
 
 원본 Markdown은 기존 위치에만 보관한다. `tools/build_site.py`는 Git 추적 Markdown과
 출처 이미지를 `.site-src/`에 준비한다. 메타데이터 검증에는 `requirements-docs.txt`에
-고정된 Zensical, MkDocs와 PyYAML이 필요하다.
+고정된 MkDocs와 PyYAML을 사용하고, 빌드와 미리보기에는 Zensical을 사용한다.
 추적하지 않은 파일은 게시하지 않는다. 비 Markdown 자료·코드 링크는 GitHub의 원본으로
 연결한다. 자격 증명이나 저장소 밖의 파일을 읽지 않는다.
 
@@ -75,6 +75,8 @@ test -x .venv-docs/bin/python || uv venv --python 3.12 .venv-docs
 uv pip install --python .venv-docs/bin/python --require-hashes -r requirements-docs.txt
 ```
 
+### 빌드만 실행하기
+
 엄격 빌드가 성공하면 `site/index.html`이 표시됩니다.
 
 Windows PowerShell:
@@ -93,18 +95,22 @@ macOS·Linux (bash/zsh):
 .venv-docs/bin/python -I -B tools/build_site.py --strict && .venv-docs/bin/python -m tools.zensical_pilot build && ls site/index.html
 ```
 
+### Zensical 미리보기
+
+환경 준비 후 아래 명령 하나로 원고 준비, 엄격 빌드, 편집 링크 보정과 페이지 검증을 실행합니다. 모두 성공하면 로컬 서버가 시작됩니다. 원고 수정 후에는 종료하고 같은 명령을 다시 실행하세요.
+
 미리보기는 http://127.0.0.1:8000/ 에서 확인하고 Ctrl+C로 종료합니다.
 
 Windows PowerShell:
 
 ```powershell
-./.venv-docs/Scripts/python.exe -m http.server 8000 --bind 127.0.0.1 --directory site
+./.venv-docs/Scripts/python.exe -m tools.zensical_pilot preview
 ```
 
 macOS·Linux (bash/zsh):
 
 ```bash
-.venv-docs/bin/python -m http.server 8000 --bind 127.0.0.1 --directory site
+.venv-docs/bin/python -m tools.zensical_pilot preview
 ```
 
 ### 사용 중지
