@@ -3,14 +3,14 @@
 
 
 def edit_url(meta, repo_url, default):
-    canonical = meta.get('edit_uri')
+    canonical = meta.get("edit_uri")
     if canonical is None:
         return default
-    if canonical == '':
+    if canonical == "":
         return None
-    return repo_url.rstrip('/') + '/edit/main/' + canonical
+    return repo_url.rstrip("/") + "/edit/main/" + canonical
 
 
 def on_page_context(context, page, config, nav):
-    page.edit_url = edit_url(page.meta, config['repo_url'], page.edit_url)
+    page.edit_url = edit_url(page.meta, config["repo_url"], page.edit_url)
     return context
