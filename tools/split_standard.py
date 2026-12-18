@@ -504,12 +504,17 @@ def main():
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_bytes((content).encode("utf-8"))
     # 컬렉션 README 색인
-    titles = {s["code"]: s["title"] for s in secs}
+    selectors = {code: path for path, codes in SKILLS.items() for code in codes}
     rows = ["| 조항 | 제목 | 스킬 |", "|---|---|---|"]
-    for path, sels in SKILLS.items():
-        for c in sels:
-            title = "부칙(개정 이력)" if c == "부칙" else titles.get(c, "")
-            rows.append(f"| [{c}] | {title} | [{skill_name(path)}]({path}/SKILL.md) |")
+    for code, section in {s["code"]: s for s in secs}.items():
+        if code in TITLE_ONLY:
+            rows.append(f"| **[{code}]** | **{section['title']}** | 하위 항목 참조 |")
+        elif code in selectors:
+            path = selectors[code]
+            title = "부칙(개정 이력)" if code == "부칙" else section["title"]
+            rows.append(
+                f"| [{code}] | {title} | [{skill_name(path)}]({path}/SKILL.md) |"
+            )
     readme = ROOT / COLL / "README.md"
     old = readme.read_text(encoding="utf-8")
     new = re.sub(

@@ -15,7 +15,7 @@ sys.path.insert(0, str(B.ROOT / "tools"))
 import split_standard as S
 
 
-def build():
+def build(routes=None):
     manifest = json.loads((B.SRC / "manifest.json").read_text(encoding="utf-8"))
     index = dict(schema=1, laws={}, articles={}, standards={})
     shared_owners = lawindex.owner_index()
@@ -77,6 +77,8 @@ def build():
                 aid = (
                     f"law/{law_id}@{doc['lsiSeq']}#a{article['key'].replace('의', '-')}"
                 )
+                if routes is not None:
+                    routes.setdefault(law_id, {}).setdefault(owner, set()).add(aid)
                 # A/B/C catalog order gives the broader collection priority for shared laws.
                 index["articles"].setdefault(
                     aid,
@@ -95,13 +97,48 @@ def build():
     return index
 
 
+def navigation(index, routes):
+    rows = [
+        "# 법령명으로 찾기",
+        "",
+        "[수록 범위](README.md) · [실무기준 목차](../appraisal-practice-standards/README.md)",
+        "",
+        "저장소 수록본 기준이다. 조문 수는 삭제 표시를 포함한 고유 조문 ID 수다.",
+        "같은 조문이 여러 주제에 배정되면 모든 경로를 표시하고 한 번만 센다.",
+        "관련 조문과 공익사업 근거법은 일부 조문만 수록한다.",
+        "",
+        "| 법령명 | 법령 ID | 조문 수 | 컬렉션별 주제 |",
+        "|---|---|---:|---|",
+    ]
+    for lid, law in sorted(index["laws"].items(), key=lambda pair: pair[1]["name"]):
+        paths = routes.get(lid, {})
+        count = len(set().union(*paths.values()))
+        links = []
+        for path in sorted(paths):
+            _, collection, slug = path.split("/")
+            links.append(f"[{collection}/{slug}]({collection}/{slug}/SKILL.md)")
+        rows.append(
+            f"| {law['name']} | {lid} | {count} | {' · '.join(links) or '배정 없음'} |"
+        )
+    return ("\n".join(rows) + "\n").encode("utf-8")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check", action="store_true")
     args = p.parse_args()
     try:
-        index = build()
+        routes = {}
+        index = build(routes)
+        guide = B.ROOT / "laws/by-name.md"
+        content = navigation(index, routes)
+        if args.check:
+            if not guide.exists() or guide.read_bytes() != content:
+                print("ERROR laws/by-name.md 갱신 필요")
+                return 1
+        else:
+            guide.write_bytes(content)
         data = (
             json.dumps(index, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
         ).encode("utf-8")
