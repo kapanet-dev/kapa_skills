@@ -24,6 +24,17 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from markdown_prose import normalize
 
 
+class NavigationTests(unittest.TestCase):
+    def test_shared_article_and_unassigned_law(self):
+        index = {"laws": {"1": {"name": "가"}, "2": {"name": "나"}}}
+        routes = {"1": {"laws/b/y": {"a"}, "laws/a/x": {"a", "b"}}}
+        guide = build_index.navigation(index, routes).decode()
+        self.assertIn("| 가 | 1 | 2 |", guide)
+        self.assertIn("(a/x/SKILL.md)", guide)
+        self.assertIn("(b/y/SKILL.md)", guide)
+        self.assertIn("| 나 | 2 | 0 | 배정 없음 |", guide)
+
+
 class Output(io.StringIO):
     def reconfigure(self, **kwargs):
         pass

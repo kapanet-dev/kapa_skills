@@ -18,6 +18,23 @@
 | [appraisal-practice-standards](appraisal-practice-standards/README.md) | 「감정평가 실무기준」(국토교통부고시 제2023-522호) [100]–[900] 전 조항. 입구 1 + 작업 절차 4 + 내용 스킬 41 | [00-practice-standards-start](appraisal-practice-standards/00-practice-standards-start/SKILL.md) |
 | [laws](laws/README.md) | 관계법령. A층(전문): 토지보상법, 감정평가법·감정평가에 관한 규칙, 부동산공시법, 국토계획법, 도시정비법. B층: 실무기준·토지보상법 시행규칙이 인용한 다른 법령 조항. 주제 스킬 80 + 입구 | [00-laws-start](laws/00-laws-start/SKILL.md) |
 
+## 분류와 색인 관리
+
+- [실무기준 목차](appraisal-practice-standards/README.md)는 `sources/appraisal-practice-standards/`의 고시 순서를 따른다. 제목 전용 구분은 `tools/split_standard.py`의 `TITLE_ONLY`, 본문 배정은 `SKILLS`에서 관리한다.
+- [법령명별 색인](laws/by-name.md)은 `sources/laws/manifest.json`의 법령 ID별로 묶는다. 법률·시행령·시행규칙은 별개이며 주제 배정 정본은 `tools/laws/topics/`다. 배정 없음은 이 저장소의 주제 링크가 없다는 뜻이다.
+- 이 저장소에서 정본 변경 후 아래 순서로 재생성한다. 생성 표와 MCP용 `docs/law-index.json`은 직접 편집하지 않는다. 다른 저장소의 고정본은 해당 저장소에서 별도로 갱신한다.
+
+```sh
+python -I tools/split_standard.py
+python -I tools/laws/build_laws.py
+python -I tools/laws/build_index.py
+python -I tools/split_standard.py --check
+python -I tools/laws/build_laws.py --check
+python -I tools/laws/build_index.py --check
+python -I tools/relations.py --check
+python -I tools/validate.py
+```
+
 ## 내 업무 → 첫 스킬 → 확인할 원문
 
 설치 없이 [GitHub](https://github.com/kapanet-dev/kapa_skills)나 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 읽을 수 있다. 아래는 **일반 관행(검증 필요)**에 따른 출발점이다. [실무자 시작 안내](docs/PRACTITIONER.md)에서 원문 확인 경로와 시장자료의 범위를 함께 볼 수 있다.
