@@ -2,7 +2,7 @@
   {
     "type": "overrides",
     "from": "law/001821@284465#a82-p2",
-    "to": "law/009295@289333#a23-p1",
+    "to": "law/009295@286797#a23-p1",
     "evidence": {
       "path": "laws/public-works-acts/pwa-transport/source.md",
       "clause_id": "law/001821@284465#a82-p2",
@@ -19,7 +19,7 @@
   {
     "type": "overrides",
     "from": "law/001821@284465#a82-p2",
-    "to": "law/009295@289333#a28-p1",
+    "to": "law/009295@286797#a28-p1",
     "evidence": {
       "path": "laws/public-works-acts/pwa-transport/source.md",
       "clause_id": "law/001821@284465#a82-p2",

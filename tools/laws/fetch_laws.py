@@ -20,23 +20,32 @@ usage:
   다시 실행하면 현행 판본(lawgo.resolve)은 매번 확인하되, 판본이 같고 저장본 해시가 맞는 본문·별표는 다시 받지 않는다.
   --force 는 저장본을 무시하고 본문·이미지·별표를 모두 다시 받는다.
 """
-import datetime, hashlib, json, os, pathlib, re, sys
+
+import datetime
+import hashlib
+import json
+import os
+import pathlib
+import re
+import sys
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import lawgo
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CAT = json.loads((ROOT / 'tools' / 'laws' / 'catalog.json').read_text(encoding='utf-8'))
-SRC = ROOT / 'sources' / 'laws'
-MAN = SRC / 'manifest.json'
-STATE_NAME = '.fetch_laws.state.json'
-FAILED = '(PDF 텍스트 추출 실패'
+CAT = json.loads((ROOT / "tools" / "laws" / "catalog.json").read_text(encoding="utf-8"))
+SRC = ROOT / "sources" / "laws"
+MAN = SRC / "manifest.json"
+STATE_NAME = ".fetch_laws.state.json"
+FAILED = "(PDF 텍스트 추출 실패"
+
 
 def write_atomic(path, data):
     """Replace path with data; an interruption leaves either the old or the new file."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(f'.{path.name}.{os.getpid()}.tmp')
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.tmp")
     try:
-        with open(tmp, 'wb') as f:
+        with open(tmp, "wb") as f:
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
@@ -45,46 +54,77 @@ def write_atomic(path, data):
         if tmp.exists():
             tmp.unlink()
 
+
 def wbytes(path, text):
-    write_atomic(path, text.encode('utf-8'))
+    write_atomic(path, text.encode("utf-8"))
+
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
+
 def today():
     return datetime.date.today().isoformat()
 
+
 def dump_manifest(man):
-    return json.dumps(dict(sorted(man.items())), ensure_ascii=False, indent=1) + '\n'
+    return json.dumps(dict(sorted(man.items())), ensure_ascii=False, indent=1) + "\n"
+
 
 def pdf_text(data):
     import pymupdf
-    doc = pymupdf.open(stream=data, filetype='pdf')
-    return '\n'.join(p.get_text() for p in doc)
+
+    doc = pymupdf.open(stream=data, filetype="pdf")
+    return "\n".join(p.get_text() for p in doc)
+
 
 def body_text(d, r, p):
-    out = dict(name=d['name'], level=d['level'], label=d['label'], **r,
-               headings=p['headings'], articles=p['articles'], annexes=p['annexes'])
-    return json.dumps(out, ensure_ascii=False, indent=1) + '\n'
+    out = dict(
+        name=d["name"],
+        level=d["level"],
+        label=d["label"],
+        **r,
+        headings=p["headings"],
+        articles=p["articles"],
+        annexes=p["annexes"],
+    )
+    return json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+
 
 def articles_hash(articles):
-    return hashlib.sha256(json.dumps(articles, ensure_ascii=False).encode()).hexdigest()[:16]
+    return hashlib.sha256(
+        json.dumps(articles, ensure_ascii=False).encode()
+    ).hexdigest()[:16]
+
 
 def manifest_entry(d, r, p):
-    return dict(name=d['name'], lsId=r['lsId'], lsiSeq=r['lsiSeq'], ancNo=r['ancNo'], ancYd=r['ancYd'], efYd=r['efYd'],
-                fetched=today(), articles=len(p['articles']), annexes=len(p['annexes']),
-                sha256=articles_hash(p['articles']))
+    return dict(
+        name=d["name"],
+        lsId=r["lsId"],
+        lsiSeq=r["lsiSeq"],
+        ancNo=r["ancNo"],
+        ancYd=r["ancYd"],
+        efYd=r["efYd"],
+        fetched=today(),
+        articles=len(p["articles"]),
+        annexes=len(p["annexes"]),
+        sha256=articles_hash(p["articles"]),
+    )
+
 
 def same_version(old, r):
     """The manifest records this exact current version (written only after all its files)."""
-    return bool(old) and all(old.get(k) == r[k] for k in ('lsiSeq', 'efYd', 'ancYd', 'ancNo'))
+    return bool(old) and all(
+        old.get(k) == r[k] for k in ("lsiSeq", "efYd", "ancYd", "ancNo")
+    )
+
 
 def stored_body(body_path, add_path, d, r, files, trusted, old):
     """Return (lsId, parsed) saved for exactly this version, or None when it must be fetched."""
     try:
         raw, add = body_path.read_bytes(), add_path.read_bytes()
         body = json.loads(raw)
-        addenda = add.decode('utf-8')
+        addenda = add.decode("utf-8")
     except (OSError, ValueError):
         return None
     rel_b, rel_a = (x.relative_to(SRC).as_posix() for x in (body_path, add_path))
@@ -93,25 +133,37 @@ def stored_body(body_path, add_path, d, r, files, trusted, old):
             return None
     elif not trusted:
         return None
-    if not isinstance(body, dict) or not isinstance(body.get('lsId'), str) or not addenda.endswith('\n'):
+    if (
+        not isinstance(body, dict)
+        or not isinstance(body.get("lsId"), str)
+        or not addenda.endswith("\n")
+    ):
         return None
-    p = dict(headings=body.get('headings'), articles=body.get('articles'), annexes=body.get('annexes'),
-             addenda=addenda[:-1])
-    r2 = dict(r, lsId=body['lsId'])
+    p = dict(
+        headings=body.get("headings"),
+        articles=body.get("articles"),
+        annexes=body.get("annexes"),
+        addenda=addenda[:-1],
+    )
+    r2 = dict(r, lsId=body["lsId"])
     # The saved bytes must be exactly what this version's fetch would write.
-    if body_text(d, r2, p).encode('utf-8') != raw:
+    if body_text(d, r2, p).encode("utf-8") != raw:
         return None
-    if rel_b not in files and (old.get('sha256') != articles_hash(p['articles']) or old.get('lsId') != body['lsId']):
+    if rel_b not in files and (
+        old.get("sha256") != articles_hash(p["articles"])
+        or old.get("lsId") != body["lsId"]
+    ):
         return None
     files[rel_b], files[rel_a] = sha256(raw), sha256(add)
-    return body['lsId'], p
+    return body["lsId"], p
+
 
 def annex_done(path, key, files, trusted):
     try:
         data = path.read_bytes()
     except OSError:
         return False
-    if data.startswith(FAILED.encode('utf-8')):
+    if data.startswith(FAILED.encode("utf-8")):
         return False  # 추출 실패본은 매번 다시 시도한다.
     if key in files:
         return files[key] == sha256(data)
@@ -119,92 +171,131 @@ def annex_done(path, key, files, trusted):
         files[key] = sha256(data)
     return trusted
 
+
 def main():
-    sys.stdout.reconfigure(encoding='utf-8')
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    check = '--check' in sys.argv
-    force = '--force' in sys.argv
-    man = json.loads(MAN.read_text(encoding='utf-8')) if MAN.exists() else {}
+    sys.stdout.reconfigure(encoding="utf-8")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    check = "--check" in sys.argv
+    force = "--force" in sys.argv
+    man = json.loads(MAN.read_text(encoding="utf-8")) if MAN.exists() else {}
     state_path = SRC / STATE_NAME
     try:
-        state = {} if force else json.loads(state_path.read_text(encoding='utf-8'))
+        state = {} if force else json.loads(state_path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         state = {}
 
     def save_state():
-        write_atomic(state_path, (json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + '\n').encode('utf-8'))
+        write_atomic(
+            state_path,
+            (
+                json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+            ).encode("utf-8"),
+        )
 
     changed = []
-    for c in CAT['collections']:
-        if args and c['id'] not in args:
+    for c in CAT["collections"]:
+        if args and c["id"] not in args:
             continue
-        for d in c['docs']:
+        for d in c["docs"]:
             key = f"{c['id']}/{d['level']}"
-            r = lawgo.resolve(d['name'])
+            r = lawgo.resolve(d["name"])
             old = man.get(key, {})
             if check:
-                if (old.get('lsiSeq'), old.get('efYd')) != (r['lsiSeq'], r['efYd']):
-                    changed.append((key, d['name'], old.get('efYd'), r['efYd'], old.get('lsiSeq'), r['lsiSeq']))
+                if (old.get("lsiSeq"), old.get("efYd")) != (r["lsiSeq"], r["efYd"]):
+                    changed.append(
+                        (
+                            key,
+                            d["name"],
+                            old.get("efYd"),
+                            r["efYd"],
+                            old.get("lsiSeq"),
+                            r["lsiSeq"],
+                        )
+                    )
                 continue
             entry = state.get(key)
-            if not isinstance(entry, dict) or entry.get('identity') != r or not isinstance(entry.get('files'), dict):
+            if (
+                not isinstance(entry, dict)
+                or entry.get("identity") != r
+                or not isinstance(entry.get("files"), dict)
+            ):
                 entry = state[key] = dict(identity=dict(r), files={})
-            files = entry['files']
+            files = entry["files"]
             # Body+addenda and annexes are reused only through this pass's hashes or a manifest entry
             # for the same version; any doubt falls back to fetching.
             trusted = not force and same_version(old, r)
-            body_path = SRC / c['id'] / f"{d['level']}.json"
-            add_path = SRC / c['id'] / f"{d['level']}.addenda.txt"
-            got = None if force else stored_body(body_path, add_path, d, r, files, trusted, old)
+            body_path = SRC / c["id"] / f"{d['level']}.json"
+            add_path = SRC / c["id"] / f"{d['level']}.addenda.txt"
+            got = (
+                None
+                if force
+                else stored_body(body_path, add_path, d, r, files, trusted, old)
+            )
             if got:
-                r['lsId'], p = got
+                r["lsId"], p = got
             else:
                 trusted = False
                 files.clear()
-                page = lawgo.fetch_body(r['lsiSeq'], r['efYd'])
-                lawgo.verify_body(page, d['name'], r['lsiSeq'], r['efYd'])
-                r['lsId'] = lawgo.hidden(page, 'lsId')
+                page = lawgo.fetch_body(r["lsiSeq"], r["efYd"])
+                lawgo.verify_body(page, d["name"], r["lsiSeq"], r["efYd"])
+                r["lsId"] = lawgo.hidden(page, "lsId")
                 p = lawgo.parse(page)
                 # Addenda first: the body file, written last, commits the pair.
-                for path, text in ((add_path, p['addenda'] + '\n'), (body_path, body_text(d, r, p))):
+                for path, text in (
+                    (add_path, p["addenda"] + "\n"),
+                    (body_path, body_text(d, r, p)),
+                ):
                     wbytes(path, text)
-                    files[path.relative_to(SRC).as_posix()] = sha256(text.encode('utf-8'))
+                    files[path.relative_to(SRC).as_posix()] = sha256(
+                        text.encode("utf-8")
+                    )
             save_state()
-            for fl in sorted({m for a in p['articles'] for l in a['lines'] for m in re.findall(r'\[이미지 flSeq=(\d+)\]', l)}):
-                img = SRC / c['id'] / 'img' / f'{fl}.gif'
+            for fl in sorted(
+                {
+                    m
+                    for a in p["articles"]
+                    for input_line in a["lines"]
+                    for m in re.findall(r"\[이미지 flSeq=(\d+)\]", input_line)
+                }
+            ):
+                img = SRC / c["id"] / "img" / f"{fl}.gif"
                 if not img.exists():  # flSeq 는 파일 고유 번호라 내용이 바뀌지 않는다.
-                    write_atomic(img, lawgo.download(fl, r['lsiSeq']))
-            for a in p['annexes']:
-                if a['title'].startswith('[별표') and a['pdf']:
-                    path = SRC / c['id'] / 'annex' / f"{d['level']}-{a['id']}.txt"
+                    write_atomic(img, lawgo.download(fl, r["lsiSeq"]))
+            for a in p["annexes"]:
+                if a["title"].startswith("[별표") and a["pdf"]:
+                    path = SRC / c["id"] / "annex" / f"{d['level']}-{a['id']}.txt"
                     akey = f"{path.relative_to(SRC).as_posix()}?flSeq={a['pdf']}"
                     if not force and annex_done(path, akey, files, trusted):
                         continue
                     try:
-                        txt = pdf_text(lawgo.download(a['pdf'], r['lsiSeq']))
+                        txt = pdf_text(lawgo.download(a["pdf"], r["lsiSeq"]))
                     except Exception as e:
-                        txt = f'{FAILED}: {e})'
+                        txt = f"{FAILED}: {e})"
                     wbytes(path, txt)
                     if txt.startswith(FAILED):
                         files.pop(akey, None)
                     else:
-                        files[akey] = sha256(txt.encode('utf-8'))
+                        files[akey] = sha256(txt.encode("utf-8"))
                     save_state()
             save_state()
             man[key] = manifest_entry(d, r, p)
             wbytes(MAN, dump_manifest(man))
-            print(f"{key}: {d['name']} lsiSeq={r['lsiSeq']} 시행 {r['efYd']} 조문 {len(p['articles'])} 별표·서식 {len(p['annexes'])}"
-                  + (' (저장본 재사용)' if got else ''), flush=True)
+            print(
+                f"{key}: {d['name']} lsiSeq={r['lsiSeq']} 시행 {r['efYd']} 조문 {len(p['articles'])} 별표·서식 {len(p['annexes'])}"
+                + (" (저장본 재사용)" if got else ""),
+                flush=True,
+            )
     if check:
         if changed:
-            print('바뀐 법령 (key | 법령명 | 시행일 기존→현행 | lsiSeq 기존→현행):')
+            print("바뀐 법령 (key | 법령명 | 시행일 기존→현행 | lsiSeq 기존→현행):")
             for x in changed:
-                print(' | '.join(map(str, x)))
+                print(" | ".join(map(str, x)))
             return 1
-        print('모든 법령이 manifest 와 같은 현행 판본입니다.')
+        print("모든 법령이 manifest 와 같은 현행 판본입니다.")
         return 0
     wbytes(MAN, dump_manifest(man))
     return 0
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     sys.exit(main())

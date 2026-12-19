@@ -6,7 +6,7 @@
 
 [스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
 
-이 저장소는 **법령·실무기준과 실무자 업무 안내**를 담당합니다. AI 클라이언트에 연결하는 설치·문제 해결은 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/), 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 각각 한 곳만 관리합니다.
+**법령·실무기준을 읽고 업무 순서를 정할 때**는 [실무자 시작 안내](docs/PRACTITIONER.md)를 따른다. 검색·원문 조회를 연결할 때는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 설치·문제 해결과 도구별 입력·결과를 확인한다. 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 확인한다.
 
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_skills)
@@ -16,7 +16,24 @@
 | 컬렉션 | 내용 | 입구 |
 |---|---|---|
 | [appraisal-practice-standards](appraisal-practice-standards/README.md) | 「감정평가 실무기준」(국토교통부고시 제2023-522호) [100]–[900] 전 조항. 입구 1 + 작업 절차 4 + 내용 스킬 41 | [00-practice-standards-start](appraisal-practice-standards/00-practice-standards-start/SKILL.md) |
-| [laws](laws/README.md) | 관계법령. A층(전문): 토지보상법, 감정평가법·감정평가에 관한 규칙, 부동산공시법, 국토계획법, 도시정비법. B층: 실무기준·토지보상법 시행규칙이 인용한 다른 법령 조항. 주제 스킬 80 + 입구 | [00-laws-start](laws/00-laws-start/SKILL.md) |
+| [laws](laws/README.md) | 관계법령. A층은 주요 법령의 전 조문, B층은 실무기준과 토지보상법 시행규칙 제5장이 조문 번호로 인용한 다른 법령의 조항과 별표, C층은 토지보상법 별표에 열거된 공익사업 근거법 중 A층에 없는 법률에서 토지보상법을 언급한 조문을 수록한다. [수용·보상 절차 안내](laws/workflow-compensation-chain/SKILL.md)는 공익사업 근거법에서 토지보상법과 실무기준으로 이어지는 검토 순서를 설명한다. | [00-laws-start](laws/00-laws-start/SKILL.md) |
+
+## 분류와 색인 관리
+
+- [실무기준 목차](appraisal-practice-standards/README.md)는 `sources/appraisal-practice-standards/`의 고시 순서를 따른다. 제목 전용 구분은 `tools/split_standard.py`의 `TITLE_ONLY`, 본문 배정은 `SKILLS`에서 관리한다.
+- [법령명별 색인](laws/by-name.md)은 `sources/laws/manifest.json`의 법령 ID별로 묶는다. 법률·시행령·시행규칙은 별개이며 주제 배정 정본은 `tools/laws/topics/`다. 배정 없음은 이 저장소의 주제 링크가 없다는 뜻이다.
+- 이 저장소에서 정본 변경 후 아래 순서로 재생성한다. 생성 표와 MCP용 `docs/law-index.json`은 직접 편집하지 않는다. 다른 저장소의 고정본은 해당 저장소에서 별도로 갱신한다.
+
+```sh
+python -I tools/split_standard.py
+python -I tools/laws/build_laws.py
+python -I tools/laws/build_index.py
+python -I tools/split_standard.py --check
+python -I tools/laws/build_laws.py --check
+python -I tools/laws/build_index.py --check
+python -I tools/relations.py --check
+python -I tools/validate.py
+```
 
 ## 내 업무 → 첫 스킬 → 확인할 원문
 
@@ -25,7 +42,7 @@
 | 내 업무 | 첫 스킬 | 확인할 원문 |
 |---|---|---|
 | 감정평가 | [workflow-appraisal](appraisal-practice-standards/workflows/workflow-appraisal/SKILL.md) | [실무기준 원문](appraisal-practice-standards/foundations/foundation-engagement/source.md) [300-3]·[300-4], 해당 물건의 실무기준 |
-| 서울 아파트 거래사례 정리 | [거래사례 비교표 안내](docs/PRACTITIONER-COMPARABLES.md) | [구분소유 부동산 실무기준 원문](appraisal-practice-standards/assets/real-estate/asset-condominium/source.md) [610-3.1] |
+| 거래사례 정리(현재 비교표는 서울 아파트용) | [거래사례 비교표 안내](docs/PRACTITIONER-COMPARABLES.md) | [구분소유 부동산 실무기준 원문](appraisal-practice-standards/assets/real-estate/asset-condominium/source.md) [610-3.1] |
 | 보상평가 | [workflow-compensation-chain](laws/workflow-compensation-chain/SKILL.md) | 사업별 근거법, [토지보상법 제67조·제68조](laws/land-compensation-act/lca-compensation-principles/source.md), 보상 유형별 실무기준 |
 | 담보평가 | [overlay-collateral](appraisal-practice-standards/overlays/purpose/overlay-collateral/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-collateral/source.md) [710], 의뢰서 |
 | 경매평가 | [overlay-auction](appraisal-practice-standards/overlays/purpose/overlay-auction/SKILL.md) | [실무기준 원문](appraisal-practice-standards/overlays/purpose/overlay-auction/source.md) [720], 법원 의뢰서·기록 |
@@ -37,12 +54,8 @@
 - **읽기 규칙** [skill-reading-rules](rules/skill-reading-rules/SKILL.md): 스킬을 읽고 답하는 모든 작업. 파일을 고치지 않는다.
 - **갱신 절차** [skill-update-maintenance](rules/skill-update-maintenance/SKILL.md): 실무기준 또는 관계법령 개정에 따른 스킬 갱신을 명시적으로 지시받았을 때만 쓴다.
 
-1. **입구를 읽는다**: 감정평가 업무는 `appraisal-practice-standards/00-practice-standards-start/SKILL.md`, 법령 조문은 `laws/00-laws-start/SKILL.md`.
-   실무기준 입구는 작업 유형을 가려 작업 절차 스킬(`workflows/`)로 넘어간다.
-   - 평가 수행 → `workflow-appraisal`
-   - 조항·개념 질의 → `lookup-clause`
-   - 감정평가서 검토 → `workflow-report-review`
-   - 수임 판단 → `workflow-engagement-check`
+1. [저장소 입구](00-kapa-start/SKILL.md)에서 실무기준 업무와 법령 조문 질의를 구분한다. 설치 없이 읽을 때는 [실무기준 입구](appraisal-practice-standards/00-practice-standards-start/SKILL.md) 또는 [관계법령 입구](laws/00-laws-start/SKILL.md)의 안내를 따른다.
+   MCP를 연결했다면 서버가 제시한 후보가 의뢰 목적과 물건에 맞는지 확인한다. 예를 들어 기존 평가서의 누락 사항을 찾는 의뢰라면 [평가서 검토](appraisal-practice-standards/workflows/workflow-report-review/SKILL.md)에서 검토 항목을 정한다.
 2. 작업 절차 스킬이 가리키는 내용 스킬의 `SKILL.md` 를 읽는다. 요약, 확인사항, 함께 읽을 스킬, 참조 관계가 들어 있다.
 3. 판단하거나 인용하기 전에 같은 폴더의 `source.md` 에서 원문을 확인한다. 근거는 실무기준 표기(예: `[610-1.5.2.1-①]`) 또는 조문 표기(예: `토지보상법 시행규칙 제22조`)로 단다.
 4. 실무기준이 "감정평가관계법규에 따로 정한 것"으로 넘기는 내용은 `laws/` 의 법령 스킬로 확인한다. 실무기준 스킬의 "참조 관계"에 인용 조문 링크가 있다.
@@ -432,6 +445,22 @@ N은 1 이상이어야 하며, 0이면 OK 줄에
 - 버전·기록 규칙: [docs/RELEASING.md](docs/RELEASING.md)
   - 실무기준 개정과 관계법령 내용 변경은 MINOR 를 올린다. 법령의 개정 표시만 바뀌면 PATCH 다.
   - CHANGELOG 각 버전에 근거 고시 번호(실무기준)와 법령별 판본 변화(관계법령)를 기록한다.
+
+## Python 전체 검사
+
+저장소 루트의 Python 3.12 가상환경에서 다음 명령을 실행합니다. 기존 CI의 검증 작업도 변경 경로와 관계없이 한 번 실행합니다.
+
+```sh
+python -m pip install ruff==0.14.10
+python -I -B tools/check_python.py
+```
+
+검사기는 Git이 추적하는 모든 `.py`와 `.pyi`를 NUL 구분으로 찾아 작업 트리의 내용을 검사합니다. 새 파일은 먼저 `git add`로 등록하세요. lint와 포맷 검사 모두 `--isolated --target-version py312`를 사용하며 파일을 수정하지 않습니다.
+
+- [부트스트랩 원본과 생성 사본](packaging/README.md)인 `packaging/bootstrap/entry.py`와 `plugins/kapa/entry.py`는 배포 패키지의 바이트를 보존하기 위해 포맷에서만 제외합니다. 두 파일 모두 lint를 실행하고 `packaging/packages.lock.json`의 SHA-256과 대조합니다.
+- 법령·실무기준 원문, 생성된 스킬 본문과 색인, 승인된 비교 자료는 Python 파일이 아니므로 대상에 포함되지 않습니다. 생성 도구와 테스트 코드는 포함합니다. 현재 추적 중인 외부 Python 원문은 없습니다.
+
+수기 파일을 수정할 때는 `python -m ruff check --isolated --target-version py312 --fix --no-unsafe-fixes 경로`와 `python -m ruff format --isolated --target-version py312 경로`를 사용한 뒤 전체 검사를 다시 실행합니다.
 
 ## 라이선스와 출처
 

@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 
-# 감정평가 실무자 시작 안내
+# 실무자 가이드
 
 **설치 없이 읽기:** [GitHub 저장소](https://github.com/kapanet-dev/kapa_skills) 또는 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 아래 스킬과 원문을 열 수 있다. 두 컬렉션의 전체 지도는 [저장소 입구](../00-kapa-start/SKILL.md)를 참고한다.
 
@@ -25,7 +25,7 @@
 
 ## 시장자료: 무엇을 보여 주는가
 
-실거래와 통계는 전국을 대상으로 서울부터 수집했다. 부산 아파트 거래를 찾을 때는 먼저 해당 판본의 시군구와 계약월을 확인한다. 전국 집계만으로 부산의 값을 대신할 수 없다.
+아파트 실거래는 전국 시군구별 수집을 목표로 서울부터 수집했다. 실제 조회 범위는 검증된 ACTIVE 스냅샷에 수록된 시군구와 계약월에 따라 달라진다. 부산 아파트 거래를 찾을 때는 먼저 해당 판본의 시군구와 계약월을 확인한다. 전국 집계만으로 부산의 값을 대신할 수 없다.
 
 현재 비교표가 지원하는 서울 아파트 실거래를 조회해 채택·배제 사유를 남기려면 [거래사례 비교표 안내](PRACTITIONER-COMPARABLES.md)를 참고한다.
 
@@ -46,4 +46,10 @@
 
   확인하지 못한 범위나 판본은 그 이유와 함께 남긴다.
 
-**설치해서 사용:** 문서 읽기 외에 에이전트에서 검색·원문 조회를 연결하려면 [kapa_mcp 설치 안내](https://kapanet-dev.github.io/kapa_mcp/)를 따른다(Claude Code와 Codex는 각각 별도 절차). 서울 아파트 거래 조회 `kapa-data`는 선택이며 `kapa`와 별도로 등록하고([kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)), 조회 0건과 ACTIVE 스냅샷 부재·손상을 구별해 읽는다. 역할별 시작 경로와 공지는 [kapanet-dev 허브](https://kapanet-dev.github.io/)에 있다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.
+## 에이전트로 자료를 찾을 때
+
+검색·원문 조회의 실행 방법과 도구별 입력·결과는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 확인한다. Claude Code와 Codex의 연결 절차는 서로 다르다.
+
+검색 결과에서 업무에 맞는 스킬을 고른 뒤 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)에 따라 원문과 판본을 확인한다. 후보가 맞지 않으면 위 업무별 표에서 직접 찾는다. 원문을 확인하지 못했다면 그 범위를 명시한다.
+
+거래 조회 `kapa-data`는 선택이며 `kapa`와 별도로 등록하고([kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)), 조회 0건과 ACTIVE 스냅샷 부재·손상을 구별해 읽는다. 역할별 시작 경로와 공지는 [kapanet-dev 허브](https://kapanet-dev.github.io/)에 있다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.

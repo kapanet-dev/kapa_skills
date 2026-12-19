@@ -76,6 +76,10 @@ jobs:
           python-version: '3.12'
           cache: ${{ (steps.changes.outputs.tests || needs.changes.outputs.tests) != 'false' && 'pip' || '' }}
           cache-dependency-path: requirements-docs.txt
+      - name: Check all tracked Python files
+        run: |
+          python -m pip install ruff==0.14.10
+          python -I -B tools/check_python.py
       - name: Check changelog fragments
         run: python tools/changelog_fragments.py --check
       - name: Check practice standard generation
@@ -172,4 +176,4 @@ jobs:
       - if: env.SKIP_DOCS != 'true'
         run: python -I -B tools/build_site.py --strict
       - if: env.SKIP_DOCS != 'true'
-        run: mkdocs build --strict
+        run: python -m tools.zensical_pilot build
