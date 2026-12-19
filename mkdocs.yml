@@ -62,7 +62,7 @@ nav:
       - 시작 안내: docs/PRACTITIONER.md
       - 토지 목적별 비교: docs/comparisons/land.md
   - 시작: 00-kapa-start/SKILL.md
-  - 스킬 색인: skills-index.md
+  - 스킬 목록: https://kapanet-dev.github.io/skills/
   - 법령 색인: law-index.md
   - 실무기준: appraisal-practice-standards/overview.md
   - 관계법령: laws/overview.md
