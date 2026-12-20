@@ -153,6 +153,18 @@ class SiteTests(unittest.TestCase):
                     self.assertEqual(meta[key], value.strip(), str(p))
         self.assertEqual(repaired, 112)
 
+    def test_repeated_page_paths(self):
+        errors = []
+        pages = {Path("guide.md"): Path("index.md")}
+        text = "[a](guide.md?q=1#가) [b](<guide.md#나>) [c](x.md) [d](x.md)"
+        with patch.object(site, "relative", wraps=site.relative) as relative:
+            result = site.rewrite_links(
+                text, Path("a.md"), site.ROOT, pages, set(), errors
+            )
+        relative.assert_called_once()
+        self.assertEqual(result, text.replace("guide.md", "index.md"))
+        self.assertEqual(len(errors), 2)
+
     def test_links(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
