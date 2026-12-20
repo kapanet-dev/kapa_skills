@@ -5810,10 +5810,10 @@
     }
   ],
   "fixture_sha256": "903f8cd189f934ac526ec7ffb359b819ef1284925a3cd6157e2b0a70a5456ef0",
-  "law_index_sha256": "054e37491b940fec4f3c4e2c75d6ac30ff7b4a0f12bb6940985420f5a55708e1",
+  "law_index_sha256": "883f966af41cb23ce4d2f5bc90040b7f703b45c45038caefc5ea4780d4fb2c32",
   "license": "AGPL-3.0-only",
   "page_sha256": "e50ef81be355539346ae0b95064442987ee5aee040821a399a68312bfa52f17c",
-  "relations_sha256": "d648ce755f13d6a678f0d24fc1cf52b5257dd66dbc39c0a9d76275bcded724ba",
+  "relations_sha256": "c1051123579f008d4e845e916118786998ecd4842a290c357fca74bdcd1b6974",
   "schema_version": 1,
   "source_commit": "4d1412d9d9d29d06a034277097264b2c65193de5"
 }
