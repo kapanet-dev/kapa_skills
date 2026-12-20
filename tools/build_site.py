@@ -41,6 +41,9 @@ def relative(target, source):
 def rewrite_links(text, source, root, pages, tracked, broken):
     """Rewrite local Markdown/HTML/reference links, leaving code examples intact."""
 
+    # Cache only mapped pages within this document. Keep diagnostics per occurrence.
+    page_paths = {}
+
     def url(value):
         angled = value.startswith("<") and value.endswith(">")
         value = value[1:-1] if angled else value
@@ -48,30 +51,38 @@ def rewrite_links(text, source, root, pages, tracked, broken):
         if parts.scheme or parts.netloc or not parts.path:
             return "<" + value + ">" if angled else value
         raw = unquote(parts.path)
-        target = Path(posixpath.normpath(posixpath.join(source.parent.as_posix(), raw)))
-        if raw.startswith("/") or target.as_posix().startswith("../"):
-            broken.append(f"{source}: outside repository: {value}")
-            return value
-        if target in pages:
-            path = quote(
-                relative(pages[target], pages.get(source, source)), safe="/.-_"
-            )
-        elif target in tracked and (root / target).is_file():
-            if target.suffix.lower() in {
-                ".png",
-                ".jpg",
-                ".jpeg",
-                ".gif",
-                ".svg",
-                ".webp",
-            }:
-                path = quote(relative(target, pages.get(source, source)), safe="/.-_")
-            else:
-                # Non-document source data/code is browsed on GitHub, never loaded as text.
-                path = REPO + "/blob/main/" + quote(target.as_posix(), safe="/.-_")
+        if raw in page_paths:
+            path = page_paths[raw]
         else:
-            broken.append(f"{source}: missing target: {value}")
-            return value
+            target = Path(
+                posixpath.normpath(posixpath.join(source.parent.as_posix(), raw))
+            )
+            if raw.startswith("/") or target.as_posix().startswith("../"):
+                broken.append(f"{source}: outside repository: {value}")
+                return value
+            if target in pages:
+                path = quote(
+                    relative(pages[target], pages.get(source, source)), safe="/.-_"
+                )
+                page_paths[raw] = path
+            elif target in tracked and (root / target).is_file():
+                if target.suffix.lower() in {
+                    ".png",
+                    ".jpg",
+                    ".jpeg",
+                    ".gif",
+                    ".svg",
+                    ".webp",
+                }:
+                    path = quote(
+                        relative(target, pages.get(source, source)), safe="/.-_"
+                    )
+                else:
+                    # Non-document source data/code is browsed on GitHub, never loaded as text.
+                    path = REPO + "/blob/main/" + quote(target.as_posix(), safe="/.-_")
+            else:
+                broken.append(f"{source}: missing target: {value}")
+                return value
         result = urlunsplit(("", "", path, parts.query, parts.fragment))
         return "<" + result + ">" if angled else result
 
