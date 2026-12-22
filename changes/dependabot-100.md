@@ -1,0 +1,1 @@
+- 문서 빌드 의존성인 mkdocs-material, pymdown-extensions, backrefs, platformdirs, PyYAML, urllib3의 고정 버전과 해시를 갱신했다.
