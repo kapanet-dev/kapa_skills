@@ -306,6 +306,22 @@ class SiteTests(unittest.TestCase):
         self.assertIn("제3조 별도 규정", second_law)
         self.assertIn('<a href="standard/SKILL.md">100 총칙</a>', standards)
 
+    def test_market_source_selection(self):
+        guide = (site.ROOT / "docs/PRACTITIONER.md").read_text("utf8")
+        section = guide.split("**자료 선택**", 1)[1].split("아파트 실거래는 전국", 1)[0]
+        for term in (
+            "R-ONE",
+            "공시가격",
+            "KOSIS",
+            "원/㎡",
+            "원/호",
+            "기준년",
+            "수준값",
+        ):
+            self.assertIn(term, section)
+        self.assertIn("직접 조회를 지원하지 않는다", section)
+        self.assertIn("PRACTITIONER-TIME-ADJUSTMENT.md", section)
+
     def test_top_nav_has_practitioner_guide(self):
         config = yaml.safe_load((site.ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
         self.assertIn(
