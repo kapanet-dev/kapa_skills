@@ -52,6 +52,20 @@
 - **공시가격** · 토지·주택 유형과 물건 식별자, 공시기준일, 정정 공시를 대조한다. 토지의 원/㎡와 주택의 원/호를 구분한다.
 - **KOSIS** · 생산자물가지수와 건설공사비지수 중 조사 목적에 맞는 표를 고르고 기관·표 ID, 항목·분류, 기준년, 대상 월과 잠정 여부를 기록한다.
 
+### 공시가격 유형별 Hugging Face 자료
+
+| 확인 대상 | 공개 판본 | 대조 항목 |
+|---|---|---|
+| 표준지공시지가 | [standard-land](https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-standard-land) | 표준지 소재지·지번, 원/㎡ |
+| 표준주택가격 | [standard-house](https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-standard-house) | 표준 단독주택 소재지·식별자, 원/호 |
+| 공동주택가격 | [apartment](https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-apartment) | 단지·동·호, 원/호 |
+
+기본 MCP와 `kapa-data`는 공시가격 직접 조회를 지원하지 않는다. `search_transactions`는 실거래 조회용이다. 공동주택 공시가격과 거래금액은 구분해 기록한다.
+
+위 링크에서 수록 연도와 지역을 확인하고 해당 판본의 물건과 공시기준일을 원공시·정정 공시와 대조한다. 출처와 판본(commit SHA), 단위를 함께 남긴다. 대상이 없으면 미확인으로 남기고, 개별공시지가·개별주택가격이 필요하면 해당 개별 공시를 따로 확인한다.
+
+### 아파트 실거래와 시장 통계
+
 아파트 실거래는 전국 시군구별 수집을 목표로 서울부터 수집했다. 실제 조회 범위는 검증된 ACTIVE 스냅샷에 수록된 시군구와 계약월에 따라 달라진다. 부산 아파트 거래를 찾을 때는 먼저 해당 판본의 시군구와 계약월을 확인한다. 전국 집계만으로 부산의 값을 대신할 수 없다.
 
 현재 비교표가 지원하는 서울 아파트 실거래를 조회해 채택·배제 사유를 남기려면 [거래사례 비교표 안내](PRACTITIONER-COMPARABLES.md)를 참고한다.
