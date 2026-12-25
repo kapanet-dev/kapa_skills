@@ -322,6 +322,20 @@ class SiteTests(unittest.TestCase):
         self.assertIn("직접 조회를 지원하지 않는다", section)
         self.assertIn("PRACTITIONER-TIME-ADJUSTMENT.md", section)
 
+    def test_official_price_sources(self):
+        guide = (site.ROOT / "docs/PRACTITIONER.md").read_text("utf8")
+        section = guide.split("### 공시가격 유형별", 1)[1].split("###", 1)[0]
+        base = "https://huggingface.co/datasets/kapanet-dev/kapa-official-prices-"
+        for label, kind in (
+            ("표준지공시지가", "standard-land"),
+            ("표준주택가격", "standard-house"),
+            ("공동주택가격", "apartment"),
+        ):
+            self.assertIn(f"| {label} | [{kind}]({base}{kind})", section)
+        self.assertEqual(section.count(base), 3)
+        self.assertIn("공시가격 직접 조회를 지원하지 않는다", section)
+        self.assertIn("`search_transactions`는 실거래 조회용", section)
+
     def test_top_nav_has_practitioner_guide(self):
         config = yaml.safe_load((site.ROOT / "mkdocs.yml").read_text(encoding="utf-8"))
         self.assertIn(
