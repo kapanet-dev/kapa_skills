@@ -357,7 +357,7 @@ def build(root=ROOT, output=None, strict=False):
     intro = documents[Path("README.md")].split("\n## ", 1)[0]
     heading, _, intro = intro.partition("\n")
     intro = re.sub(
-        r"(?m)^\[[^\n]+?\]\(https://kapanet-dev\.github\.io/kapa_skills/\) · ",
+        r"(?m)^\[[^\n]+?\]\(https://kapanet\.dev/kapa_skills/\) · ",
         "",
         intro,
     )
