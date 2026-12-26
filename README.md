@@ -4,9 +4,9 @@
 >
 > *Unofficial project — not affiliated with or endorsed by HRDK (Q-Net), the Ministry of Land, Infrastructure and Transport (MOLIT), or the Korea Association of Property Appraisers.*
 
-[스킬·법령·실무기준 사이트](https://kapanet-dev.github.io/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet-dev.github.io/)
+[스킬·법령·실무기준 사이트](https://kapanet.dev/kapa_skills/) · [로컬 사이트 빌드](docs/SITE.md) · [KAPANET-DEV 허브(역할별 시작·공지)](https://kapanet.dev/)
 
-**법령·실무기준을 읽고 업무 순서를 정할 때**는 [실무자 시작 안내](docs/PRACTITIONER.md)를 따른다. 검색·원문 조회를 연결할 때는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 설치·문제 해결과 도구별 입력·결과를 확인한다. 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 확인한다.
+**법령·실무기준을 읽고 업무 순서를 정할 때**는 [실무자 시작 안내](docs/PRACTITIONER.md)를 따른다. 검색·원문 조회를 연결할 때는 [kapa_mcp 안내](https://kapanet.dev/kapa_mcp/)에서 설치·문제 해결과 도구별 입력·결과를 확인한다. 선택 거래 조회(`kapa-data`)는 [kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp), 범용 에이전트 도구 준비는 [agent-kit](https://github.com/kapanet-dev/agent-kit)에서 확인한다.
 
 [![visitors](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-views.json)](https://github.com/kapanet-dev/kapa_skills)
 [![clones](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/kapanet-dev/kapa_skills/traffic/.traffic/badge-clones.json)](https://github.com/kapanet-dev/kapa_skills)
@@ -37,7 +37,7 @@ python -I tools/validate.py
 
 ## 내 업무 → 첫 스킬 → 확인할 원문
 
-설치 없이 [GitHub](https://github.com/kapanet-dev/kapa_skills)나 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 읽을 수 있다. 아래는 **일반 관행(검증 필요)**에 따른 출발점이다. [실무자 시작 안내](docs/PRACTITIONER.md)에서 원문 확인 경로와 시장자료의 범위를 함께 볼 수 있다.
+설치 없이 [GitHub](https://github.com/kapanet-dev/kapa_skills)나 [GitHub Pages](https://kapanet.dev/kapa_skills/)에서 읽을 수 있다. 아래는 **일반 관행(검증 필요)**에 따른 출발점이다. [실무자 시작 안내](docs/PRACTITIONER.md)에서 원문 확인 경로와 시장자료의 범위를 함께 볼 수 있다.
 
 | 내 업무 | 첫 스킬 | 확인할 원문 |
 |---|---|---|
