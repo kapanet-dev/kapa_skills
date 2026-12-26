@@ -406,6 +406,17 @@ class SiteTests(unittest.TestCase):
                 (staged / "overview.md").read_text(encoding="utf-8"),
             )
             index = (staged / "index.md").read_text(encoding="utf-8")
+            descriptions = set()
+            for page, topic in (
+                ("index.md", "거래사례"),
+                ("skills-index.md", "분야별"),
+                ("law-index.md", "조문"),
+            ):
+                _, meta = get_data((staged / page).read_text(encoding="utf-8"))
+                self.assertEqual(meta["edit_uri"], "")
+                self.assertIn(topic, meta["description"])
+                descriptions.add(meta["description"])
+            self.assertEqual(len(descriptions), 3)
             self.assertIn("<!-- SPDX-License-Identifier: AGPL-3.0-only -->", index)
             self.assertIn("[저장소 안내](overview.md)", index)
             self.assertEqual(
