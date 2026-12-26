@@ -383,7 +383,7 @@ def build(root=ROOT, output=None, strict=False):
             [
                 "- [저장소 안내](README.md)",
                 "- [업무별 시작 스킬](00-kapa-start/SKILL.md)",
-                "- [스킬 목록](https://kapanet-dev.github.io/skills/)",
+                "- [스킬 목록](https://kapanet.dev/skills/)",
                 "- [법령·실무기준 색인](law-index.md)",
                 "- [읽기 규칙](rules/skill-reading-rules/SKILL.md)",
                 "- [라이선스와 출처·면책](NOTICE.md)",

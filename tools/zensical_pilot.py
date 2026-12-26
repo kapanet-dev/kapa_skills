@@ -43,9 +43,9 @@ def finalize(root, compare=False):
         html = output.read_text("utf8")
         nav = html.partition('class="kapa-skills-nav"')[2].partition("</nav>")[0]
         if HREF.findall(nav) != [
-            "https://kapanet-dev.github.io/skills/",
-            "https://kapanet-dev.github.io/kapa_skills/docs/PRACTITIONER/",
-            "https://kapanet-dev.github.io/",
+            "https://kapanet.dev/skills/",
+            "https://kapanet.dev/kapa_skills/docs/PRACTITIONER/",
+            "https://kapanet.dev/",
         ]:
             raise ValueError(f"{output}: missing or incorrect skills navigation")
     pages = set()

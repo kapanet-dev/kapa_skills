@@ -25,7 +25,7 @@ class ReaderGuideTests(unittest.TestCase):
             page = root / name
             guide = page.read_text(encoding="utf-8")
             with self.subTest(page=name):
-                self.assertIn("https://kapanet-dev.github.io/kapa_mcp/", guide)
+                self.assertIn("https://kapanet.dev/kapa_mcp/", guide)
                 for target in LINKED[:2]:
                     link = ("" if page.parent == root else "../") + target
                     self.assertIn(f"({link})", guide)
