@@ -406,9 +406,24 @@ def build(root=ROOT, output=None, strict=False):
     for p, text in list(documents.items()):
         if not YAML_RE.match(text):
             documents[p] = f"---\nedit_uri: {p.as_posix()}\n---\n\n" + text
-    documents.update(
-        {p: '---\nedit_uri: ""\n---\n\n' + text for p, text in generated.items()}
-    )
+    descriptions = {
+        Path(
+            "index.md"
+        ): "감정평가 업무별 시작 스킬과 거래사례 비교표, 시점수정 계산표 사용법을 안내합니다.",
+        Path(
+            "skills-index.md"
+        ): "감정평가 스킬을 분야별로 찾아 각 스킬의 내용과 사용 방법을 확인합니다.",
+        Path(
+            "law-index.md"
+        ): "관계법령 조문과 감정평가 실무기준 항목별로 관련 스킬을 찾습니다.",
+    }
+    for p, text in generated.items():
+        meta = '---\nedit_uri: ""\n'
+        if p in descriptions:
+            meta += (
+                "description: " + json.dumps(descriptions[p], ensure_ascii=False) + "\n"
+            )
+        documents[p] = meta + "---\n\n" + text
     broken = []
     rendered = {
         pages[p]: rewrite_links(text, p, root, pages, tracked, broken)
