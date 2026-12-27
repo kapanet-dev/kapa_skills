@@ -25,7 +25,7 @@ class SiteTests(unittest.TestCase):
         labels = [">스킬 목록</a>", ">실무자 가이드</a>", ">허브 홈</a>"]
         positions = [template.index(label) for label in labels]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('<a href="https://kapanet-dev.github.io/">허브 홈</a>', template)
+        self.assertIn('<a href="https://kapanet.dev/">허브 홈</a>', template)
 
     def test_front_matter_yaml(self):
         valid = [
@@ -352,7 +352,7 @@ class SiteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             readme = (
-                "# Home\n\n[사이트](https://kapanet-dev.github.io/kapa_skills/) · "
+                "# Home\n\n[사이트](https://kapanet.dev/kapa_skills/) · "
                 "[로컬 빌드](NOTICE.md)\n"
             )
             files = {
@@ -430,7 +430,7 @@ class SiteTests(unittest.TestCase):
                     ),
                 ],
             )
-            self.assertNotIn("https://kapanet-dev.github.io/kapa_skills/", index)
+            self.assertNotIn("https://kapanet.dev/kapa_skills/", index)
             self.assertEqual((root / "README.md").read_text(encoding="utf-8"), readme)
             with self.assertRaises(ValueError):
                 site.build(root, root / "canonical", strict=True)

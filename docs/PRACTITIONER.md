@@ -2,7 +2,7 @@
 
 # 실무자 가이드
 
-**설치 없이 읽기:** [GitHub 저장소](https://github.com/kapanet-dev/kapa_skills) 또는 [GitHub Pages](https://kapanet-dev.github.io/kapa_skills/)에서 아래 스킬과 원문을 열 수 있다. 두 컬렉션의 전체 지도는 [저장소 입구](../00-kapa-start/SKILL.md)를 참고한다.
+**설치 없이 읽기:** [GitHub 저장소](https://github.com/kapanet-dev/kapa_skills) 또는 [GitHub Pages](https://kapanet.dev/kapa_skills/)에서 아래 스킬과 원문을 열 수 있다. 두 컬렉션의 전체 지도는 [저장소 입구](../00-kapa-start/SKILL.md)를 참고한다.
 
 [토지 목적별 비교 파일럿](comparisons/land.md)에서 같은 필지의 일반·보상·담보·경매 경로와 근거를 대조할 수 있다.
 
@@ -89,8 +89,8 @@
 
 ## 에이전트로 자료를 찾을 때
 
-검색·원문 조회의 실행 방법과 도구별 입력·결과는 [kapa_mcp 안내](https://kapanet-dev.github.io/kapa_mcp/)에서 확인한다. Claude Code와 Codex의 연결 절차는 서로 다르다.
+검색·원문 조회의 실행 방법과 도구별 입력·결과는 [kapa_mcp 안내](https://kapanet.dev/kapa_mcp/)에서 확인한다. Claude Code와 Codex의 연결 절차는 서로 다르다.
 
 검색 결과에서 업무에 맞는 스킬을 고른 뒤 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)에 따라 원문과 판본을 확인한다. 후보가 맞지 않으면 위 업무별 표에서 직접 찾는다. 원문을 확인하지 못했다면 그 범위를 명시한다.
 
-거래 조회 `kapa-data`는 선택이며 `kapa`와 별도로 등록하고([kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)), 조회 0건과 ACTIVE 스냅샷 부재·손상을 구별해 읽는다. 역할별 시작 경로와 공지는 [kapanet-dev 허브](https://kapanet-dev.github.io/)에 있다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.
+거래 조회 `kapa-data`는 선택이며 `kapa`와 별도로 등록하고([kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)), 조회 0건과 ACTIVE 스냅샷 부재·손상을 구별해 읽는다. 역할별 시작 경로와 공지는 [kapanet-dev 허브](https://kapanet.dev/)에 있다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.
