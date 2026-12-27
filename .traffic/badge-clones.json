@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "label": "clones",
-  "message": "2.9k clones / 968 daily uniques",
+  "message": "3k clones / 1k daily uniques",
   "color": "blue",
   "cacheSeconds": 3600
 }
