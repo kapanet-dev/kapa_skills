@@ -1,0 +1,1 @@
+- 문서 빌드 의존성을 Zensical 0.1.8, zensical-ui 0.0.47, backrefs 8.3.3, Pygments 2.21.1, pymdown-extensions 14.0.1로 갱신했다.
