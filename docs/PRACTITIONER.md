@@ -74,7 +74,19 @@
 |---|---|---|
 | [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 아파트 개별 실거래(지역·기간은 판본별 확인) | 국토교통부 / 공공데이터포털 |
 | [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
-| [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
+| [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats/tree/ee1f1c74a6985186dca7e5311c01915b18cbd539) | 233표, 5,567,525행 · [고정 안내 카드](https://huggingface.co/datasets/kapanet-dev/rone-stats/blob/c92b865b541b855453e59cf05ac1980e598282fb/README.md)에서 표별 범위 확인 | 한국부동산원 R-ONE |
+| [kosis-stats](https://huggingface.co/datasets/kapanet-dev/kosis-stats) | 전국 월간 생산자물가지수·건설공사비지수 | 한국은행·한국건설기술연구원(KOSIS) |
+
+두 통계는 원천 API 키 없이 Hugging Face에서 조회한다. R-ONE은 `metadata/tables.json`에서 표와 주기를 확인한다. 주간 아파트 매매·전세는 전국 집계와 서울만 2025년 51주부터 2026년 50주까지 수록한다. 월간 지가변동률과 구분한다.
+
+KOSIS는 아래 config 중 하나를 선택하고 `train` split에서 같은 항목·분류의 월별 값(`yyyymm`, `index_value`)을 비교한다.
+
+| 전국 월간 지수(2020년 = 100) | config | 수록 월 | 행 수 |
+| --- | --- | --- | ---: |
+| 생산자물가지수 | `producer_price_index` | 202610–202611 | 1,050 |
+| 건설공사비지수 | `construction_cost_index` | 202609–202610 | 48 |
+
+두 지수는 2026년 10월만 겹친다. 서로 다른 계열을 이어 붙이지 않는다. `indices.parquet`는 기존 직접 파일 조회용 호환본으로 두 config의 1,098행을 모두 담고 있어 합산하지 않는다.
 
 - 2025-10 서울 실거래 자료에서 일부 자치구 누락 사례가 있었다(판본별로 다름). 최신 수록 월은 잠정치다. 월간 요약을 비교할 때도 해당 판본의 수록 범위를 확인한다. **0건은 거래가 없었다는 뜻이 아니다.** 미수집·제외·조회 범위 밖인지 구분하고, 알 수 없으면 미확인으로 남긴다.
 - 주간 아파트 지수는 **토지 지가변동률이 아니다.** 거래·요약·지수를 개별 물건의 시가로 전용하지 않는다.
