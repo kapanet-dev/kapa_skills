@@ -74,7 +74,19 @@
 |---|---|---|
 | [kapa-market-data](https://huggingface.co/datasets/kapanet-dev/kapa-market-data) | 아파트 개별 실거래(지역·기간은 판본별 확인) | 국토교통부 / 공공데이터포털 |
 | [kapa-market-stats](https://huggingface.co/datasets/kapanet-dev/kapa-market-stats) | 서울 아파트 실거래의 자치구별 월간 요약 | 국토교통부 / 공공데이터포털 (실거래 자료를 요약) |
-| [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats) | 전국·서울 주간 아파트 매매·전세 지수(2026-07-06 = 100) | 한국부동산원 R-ONE |
+| [rone-stats](https://huggingface.co/datasets/kapanet-dev/rone-stats/tree/ee1f1c74a6985186dca7e5311c01915b18cbd539) | 233표, 5,567,525행 · [고정 안내 카드](https://huggingface.co/datasets/kapanet-dev/rone-stats/blob/c92b865b541b855453e59cf05ac1980e598282fb/README.md)에서 표별 범위 확인 | 한국부동산원 R-ONE |
+| [kosis-stats](https://huggingface.co/datasets/kapanet-dev/kosis-stats) | 전국 월간 생산자물가지수·건설공사비지수 | 한국은행·한국건설기술연구원(KOSIS) |
+
+두 통계는 원천 API 키 없이 Hugging Face에서 조회한다. R-ONE은 `metadata/tables.json`에서 표와 주기를 확인한다. 주간 아파트 매매·전세는 전국 집계와 서울만 2025년 51주부터 2026년 50주까지 수록한다. 월간 지가변동률과 구분한다.
+
+KOSIS는 아래 config 중 하나를 선택하고 `train` split에서 같은 항목·분류의 월별 값(`yyyymm`, `index_value`)을 비교한다.
+
+| 전국 월간 지수(2020년 = 100) | config | 수록 월 | 행 수 |
+| --- | --- | --- | ---: |
+| 생산자물가지수 | `producer_price_index` | 202610–202611 | 1,050 |
+| 건설공사비지수 | `construction_cost_index` | 202609–202610 | 48 |
+
+두 지수는 2026년 10월만 겹친다. 서로 다른 계열을 이어 붙이지 않는다. `indices.parquet`는 기존 직접 파일 조회용 호환본으로 두 config의 1,098행을 모두 담고 있어 합산하지 않는다.
 
 - 2025-10 서울 실거래 자료에서 일부 자치구 누락 사례가 있었다(판본별로 다름). 최신 수록 월은 잠정치다. 월간 요약을 비교할 때도 해당 판본의 수록 범위를 확인한다. **0건은 거래가 없었다는 뜻이 아니다.** 미수집·제외·조회 범위 밖인지 구분하고, 알 수 없으면 미확인으로 남긴다.
 - 주간 아파트 지수는 **토지 지가변동률이 아니다.** 거래·요약·지수를 개별 물건의 시가로 전용하지 않는다.
@@ -91,6 +103,10 @@
 
 검색·원문 조회의 실행 방법과 도구별 입력·결과는 [kapa_mcp 안내](https://kapanet.dev/kapa_mcp/)에서 확인한다. Claude Code와 Codex의 연결 절차는 서로 다르다.
 
-검색 결과에서 업무에 맞는 스킬을 고른 뒤 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)에 따라 원문과 판본을 확인한다. 후보가 맞지 않으면 위 업무별 표에서 직접 찾는다. 원문을 확인하지 못했다면 그 범위를 명시한다.
+`kapa_route_task`가 반환한 후보는 키워드 검색 결과다. 위 업무별 표와 대조해 목적·물건·기준시점에 맞는 스킬을 고른 뒤 [읽기 규칙](../rules/skill-reading-rules/SKILL.md)에 따라 원문과 판본을 확인한다. 맞는 후보가 없으면 표에서 경로를 직접 찾는다. 목적이 여럿이거나 정보가 부족해 경로를 정하기 어려우면 필요한 입력을 먼저 확인한다. 원문을 확인하지 못했다면 확인하지 못한 범위를 명시한다.
+
+판례·해석이 필요하면 반환된 Knowledge 입구와 읽기 규칙을 따라 쟁점·원문·자료별 검토 상태를 확인한다. 예를 들어 미지급용지는 쟁점 지도의 조사 범위와 개별 자료의 검토 상태를 함께 살핀다. 쟁점 미수록, 개정에 따른 재검토 필요, 개별 사안에 대한 적용 여부 미확인을 구분해 기록한다. Skills에서 읽은 원문의 리비전이 Knowledge가 참조하는 Skills 리비전과 다르면 적용할 원문과 경과규정을 다시 확인할 때까지 결론을 유보한다.
+
+검토를 재현할 수 있도록 대상·목적·기준시점, 선택한 스킬과 제외한 후보, 원문의 조항·시행일·리비전, Knowledge 자료의 검토 상태를 기록한다. 계산했다면 자료의 판본·지역·기간·단위와 입력값·산식·결과를 남긴다. 자료나 기준시점이 바뀌면 영향을 받는 근거와 계산을 다시 확인한다.
 
 거래 조회 `kapa-data`는 선택이며 `kapa`와 별도로 등록하고([kapa_runtime](https://github.com/kapanet-dev/kapa_runtime#로컬-데이터-조회-mcp)), 조회 0건과 ACTIVE 스냅샷 부재·손상을 구별해 읽는다. 역할별 시작 경로와 공지는 [kapanet-dev 허브](https://kapanet.dev/)에 있다. 이 안내는 법령의 적용 여부나 개별 물건의 가격을 판단하는 자료가 아니다.
